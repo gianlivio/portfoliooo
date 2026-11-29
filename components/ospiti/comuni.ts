@@ -201,6 +201,15 @@ export function loft(
 }
 
 /** Libera geometrie, materiali e texture di tutto ciò che sta sotto un oggetto. */
+/**
+ * Se un oggetto si può lasciar scartare quando sta fuori dall'inquadratura: le mesh semplici sì (la loro sfera
+ * d'ingombro non cambia), le istanziate, i punti, le linee e gli sprite no, perché si muovono o non hanno un
+ * ingombro affidabile. Sul telefono l'inquadratura è stretta: disegnare tutto, anche alle spalle, costava caro.
+ */
+export function siScarta(o: THREE.Object3D) {
+  return (o as THREE.Mesh).isMesh === true && (o as THREE.InstancedMesh).isInstancedMesh !== true;
+}
+
 export function liberaTutto(o: THREE.Object3D, extra: { dispose(): void }[] = []) {
   const visti = new Set<{ dispose(): void }>();
   o.traverse((x) => {

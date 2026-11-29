@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PELO_ACQUA } from "../condivisi";
 import { ANGOLO_ZONA } from "../zona";
-import { alone, bruma, generatore, liberaTutto, tela } from "./comuni";
+import { alone, bruma, generatore, liberaTutto, tela, siScarta } from "./comuni";
 
 /*
  * Di notte, sui colli di Bologna accanto a San Luca, il rave di Montedonato: il muro di casse
@@ -278,7 +278,7 @@ export class Rave {
 
     g.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
     this.setNotte(notte);
   }

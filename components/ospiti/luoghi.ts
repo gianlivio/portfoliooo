@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { ANGOLO_ZONA, PASSO } from "../zona";
 import { PELO_ACQUA } from "../condivisi";
-import { alone, bruma, generatore, liberaTutto, tela } from "./comuni";
+import { alone, bruma, generatore, liberaTutto, tela, siScarta } from "./comuni";
 import { colora, rilievo, sulRing, unisci } from "./meraviglie";
 import { TempioEtna } from "./tempio";
 import { AulaEco } from "./aula";
@@ -1124,7 +1124,7 @@ export class Luoghi {
       o.raycast = () => undefined;
     });
     this.giorno.traverse((o) => {
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
       o.renderOrder = -0.8;
     });
     this.setNotte(notte);

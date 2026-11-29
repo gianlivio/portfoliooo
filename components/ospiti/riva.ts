@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PELO_ACQUA } from "../condivisi";
 import { ANGOLO_ZONA } from "../zona";
-import { alone, bruma, generatore, liberaTutto } from "./comuni";
+import { alone, bruma, generatore, liberaTutto, siScarta } from "./comuni";
 
 /**
  * L'orizzonte a destra dello sviluppatore, dall'Etna fino alla città.
@@ -134,7 +134,7 @@ export class Riva {
     this.gruppo.add(this.notte, this.giorno);
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
       o.renderOrder = -0.8;
     });
     this.setNotte(eNotte);

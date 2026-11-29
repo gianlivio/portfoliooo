@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { PELO_ACQUA, tartaruga } from "../condivisi";
 import { ANGOLO_ZONA } from "../zona";
-import { type Ospite, casuale, liberaTutto, ombra, segno, tela } from "./comuni";
+import { type Ospite, casuale, liberaTutto, ombra, segno, tela, siScarta } from "./comuni";
 
 /**
  * Di giorno, sempre, un robot aspirapolvere che fa il giro di tutta la stanza davanti alle carte,
@@ -114,7 +114,7 @@ export class Robot implements Ospite {
     this.s.rotta = Math.atan2(Math.cos(ANGOLO) * this.s.verso, Math.sin(ANGOLO) * this.s.verso);
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
   }
 

@@ -92,7 +92,7 @@ const elenco: Lavoro[] = [
   {
     id: "sanires",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 9.5 },
+    posto: { piano: 1, passo: 9.35 },
     anno: "2026",
     motivo: "negozio",
     tinta: "#CBD6C9",
@@ -110,7 +110,7 @@ const elenco: Lavoro[] = [
   {
     id: "osservatorio",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 10.85, supporto: "gommone" },
+    posto: { piano: 1, passo: 10.6, supporto: "gommone" },
     anno: "2026",
     motivo: "dati",
     tinta: "#D8D1C0",

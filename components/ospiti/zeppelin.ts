@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { PELO_ACQUA, SOLE } from "../condivisi";
-import { type Ospite, assi, cancella, casuale, finito, fra, liberaTutto, loft, ombra, primo, riposo, tocca, lato as latoRegia } from "./comuni";
+import { type Ospite, assi, cancella, casuale, finito, fra, liberaTutto, loft, ombra, primo, riposo, tocca, lato as latoRegia, siScarta } from "./comuni";
 
 /**
  * Di giorno, un dirigibile rigido degli anni Trenta che attraversa il cielo, lento e silenzioso.
@@ -118,7 +118,7 @@ export class Zeppelin implements Ospite {
     this.gruppo.visible = false;
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
   }
 

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { PELO_ACQUA, mondo } from "../condivisi";
-import { type Ospite, alone, liberaTutto } from "./comuni";
+import { type Ospite, alone, liberaTutto, siScarta } from "./comuni";
 
 /**
  * Di notte, sullo sfondo, un elettrodotto che si allontana come un viale: tralicci a traliccio d'acciaio con le mensole,
@@ -138,7 +138,7 @@ export class Tralicci implements Ospite {
     this.gruppo.add(acciaio, fili);
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
   }
 

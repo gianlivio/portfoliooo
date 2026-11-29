@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { PELO_ACQUA } from "../condivisi";
-import { type Ospite, alone, assi, cancella, casuale, finito, liberaTutto, loft, morbido, ombra, primo, riposo, segno, tocca } from "./comuni";
+import { type Ospite, alone, assi, cancella, casuale, finito, liberaTutto, loft, morbido, ombra, primo, riposo, segno, tocca, siScarta } from "./comuni";
 
 /**
  * Di giorno, ogni tanto, un drone (a volte due) che entra ronzando fra le carte: si ferma davanti
@@ -118,7 +118,7 @@ export class Droni implements Ospite {
     this.gruppo.visible = false;
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
   }
 

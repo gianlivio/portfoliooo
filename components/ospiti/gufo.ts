@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { type Ospite, assi, cancella, casuale, finito, liberaTutto, loft, primo, riposo, tocca, lato as latoRegia } from "./comuni";
+import { type Ospite, assi, cancella, casuale, finito, liberaTutto, loft, primo, riposo, tocca, lato as latoRegia, siScarta } from "./comuni";
 
 /**
  * Di notte un gufo reale attraversa la scena dietro le carte, basso e silenzioso: qualche battito lento,
@@ -91,7 +91,7 @@ export class Gufo implements Ospite {
     this.gruppo.visible = false;
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
   }
 

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PELO_ACQUA } from "../condivisi";
 import { ANGOLO_ZONA, PASSO } from "../zona";
-import { alone, fra, generatore, ik, liberaTutto, loft, luceDipinta, morbido, osso, tela } from "./comuni";
+import { alone, fra, generatore, ik, liberaTutto, loft, luceDipinta, morbido, osso, tela, siScarta } from "./comuni";
 
 /**
  * Umberto Eco alla lavagna, ai piedi di Bologna: nel varco fra Sanires e l'Osservatorio, davanti alla città
@@ -23,8 +23,8 @@ const PAV = PELO_ACQUA;
  * Dove sta: in passi (components/zona.ts) e la distanza dal centro. Il varco fra Sanires e l'Osservatorio va da
  * circa 9,8 a 10,55; l'aula sta un po' indietro, così la carta dell'Osservatorio, quando si apre, non copre Eco.
  */
-export const AULA_A = ANGOLO_ZONA + (10.17 - 12) * PASSO;
-export const AULA_D = 8.3;
+export const AULA_A = ANGOLO_ZONA + (9.9 - 12) * PASSO;
+export const AULA_D = 8.8;
 /** Tutto più piccolo del vero, di poco più di un terzo: sopra l'aula deve restare Bologna. */
 const SCALA = 0.62;
 const CICLO = 52;
@@ -443,58 +443,111 @@ class Eco {
 const MAGLIE = ["#6F8FB0", "#B85C4A", "#D9C9A3", "#4F6B4A", "#2F3540", "#C8A04A", "#8C5A7A", "#E3E0D8", "#5B7F95"];
 const CHIOME = ["#2A201A", "#4A3424", "#8A6A3A", "#1A1716", "#6A4A2E", "#B08A50"];
 
-/** Uno studente seduto al banco: il busto, la testa, le braccia sul piano; annuisce, scrive, alza la mano. */
-class Studente {
-  gruppo = new THREE.Group();
-  private testa = new THREE.Group();
-  private braccioS: THREE.Object3D;
-  private avambraccioS: THREE.Object3D;
-  private braccioD: THREE.Object3D;
-  private avambraccioD: THREE.Object3D;
-  private fase: number;
-  private mano: number;
-  private scrive: boolean;
+/**
+ * Gli studenti seduti ai banchi: il busto, la testa, le braccia sul piano; annuiscono, scrivono, uno alza la mano.
+ * Sono una trentina, otto pezzi ciascuno: invece di trecento mesh, un'istanza per pezzo (InstancedMesh), con il
+ * colore della maglia e dei capelli per istanza. Sul telefono trecento disegni in più si sentivano.
+ */
+type Posto = { x: number; y: number; z: number; giro: number; fase: number; mano: number; scrive: boolean; maglia: string; chioma: string; lunghi: boolean };
 
-  constructor(t: Tinta, caso: () => number, fase: number, alzaMano: number) {
-    this.fase = fase;
-    this.mano = alzaMano;
-    this.scrive = caso() < 0.5;
-    const maglia = MAGLIE[Math.floor(caso() * MAGLIE.length)];
-    const chioma = CHIOME[Math.floor(caso() * CHIOME.length)];
-    const mesh = (g: THREE.BufferGeometry, c: string, padre: THREE.Object3D = this.gruppo) => {
-      const m = new THREE.Mesh(g, t(c));
-      padre.add(m);
+class Studenti {
+  gruppo = new THREE.Group();
+  private busti: THREE.InstancedMesh;
+  private colli: THREE.InstancedMesh;
+  private teste: THREE.InstancedMesh;
+  private corti: THREE.InstancedMesh;
+  private lunghi: THREE.InstancedMesh;
+  private code: THREE.InstancedMesh;
+  private braccia: THREE.InstancedMesh;
+  private avambracci: THREE.InstancedMesh;
+  private posti: { m: THREE.Matrix4; fase: number; mano: number; scrive: boolean; lunghi: number }[] = [];
+  private o = new THREE.Object3D();
+  private t = new THREE.Matrix4();
+  private eu = new THREE.Euler();
+
+  /** posti: dove siede ciascuno (posizione e verso, nel gruppo dell'aula), con la sua fase e l'istante della mano alzata (−1: mai). */
+  constructor(tinta: Tinta, posti: Posto[]) {
+    const n = posti.length;
+    const dati = posti.map((p) => ({
+      ...p,
+      m: new THREE.Matrix4().compose(V(p.x, p.y, p.z), new THREE.Quaternion().setFromAxisAngle(SU, p.giro), V(1, 1, 1)),
+    }));
+    const nl = dati.filter((d) => d.lunghi).length;
+    const bianco = tinta("#FFFFFF");
+    const im = (g: THREE.BufferGeometry, k: number) => {
+      const m = new THREE.InstancedMesh(g, bianco, Math.max(1, k));
+      m.count = k;
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      // si muovono: la sfera d'ingombro calcolata una volta non varrebbe più
+      m.frustumCulled = false;
+      this.gruppo.add(m);
       return m;
     };
-    mesh(new THREE.CapsuleGeometry(0.155, 0.28, 4, 12).scale(1, 1, 0.72).translate(0, 0.74, 0), maglia);
-    mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.08, 10).translate(0, 1.0, 0), COL.pelle);
-    this.testa.position.set(0, 1.04, 0);
-    mesh(new THREE.SphereGeometry(1, 16, 12).scale(0.088, 0.106, 0.096).translate(0, 0.09, 0), COL.pelle, this.testa);
-    const lunghi = caso() < 0.45;
-    mesh(new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * (lunghi ? 0.72 : 0.5)).scale(0.094, 0.112, 0.102).translate(0, 0.095, -0.006), chioma, this.testa);
-    if (lunghi) mesh(new THREE.CapsuleGeometry(0.06, 0.12, 3, 8).scale(1.4, 1, 0.7).translate(0, 0.0, -0.06), chioma, this.testa);
-    this.gruppo.add(this.testa);
-    const pezzo = (r: number, c: string) => mesh(new THREE.CylinderGeometry(r * 0.9, r, 1, 8).translate(0, 0.5, 0), c);
-    this.braccioS = pezzo(0.045, maglia);
-    this.avambraccioS = pezzo(0.04, maglia);
-    this.braccioD = pezzo(0.045, maglia);
-    this.avambraccioD = pezzo(0.04, maglia);
+    this.busti = im(new THREE.CapsuleGeometry(0.155, 0.28, 4, 12).scale(1, 1, 0.72).translate(0, 0.74, 0), n);
+    this.colli = im(new THREE.CylinderGeometry(0.045, 0.05, 0.08, 10).translate(0, 1.0, 0), n);
+    this.teste = im(new THREE.SphereGeometry(1, 16, 12).scale(0.088, 0.106, 0.096).translate(0, 0.09, 0), n);
+    this.corti = im(new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5).scale(0.094, 0.112, 0.102).translate(0, 0.095, -0.006), n - nl);
+    this.lunghi = im(new THREE.SphereGeometry(1, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.72).scale(0.094, 0.112, 0.102).translate(0, 0.095, -0.006), nl);
+    this.code = im(new THREE.CapsuleGeometry(0.06, 0.12, 3, 8).scale(1.4, 1, 0.7).translate(0, 0.0, -0.06), nl);
+    const pezzo = (r: number) => new THREE.CylinderGeometry(r * 0.9, r, 1, 8).translate(0, 0.5, 0);
+    this.braccia = im(pezzo(0.045), n * 2);
+    this.avambracci = im(pezzo(0.04), n * 2);
+    const c = new THREE.Color();
+    let il = 0, ic = 0;
+    dati.forEach((d, i) => {
+      this.busti.setMatrixAt(i, d.m);
+      this.busti.setColorAt(i, c.set(d.maglia));
+      this.colli.setMatrixAt(i, d.m);
+      this.colli.setColorAt(i, c.set(COL.pelle));
+      this.teste.setColorAt(i, c.set(COL.pelle));
+      if (d.lunghi) {
+        this.lunghi.setColorAt(il, c.set(d.chioma));
+        this.code.setColorAt(il++, c);
+      } else this.corti.setColorAt(ic++, c.set(d.chioma));
+      for (const k of [0, 1]) {
+        this.braccia.setColorAt(i * 2 + k, c.set(d.maglia));
+        this.avambracci.setColorAt(i * 2 + k, c);
+      }
+      this.posti.push({ m: d.m, fase: d.fase, mano: d.mano, scrive: d.scrive, lunghi: d.lunghi ? 1 : 0 });
+    });
+    this.aggiorna(0, false);
   }
 
-  aggiorna(t: number, lezione: boolean) {
-    const f = this.fase;
-    this.testa.rotation.x = 0.1 + 0.07 * Math.sin(t * 1.3 + f) * Math.max(0, Math.sin(t * 0.4 + f));
-    this.testa.rotation.y = 0.18 * Math.sin(t * 0.3 + f * 2);
-    // le braccia sul banco; chi scrive muove la mano destra; la mano alzata, quando il professore guarda l'aula
-    const su = lezione && this.mano >= 0 ? fra(t, this.mano, this.mano + 0.6) * (1 - fra(t, this.mano + 3.2, this.mano + 3.8)) : 0;
-    const scrivi = this.scrive ? 0.03 * Math.sin(t * 7 + f) : 0;
-    const spS = V(0.16, 0.93, 0.0), spD = V(-0.16, 0.93, 0.0);
-    osso(this.braccioS, spS, V(0.17, 0.76, 0.28));
-    osso(this.avambraccioS, V(0.17, 0.76, 0.28), V(0.06, 0.79, 0.56));
-    const gomD = V(-0.17, 0.76, 0.28).lerp(V(-0.2, 1.18, 0.05), su);
-    const manoD = V(-0.08 + scrivi, 0.79, 0.56).lerp(V(-0.2, 1.45, 0.08), su);
-    osso(this.braccioD, spD, gomD);
-    osso(this.avambraccioD, gomD, manoD);
+  /** e: il secondo del ciclo della lezione; lezione: se il professore guarda l'aula (allora la mano si alza). */
+  aggiorna(e: number, lezione: boolean) {
+    const o = this.o, t = this.t;
+    let il = 0, ic = 0;
+    this.posti.forEach((p, i) => {
+      const f = p.fase;
+      // la testa: annuisce e si gira un poco
+      o.position.set(0, 1.04, 0);
+      o.quaternion.setFromEuler(this.eu.set(0.1 + 0.07 * Math.sin(e * 1.3 + f) * Math.max(0, Math.sin(e * 0.4 + f)), 0.18 * Math.sin(e * 0.3 + f * 2), 0));
+      o.scale.set(1, 1, 1);
+      o.updateMatrix();
+      t.multiplyMatrices(p.m, o.matrix);
+      this.teste.setMatrixAt(i, t);
+      if (p.lunghi) {
+        this.lunghi.setMatrixAt(il, t);
+        this.code.setMatrixAt(il++, t);
+      } else this.corti.setMatrixAt(ic++, t);
+      // le braccia sul banco; chi scrive muove la mano destra; la mano alzata, quando il professore guarda l'aula
+      const su = lezione && p.mano >= 0 ? fra(e, p.mano, p.mano + 0.6) * (1 - fra(e, p.mano + 3.2, p.mano + 3.8)) : 0;
+      const scrivi = p.scrive ? 0.03 * Math.sin(e * 7 + f) : 0;
+      const gomD = V(-0.17, 0.76, 0.28).lerp(V(-0.2, 1.18, 0.05), su);
+      const manoD = V(-0.08 + scrivi, 0.79, 0.56).lerp(V(-0.2, 1.45, 0.08), su);
+      const ossa: [THREE.InstancedMesh, number, THREE.Vector3, THREE.Vector3][] = [
+        [this.braccia, i * 2, V(0.16, 0.93, 0.0), V(0.17, 0.76, 0.28)],
+        [this.avambracci, i * 2, V(0.17, 0.76, 0.28), V(0.06, 0.79, 0.56)],
+        [this.braccia, i * 2 + 1, V(-0.16, 0.93, 0.0), gomD],
+        [this.avambracci, i * 2 + 1, gomD, manoD],
+      ];
+      for (const [m, k, a, b] of ossa) {
+        osso(o, a, b);
+        o.updateMatrix();
+        m.setMatrixAt(k, t.multiplyMatrices(p.m, o.matrix));
+      }
+    });
+    for (const m of [this.teste, this.corti, this.lunghi, this.code, this.braccia, this.avambracci]) m.instanceMatrix.needsUpdate = true;
   }
 }
 
@@ -623,7 +676,7 @@ export class AulaEco {
   private luce = luceDipinta();
   private materiali = new Map<string, THREE.MeshMatcapMaterial>();
   private eco: Eco;
-  private studenti: Studente[] = [];
+  private studenti: Studenti;
   private lavagna = new Lavagna();
   private cavalletto = new THREE.Matrix4();
   private texture: THREE.Texture[] = [];
@@ -739,23 +792,26 @@ export class AulaEco {
 
     // gli studenti, seduti sulle file, girati verso la lavagna; non tutti i posti sono presi
     const caso = generatore(1088);
-    let j = 0;
+    const posti: Posto[] = [];
     FILE.forEach((r, fila) => {
       const n = Math.round((LARGA * 2 * r) / 0.62);
       for (let k = 0; k < n; k++) {
         if (caso() > 0.62) continue;
         const ang = -LARGA + 0.06 + ((LARGA * 2 - 0.12) * (k + 0.5)) / n + (caso() - 0.5) * 0.04;
-        const mano = j === 4 ? 21.5 : j === 11 ? 27.5 : -1;
-        const st = new Studente(this.tinta, caso, j * 1.7, mano);
+        const j = posti.length;
         const rr = r + 0.18;
-        st.gruppo.position.set(CENTRO.x + Math.sin(ang) * rr, GRADINO * (fila + 1), CENTRO.z + Math.cos(ang) * rr);
+        const x = CENTRO.x + Math.sin(ang) * rr, z = CENTRO.z + Math.cos(ang) * rr;
+        // come li estraeva lo studente uno per uno, nello stesso ordine: chi scrive, la maglia, i capelli
+        const scrive = caso() < 0.5;
+        const maglia = MAGLIE[Math.floor(caso() * MAGLIE.length)];
+        const chioma = CHIOME[Math.floor(caso() * CHIOME.length)];
+        const lunghi = caso() < 0.45;
         // +z dello studente verso la lavagna, fra Eco e il cavalletto
-        st.gruppo.rotation.y = Math.atan2(0 - st.gruppo.position.x, 0.2 - st.gruppo.position.z);
-        this.studenti.push(st);
-        this.giorno.add(st.gruppo);
-        j++;
+        posti.push({ x, y: GRADINO * (fila + 1), z, giro: Math.atan2(0 - x, 0.2 - z), fase: j * 1.7, mano: j === 4 ? 21.5 : j === 11 ? 27.5 : -1, scrive, maglia, chioma, lunghi });
       }
     });
+    this.studenti = new Studenti(this.tinta, posti);
+    this.giorno.add(this.studenti.gruppo);
 
     // la notte: la festa dell'occupazione
     const N = this.notte;
@@ -835,7 +891,7 @@ export class AulaEco {
 
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
     this.setNotte(false);
     // fermo, se nessuno lo aggiorna: a lezione, con la lavagna scritta
@@ -1038,7 +1094,7 @@ export class AulaEco {
     } else this.fumetto.visible = false;
 
     // gli studenti: alzano la mano quando il professore è girato verso l'aula
-    this.studenti.forEach((s) => s.aggiorna(e, lezione));
+    this.studenti.aggiorna(e, lezione);
   }
 
   libera() {

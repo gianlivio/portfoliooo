@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { PELO_ACQUA } from "../condivisi";
 import { ANGOLO_ZONA, PASSO } from "../zona";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { alone, bruma, generatore, liberaTutto, tela } from "./comuni";
+import { alone, bruma, generatore, liberaTutto, tela, siScarta } from "./comuni";
 import { alhambra, bologna, colora, labirinto, rilievo, sulRing, unisci } from "./meraviglie";
 
 /**
@@ -92,7 +92,7 @@ export class Lontano {
     this.gruppo.add(this.notte, this.giorno);
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
       o.renderOrder = -0.8;
     });
     this.setNotte(eNotte);

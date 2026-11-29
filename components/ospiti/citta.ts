@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PELO_ACQUA } from "../condivisi";
 import { ANGOLO_ZONA } from "../zona";
-import { alone, generatore, liberaTutto, tela } from "./comuni";
+import { alone, generatore, liberaTutto, tela, siScarta } from "./comuni";
 
 /**
  * La città sullo sfondo, alle spalle di chi guarda la zona dello sviluppatore: la stessa città che cambia.
@@ -112,7 +112,7 @@ export class Citta {
     this.gruppo.add(this.notte, this.giorno);
     this.gruppo.traverse((o) => {
       o.raycast = () => undefined;
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
       o.renderOrder = -0.8;
     });
     this.setNotte(eNotte);

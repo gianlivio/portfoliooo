@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { PELO_ACQUA } from "../condivisi";
 import { ANGOLO_ZONA } from "../zona";
-import { alone, fra, generatore, liberaTutto } from "./comuni";
+import { alone, fra, generatore, liberaTutto, siScarta } from "./comuni";
 import { rilievo } from "./meraviglie";
 
 /**
@@ -429,7 +429,7 @@ export class TempioEtna {
     altare.o.position.y = 0;
 
     this.gruppo.traverse((o) => {
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
     });
     this.setNotte(false);
     // fermo, se nessuno lo aggiorna: il tempio intero coi fedeli

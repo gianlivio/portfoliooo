@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { ANGOLO_ULIVETO, PASSO } from "../zona";
 import { PELO_ACQUA } from "../condivisi";
-import { alone, fra, generatore, liberaTutto, tela } from "./comuni";
+import { alone, fra, generatore, liberaTutto, tela, siScarta } from "./comuni";
 
 /*
  * Il podere dell'ulivo, a destra dell'ingresso dell'uliveto: l'albero nel varco fra il cancello e la prima carta,
@@ -550,7 +550,7 @@ export class Ulivo {
     this.gruppo.add(this.persone);
 
     this.gruppo.traverse((o) => {
-      o.frustumCulled = false;
+      o.frustumCulled = siScarta(o);
       o.raycast = () => undefined;
     });
     this.setNotte(notte);
