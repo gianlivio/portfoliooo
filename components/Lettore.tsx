@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { suono } from "./audio";
 
-type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string };
+type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string; liveNota: string };
 
 const minuti = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -96,6 +96,7 @@ export default function Lettore({ testi }: { testi: Testi }) {
           }}
         />
       </div>
+      {stato.live && <p className="lettore-nota">{testi.liveNota}</p>}
     </div>
   );
 }

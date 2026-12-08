@@ -517,7 +517,7 @@ export default function Esperienza({
         </p>
 
         {suonaJuan && (
-          <Lettore testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live }} />
+          <Lettore testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live, liveNota: d.audio.liveNota }} />
         )}
         {suonaJuan && !suonaLive && (
           <nav className="ascolta" aria-label={d.audio.ascolta}>
