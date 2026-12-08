@@ -86,7 +86,17 @@ export default function Esperienza({
   const [audio, setAudio] = useState<Modo>("spento");
   // mentre suona un pezzo di Juan Lee, in basso a sinistra i link all'album
   const [suonaJuan, setSuonaJuan] = useState(false);
-  useEffect(() => suono.ascolta(() => setSuonaJuan(!!suono.pezzo())), []);
+  // il live set non è nell'album: mentre suona, i link a Semeiosis non c'entrano
+  const [suonaLive, setSuonaLive] = useState(false);
+  useEffect(
+    () =>
+      suono.ascolta(() => {
+        const p = suono.pezzo();
+        setSuonaJuan(!!p);
+        setSuonaLive(!!p?.live);
+      }),
+    []
+  );
   const testiMusica = useMemo<[string, string]>(
     () => [d.audio.musica, d.audio.silenzio],
     [d],
@@ -507,9 +517,9 @@ export default function Esperienza({
         </p>
 
         {suonaJuan && (
-          <Lettore testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi }} />
+          <Lettore testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live }} />
         )}
-        {suonaJuan && (
+        {suonaJuan && !suonaLive && (
           <nav className="ascolta" aria-label={d.audio.ascolta}>
             <span className="ascolta-testo">{d.audio.ascolta}</span>
             {musica.map((m) => (

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { suono } from "./audio";
 
-type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string };
+type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string };
 
 const minuti = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -15,7 +15,7 @@ export default function Lettore({ testi }: { testi: Testi }) {
   const leggi = () => {
     const p = suono.pezzo();
     const pos = suono.posizione();
-    return p && pos ? { titolo: p.titolo, artista: p.artista, t: pos.t, durata: pos.durata, fermo: suono.fermo() } : null;
+    return p && pos ? { titolo: p.titolo, artista: p.artista, live: p.live, t: pos.t, durata: pos.durata, fermo: suono.fermo() } : null;
   };
   const [stato, setStato] = useState(leggi);
   const [volume, setVolume] = useState(() => suono.volume());
@@ -34,6 +34,7 @@ export default function Lettore({ testi }: { testi: Testi }) {
       <div className="lettore-riga">
         <p className="lettore-titolo">
           <span>{stato.artista}</span> {stato.titolo}
+          {stato.live && <span className="lettore-live">{testi.live}</span>}
         </p>
         <button className="lettore-tasto" onClick={() => suono.cambiaBrano(-1)} aria-label={testi.prima} title={testi.prima}>
           ‹

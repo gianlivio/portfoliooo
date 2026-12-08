@@ -33,7 +33,7 @@ export const SOTTOFONDO: { url: string | null; volume: number } = { url: null, v
  * al suo posto suona il loop sintetizzato.
  */
 /** url: un file solo, o due (giorno e notte) che girano lo stesso giro ma partono da punti diversi */
-export type Brano = { url: string | { giorno: string; notte: string }; titolo: string; quarti: number; bpm: number; volume: number };
+export type Brano = { url: string | { giorno: string; notte: string }; titolo: string; quarti: number; bpm: number; volume: number; live?: boolean };
 const urlDi = (b: Brano, notte: boolean) => (typeof b.url === "string" ? b.url : notte ? b.url.notte : b.url.giorno);
 export const ARTISTA = "Juan Lee";
 /**
@@ -49,6 +49,9 @@ export const BRANI: Brano[] = [
   { url: "/audio/juan-lee-epigenetica.mp3", titolo: "Epigenetica", quarti: 1032, bpm: 120, volume: 0.8 },
   { url: "/audio/juan-lee-rizoma.mp3", titolo: "Rizoma", quarti: 1100, bpm: 120, volume: 0.8 },
   { url: "/audio/juan-lee-semiosi-illimitata.mp3", titolo: "Semiosi Illimitata", quarti: 950, bpm: 150, volume: 0.8 },
+  // dopo l'album, il live set inedito suonato una volta sola alla serata Forever Ravers: 36 minuti a 160 BPM.
+  // Portato a -16 LUFS come gli altri, che però misurano circa -14,8: il volume più alto pareggia il pezzo.
+  { url: "/audio/juan-lee-forever-ravers.mp3", titolo: "Forever Ravers", quarti: 5805, bpm: 160, volume: 0.9, live: true },
 ];
 
 const CHIAVE = "audio";
@@ -490,10 +493,10 @@ class Suono {
   }
 
   /** Che cosa suona: per la scritta sopra lo studietto. Null se non suona il pezzo vero. */
-  pezzo(): { artista: string; titolo: string; bpm: number; indice: number; quanti: number } | null {
+  pezzo(): { artista: string; titolo: string; bpm: number; indice: number; quanti: number; live: boolean } | null {
     if (this.modo !== "loop" || !this.brano || this.branoRotto) return null;
     const b = BRANI[this.indice];
-    return { artista: ARTISTA, titolo: b.titolo, bpm: b.bpm, indice: this.indice, quanti: BRANI.length };
+    return { artista: ARTISTA, titolo: b.titolo, bpm: b.bpm, indice: this.indice, quanti: BRANI.length, live: !!b.live };
   }
 
   /** Il volume generale, da 0 a 1: si ricorda per le visite dopo. */
