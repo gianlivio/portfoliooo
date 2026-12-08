@@ -84,19 +84,9 @@ export default function Esperienza({
   );
   const [tema, setTema] = useState<Tema>("scuro");
   const [audio, setAudio] = useState<Modo>("spento");
-  // mentre suona un pezzo di Juan Lee, in basso a sinistra i link all'album
+  // mentre suona un pezzo di Juan Lee, in basso a sinistra il lettore (coi link all'album, o la nota sul live)
   const [suonaJuan, setSuonaJuan] = useState(false);
-  // il live set non è nell'album: mentre suona, i link a Semeiosis non c'entrano
-  const [suonaLive, setSuonaLive] = useState(false);
-  useEffect(
-    () =>
-      suono.ascolta(() => {
-        const p = suono.pezzo();
-        setSuonaJuan(!!p);
-        setSuonaLive(!!p?.live);
-      }),
-    []
-  );
+  useEffect(() => suono.ascolta(() => setSuonaJuan(!!suono.pezzo())), []);
   const testiMusica = useMemo<[string, string]>(
     () => [d.audio.musica, d.audio.silenzio],
     [d],
@@ -517,19 +507,11 @@ export default function Esperienza({
         </p>
 
         {suonaJuan && (
-          <Lettore testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live, liveNota: d.audio.liveNota }} />
+          <Lettore
+            testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live, liveNota: d.audio.liveNota, album: d.audio.ascolta }}
+            link={musica}
+          />
         )}
-        {suonaJuan && !suonaLive && (
-          <nav className="ascolta" aria-label={d.audio.ascolta}>
-            <span className="ascolta-testo">{d.audio.ascolta}</span>
-            {musica.map((m) => (
-              <a key={m.nome} href={m.href} target="_blank" rel="noopener noreferrer">
-                {m.nome}
-              </a>
-            ))}
-          </nav>
-        )}
-
         {elencoAperto && (
           <button className="elenco-chiudi" onClick={() => setElencoAperto(false)} aria-label={d.vignetta.chiudi}>
             <span aria-hidden="true">×</span>

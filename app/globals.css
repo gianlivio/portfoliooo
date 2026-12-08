@@ -520,25 +520,6 @@ html.con-elenco .elenco{outline:none}
 .elenco li > a{display:inline-block;margin-top:.6rem;font-family:var(--mono);font-size:.8rem}
 html.con-scena.con-elenco .elenco{padding-inline:max(2rem,calc((100vw - 54rem) / 2))}
 
-/* mentre suona un pezzo di Juan Lee: i link all'album, in basso a sinistra, lontano da "Scrivimi" */
-.ascolta{
-  position:fixed;left:1.75rem;bottom:1.6rem;z-index:20;max-width:min(34rem,calc(100% - 13rem));
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .8rem;
-  padding:.55rem .95rem;border-radius:1.1rem;
-  background:rgba(14,13,18,.72);color:#F3F1EB;border:1px solid rgba(243,241,235,.18);
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;line-height:1.5;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  animation:ascolta-entra .4s ease both;
-}
-.ascolta-testo{color:rgba(243,241,235,.66)}
-.ascolta a{color:inherit;text-decoration:underline;text-decoration-color:rgba(243,241,235,.35);text-underline-offset:.2em}
-.ascolta a:hover,.ascolta a:focus-visible{text-decoration-color:currentColor}
-html[data-tema="chiaro"] .ascolta{background:rgba(251,250,247,.86);color:#16171A;border-color:rgba(22,23,26,.14)}
-html[data-tema="chiaro"] .ascolta-testo{color:rgba(22,23,26,.6)}
-html[data-tema="chiaro"] .ascolta a{text-decoration-color:rgba(22,23,26,.3)}
-@keyframes ascolta-entra{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}
-@media (max-width:759px){.ascolta{left:1rem;bottom:1.25rem;max-width:calc(100% - 10.5rem);font-size:.66rem;padding:.5rem .75rem}}
-@media (prefers-reduced-motion:reduce){.ascolta{animation:none}}
 
 /* ---------- il lettore della musica ---------- */
 .lettore{
@@ -556,12 +537,14 @@ html[data-tema="chiaro"] .ascolta a{text-decoration-color:rgba(22,23,26,.3)}
   z-index:25;
   animation:entra .5s var(--curva);
 }
-.lettore-riga{display:flex;align-items:center;gap:.6rem}
+/* le righe sono figlie di una griglia: senza min-width:0 si allargano quanto il titolo e spingono fuori i tasti */
+.lettore-riga{display:flex;align-items:center;gap:.6rem;min-width:0}
 .lettore-titolo{flex:1;min-width:0;margin:0;font-family:var(--serif);font-weight:300;font-size:1.05rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lettore-titolo span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio)}
-/* il live set: un'etichetta accanto al titolo, non sotto */
-.lettore-titolo .lettore-live{display:inline;margin-left:.5em}
+/* il live set: l'etichetta sotto il titolo (lo span è già in blocco, mono e grigio come il nome sopra) */
 .lettore-nota{margin:0;font-family:var(--mono);font-size:.64rem;line-height:1.45;color:var(--grigio)}
+.lettore-album a{color:var(--testo);text-decoration:underline;text-decoration-color:var(--bordo);text-underline-offset:.2em}
+.lettore-album a:hover,.lettore-album a:focus-visible{text-decoration-color:currentColor}
 .lettore-tasto{width:1.9rem;height:1.9rem;flex:none;border-radius:50%;border:1px solid var(--bordo);background:transparent;color:var(--testo);font-size:1.1rem;line-height:1;cursor:pointer}
 .lettore-tasto:hover{border-color:var(--testo)}
 .lettore-tasto--grande{width:2.3rem;height:2.3rem;display:grid;place-items:center;background:var(--testo);border-color:var(--testo)}
@@ -569,7 +552,8 @@ html[data-tema="chiaro"] .ascolta a{text-decoration-color:rgba(22,23,26,.3)}
 .lettore-segno-play{width:0;height:0;margin-left:3px;border-left:.62rem solid var(--fondo);border-top:.38rem solid transparent;border-bottom:.38rem solid transparent}
 .lettore-tempo,.lettore-etichetta{font-family:var(--mono);font-size:.66rem;color:var(--grigio);min-width:2.6rem}
 .lettore-tempo:last-child{text-align:right}
-.lettore-cursore{flex:1;accent-color:var(--blu-chiaro);height:1rem;cursor:pointer}
+.lettore-cursore{flex:1;min-width:0;width:100%;accent-color:var(--blu-chiaro);height:1rem;cursor:pointer}
 @media (max-width:759px){
-  .lettore{left:1rem;bottom:4.1rem;width:calc(100% - 10.5rem);min-width:14rem}
+  /* tutta la larghezza, sopra «Scrivimi» e i link dell'album: accanto ai tasti il titolo non ci stava */
+  .lettore{left:1rem;bottom:4.9rem;width:calc(100% - 2rem);min-width:0}
 }

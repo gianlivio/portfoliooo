@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import { suono } from "./audio";
 
-type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string; liveNota: string };
+type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string; liveNota: string; album: string };
 
 const minuti = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 /**
  * Il lettore del pezzo: compare in basso a sinistra quando suona la musica di Juan Lee.
- * Il titolo, il pezzo prima, fermo e riprendi, il pezzo dopo, il cursore per spostarsi nel brano, il volume.
+ * Il titolo, il pezzo prima, fermo e riprendi, il pezzo dopo, il cursore per spostarsi nel brano, il volume;
+ * in fondo i link all'album, o per il live set la nota sulla serata (dentro il riquadro: fuori, sul telefono, si sovrapponevano).
  */
-export default function Lettore({ testi }: { testi: Testi }) {
+export default function Lettore({ testi, link }: { testi: Testi; link: readonly { nome: string; href: string }[] }) {
   const leggi = () => {
     const p = suono.pezzo();
     const pos = suono.posizione();
@@ -96,7 +97,21 @@ export default function Lettore({ testi }: { testi: Testi }) {
           }}
         />
       </div>
-      {stato.live && <p className="lettore-nota">{testi.liveNota}</p>}
+      {stato.live ? (
+        <p className="lettore-nota">{testi.liveNota}</p>
+      ) : (
+        <nav className="lettore-nota lettore-album" aria-label={testi.album}>
+          {testi.album}{" "}
+          {link.map((m, i) => (
+            <span key={m.nome}>
+              {i > 0 && " · "}
+              <a href={m.href} target="_blank" rel="noopener noreferrer">
+                {m.nome}
+              </a>
+            </span>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
