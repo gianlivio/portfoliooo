@@ -827,8 +827,9 @@ export class Zona {
     this.musicista.gruppo.position.set(0, 0, -0.5);
     this.studio.gruppo.add(this.musicista.gruppo);
     this.musicista.setNotte(notte);
-    // il ragazzino: a terra fra la cassettiera e il giradischi, davanti al pianoforte, di spalle a chi guarda
-    this.ragazzino.gruppo.position.set(1.92, 0, -0.18);
+    // il ragazzino: a terra, di spalle a chi guarda, più verso il centro della stanza: davanti alla cassettiera,
+    // sull'orlo del tappeto
+    this.ragazzino.gruppo.position.set(1.15, 0, -0.8);
     this.ragazzino.gruppo.rotation.y = 0.12;
     this.gruppo.add(this.ragazzino.gruppo);
     this.ragazzino.setNotte(notte);

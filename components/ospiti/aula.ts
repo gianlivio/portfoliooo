@@ -357,6 +357,24 @@ class Eco {
     // i capelli grigi, pettinati all'indietro: la fronte alta, sopra e ai lati folti fino alla nuca
     mesh(new THREE.SphereGeometry(1, 22, 12, Math.PI * 0.82, Math.PI * 1.36, Math.PI * 0.2, Math.PI * 0.42).scale(0.108, 0.13, 0.12).translate(0, 0.12, -0.004), COL.capelli, h);
     mesh(new THREE.SphereGeometry(1, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.36).rotateX(-0.42).scale(0.112, 0.14, 0.124).translate(0, 0.118, -0.012), COL.capelli, h);
+    // sopra, le ciocche pettinate all'indietro: dall'attaccatura alta (più alta alle tempie) passano sulla testa
+    // e scendono verso la nuca, in due grigi che si alternano; ai lati, sopra le orecchie, il volume dei capelli folti
+    for (let i = 0; i < 11; i++) {
+      const fi = -1.05 + (2.1 * i) / 10;
+      const a0 = 0.62 - 0.32 * Math.abs(fi), a1 = -1.85 + 0.25 * Math.abs(fi);
+      const punti: THREE.Vector3[] = [];
+      for (let k = 0; k <= 10; k++) {
+        const a = a0 + (a1 - a0) * (k / 10);
+        // sul cranio: l'angolo a scorre dalla fronte alla nuca, fi apre la ciocca verso il lato
+        const v = V(-Math.sin(fi) * Math.cos(a), Math.cos(fi) * Math.cos(a), Math.sin(a));
+        const gonfio = 1.06 + 0.035 * Math.sin((k / 10) * Math.PI);
+        punti.push(V(v.x * 0.099 * gonfio, 0.12 + v.y * 0.122 * gonfio, v.z * 0.111 * gonfio));
+      }
+      const curva = new THREE.CatmullRomCurve3(punti);
+      const g = new THREE.TubeGeometry(curva, 24, 0.016, 7, false);
+      mesh(g, i % 2 ? COL.capelli : "#BDB8B0", h);
+    }
+    for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(1, 14, 10).scale(0.03, 0.052, 0.074).translate(s * 0.097, 0.135, -0.03), "#B3AEA6", h);
     // gli occhiali: montatura nera spessa, due lenti un poco squadrate, il ponte, le aste fino alle orecchie
     for (const s of [-1, 1]) {
       mesh(new THREE.TorusGeometry(0.026, 0.0058, 8, 24).scale(1.3, 0.8, 1).translate(s * 0.042, 0.139, 0.116), COL.occhiali, h);

@@ -159,14 +159,15 @@ class Ragazzino {
       punti.push(CIMA.clone());
       mesh(tubo(punti, (f) => 0.013 * (1 - 0.3 * f)), COL.rasta, h);
     }
-    // la conchiglia: un cono alto, inclinato appena all'indietro, con la ciocca avvolta attorno che sale e si stringe
-    const ALTO = 0.21, BASE = 0.072;
+    // la conchiglia: un cono alto, inclinato appena all'indietro, e attorno quattro grosse ciocche intrecciate
+    // che salgono a spirale e si stringono in punta; più grande di prima, perché da lontano si legga
+    const ALTO = 0.27, BASE = 0.088;
     const sulCono = (f: number, a: number, fuori: number) => {
       const r = BASE * Math.pow(1 - f, 0.85) + fuori * (1 - 0.6 * f);
       return V(Math.sin(a) * r, 0.2 + f * ALTO, -0.02 + Math.cos(a) * r - f * 0.045);
     };
     const asse: THREE.Vector2[] = [];
-    for (let k = 0; k <= 12; k++) asse.push(new THREE.Vector2(BASE * Math.pow(1 - k / 12, 0.85) * 0.92, k / 12));
+    for (let k = 0; k <= 12; k++) asse.push(new THREE.Vector2(BASE * Math.pow(1 - k / 12, 0.85) * 0.8, k / 12));
     const cono = new THREE.LatheGeometry(asse, 16);
     // il cono del tornio: si piega all'indietro come la spirale
     const pos = cono.attributes.position;
@@ -176,13 +177,15 @@ class Ragazzino {
     }
     cono.computeVertexNormals();
     mesh(cono, COL.rasta, h);
-    const giro: THREE.Vector3[] = [];
-    const GIRI = 3.1, N = 120;
-    for (let k = 0; k <= N; k++) {
-      const f = (k / N) * 0.96;
-      giro.push(sulCono(f, f * GIRI * Math.PI * 2, 0.016));
+    const GIRI = 1.7, N = 90;
+    for (let c = 0; c < 4; c++) {
+      const giro: THREE.Vector3[] = [];
+      for (let k = 0; k <= N; k++) {
+        const f = (k / N) * 0.97;
+        giro.push(sulCono(f, (c / 4) * Math.PI * 2 + f * GIRI * Math.PI * 2, 0.022));
+      }
+      mesh(tubo(giro, (f) => 0.031 * (1 - f) + 0.009 * f), COL.rasta, h);
     }
-    mesh(tubo(giro, (f) => 0.027 * (1 - f) + 0.007 * f), COL.rasta, h);
     this.busto.add(h);
     // le braccia: maniche corte, poi la pelle; le mani
     for (const s of ["s", "d"]) {
