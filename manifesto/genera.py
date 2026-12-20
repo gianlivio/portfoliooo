@@ -81,6 +81,7 @@ def genera(lingua):
 <link rel="alternate" hreflang="es" href="{SITO}/es">
 <link rel="alternate" hreflang="x-default" href="{SITO}/it">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="{meta['titolo']}">
 <meta property="og:description" content="{meta['descrizione']}">
 <meta property="og:type" content="profile">
