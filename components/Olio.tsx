@@ -172,7 +172,7 @@ export default function Olio({ d, lingua }: { d: Dizionario; lingua: Lingua }) {
 
   const testata = (
     <header className="olio-testata cv-testata">
-      <Link className="olio-torna" href={`/${lingua}`}>
+      <Link className="olio-torna" href={lingua === "it" ? "/it/stanza" : `/${lingua}`}>
         <span aria-hidden="true">←</span> {o.torna}
       </Link>
       <nav className="olio-comandi" aria-label={d.testata.lingua}>
