@@ -112,7 +112,7 @@ IT = {
     "profilo": [
         "Profilo",
         "Sviluppatore full stack freelance con partita IVA. Lavoro da remoto per aziende e professionisti su e-commerce, siti e applicazioni web: sviluppo da zero, manutenzione, integrazioni con servizi esterni, tracciamento e SEO tecnica.",
-        "Su Open2B/Scriggo ho costruito da zero il tema di **shop.puntoluce.net**, e-commerce di materiale elettrico da circa 20.000 € di fatturato al giorno, e per quasi due anni ne ho curato checkout, integrazioni e applicazioni interne. Per i progetti nuovi lavoro in Next.js e TypeScript.",
+        "Su Open2B/Scriggo ho costruito da zero il tema di **shop.puntoluce.net**, e-commerce B2B e B2C di materiale elettrico, e per quasi due anni ne ho curato checkout, integrazioni e applicazioni interne. Per i progetti nuovi lavoro in Next.js e TypeScript.",
         "La formazione in filosofia e semiotica all'Università di Bologna mi porta a occuparmi anche dei testi: copy, struttura dei contenuti, SEO editoriale.",
     ],
     "sezioni": [
@@ -258,7 +258,7 @@ EN = {
     "profilo": [
         "Profile",
         "Freelance full stack developer, registered as self-employed in Italy (P.IVA). I work remotely for companies and professionals on e-commerce, websites and web applications: builds from scratch, maintenance, third-party integrations, tracking and technical SEO.",
-        "On Open2B/Scriggo I built from scratch the theme of **shop.puntoluce.net**, an electrical supplies e-commerce turning over around €20,000 a day, and for almost two years I looked after its checkout, integrations and internal applications. For new projects I work in Next.js and TypeScript.",
+        "On Open2B/Scriggo I built from scratch the theme of **shop.puntoluce.net**, a B2B and B2C electrical supplies e-commerce, and for almost two years I looked after its checkout, integrations and internal applications. For new projects I work in Next.js and TypeScript.",
         "My background in philosophy and semiotics at the University of Bologna means I also handle the text: copy, content structure, editorial SEO.",
     ],
     "sezioni": [
@@ -404,7 +404,7 @@ ES = {
     "profilo": [
         "Perfil",
         "Desarrollador full stack freelance (autónomo, P.IVA italiana). Trabajo en remoto para empresas y profesionales en e-commerce, sitios y aplicaciones web: desarrollo desde cero, mantenimiento, integraciones con servicios externos, seguimiento y SEO técnico.",
-        "En Open2B/Scriggo construí desde cero el tema de **shop.puntoluce.net**, un e-commerce de material eléctrico que factura unos 20.000 € al día, y durante casi dos años me ocupé de su checkout, sus integraciones y sus aplicaciones internas. En los proyectos nuevos trabajo con Next.js y TypeScript.",
+        "En Open2B/Scriggo construí desde cero el tema de **shop.puntoluce.net**, un e-commerce B2B y B2C de material eléctrico, y durante casi dos años me ocupé de su checkout, sus integraciones y sus aplicaciones internas. En los proyectos nuevos trabajo con Next.js y TypeScript.",
         "Por mi formación en filosofía y semiótica (Universidad de Bolonia) me ocupo también de los textos: copy, estructura de contenidos, SEO editorial.",
     ],
     "sezioni": [
