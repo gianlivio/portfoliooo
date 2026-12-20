@@ -228,8 +228,8 @@
     },
     "futuraauthor": {
       "tipo": "Platform · AI agents",
-      "titolo": "Futura Auctor",
-      "riga": "A platform that produces and publishes content built for Google and generative search, written by AI agents and reviewed by people. An in-house project, developed with a colleague, still under construction.",
+      "titolo": "AuctoRank",
+      "riga": "A platform that produces and publishes content built for Google and generative search, written by AI agents and reviewed by people. An in-house project, developed with a colleague, now online.",
       "ruolo": "Web development, editorial strategy and prompt engineering · with a colleague",
       "compiti": [
         "Website development in Next.js and Tailwind.",

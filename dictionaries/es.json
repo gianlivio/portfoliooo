@@ -228,8 +228,8 @@
     },
     "futuraauthor": {
       "tipo": "Plataforma · agentes de IA",
-      "titolo": "Futura Auctor",
-      "riga": "Plataforma que produce y publica contenidos pensados para la búsqueda en Google y en los motores generativos, escritos por agentes de IA y revisados por personas. Proyecto propio, desarrollado con un colega, todavía en construcción.",
+      "titolo": "AuctoRank",
+      "riga": "Plataforma que produce y publica contenidos pensados para la búsqueda en Google y en los motores generativos, escritos por agentes de IA y revisados por personas. Proyecto propio, desarrollado con un colega, ya en línea.",
       "ruolo": "Desarrollo web, estrategia editorial y prompt engineering · con un colega",
       "compiti": [
         "Desarrollo del sitio en Next.js y Tailwind.",

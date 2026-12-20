@@ -131,9 +131,9 @@ const elenco: Lavoro[] = [
     sezione: "sviluppo",
     posto: { piano: 2, passo: 2.5 },
     anno: "2026 →",
-    motivo: "cantiere",
+    motivo: "sito",
     tinta: "#0E0E0E",
-    link: null,
+    link: { href: "https://www.auctorank.it", etichetta: "auctorank.it" },
   },
   {
     id: "ndnluxury",

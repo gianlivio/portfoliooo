@@ -18,6 +18,7 @@ const lavori = {
   osservatorio: "https://osservatorioaccoglienza.org/paesi",
   violenza: "https://violenzacontrogliuomini.org",
   livellozero: "https://livellozero.games",
+  futuraauthor: "https://www.auctorank.it",
   ndnluxury: "https://www.ndnluxury.com",
   esh: "https://www.eshousing.com",
   beautybroker: "https://www.beautybrokerworld.com",
