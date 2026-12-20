@@ -4,7 +4,7 @@
  *
  * motivo: il disegno della copertina quando manca la schermata del sito.
  * tinta: colore di fondo della copertina, dalle sei tinte del vecchio sfondo.
- * Le schermate vere, se presenti, sono in public/lavori/<id>.jpg e sono elencate
+ * Le schermate vere, se presenti, sono in public/lavori/<id>.webp e sono elencate
  * in content/schermate.json (lo genera scripts/schermate.sh).
  */
 
@@ -26,8 +26,9 @@ export type Supporto = "sedia" | "arnia" | "gommone";
  * e accanto alla zona va lasciato libero chi suona i sintetizzatori; fra Sanires e l'Osservatorio (da 9,8 a 10,55)
  * c'è Umberto Eco alla lavagna, ai piedi di Bologna (components/ospiti/aula.ts).
  * supporto: l'oggetto che accompagna il lavoro (components/lavori3d/supporti.ts), solo per alcuni.
+ * scala: quanto rimpicciolire il pannello rispetto al suo piano (i lavori di solo copywriting, più piccoli degli altri).
  */
-export type Posto = { piano: 1 | 2 | 3; passo: number; supporto?: Supporto };
+export type Posto = { piano: 1 | 2 | 3; passo: number; supporto?: Supporto; scala?: number };
 
 export type Lavoro = {
   id: string;
@@ -201,7 +202,7 @@ const elenco: Lavoro[] = [
   {
     id: "copystudio",
     sezione: "editoria",
-    posto: { piano: 3, passo: 15.0 },
+    posto: { piano: 3, passo: 15.0, scala: 0.8 },
     anno: "2023–2024",
     motivo: "testo",
     tinta: "#CDCBD6",
@@ -210,7 +211,7 @@ const elenco: Lavoro[] = [
   {
     id: "hetaweb",
     sezione: "editoria",
-    posto: { piano: 3, passo: 1.95 },
+    posto: { piano: 3, passo: 1.95, scala: 0.8 },
     anno: "2023",
     motivo: "testo",
     tinta: "#D2CFBE",

@@ -65,6 +65,8 @@ type Props = {
   testoUlivo: string;
   /** il clic sull'ingresso dell'uliveto, col punto dello schermo da cui parte il passaggio */
   onOlio: (x: number, y: number) => void;
+  /** dove guarda la camera (angolo sull'anello): lo scrive la regia, Invio apre la carta lì davanti */
+  sguardoRef?: { current: number };
 };
 
 /* Ogni tema cambia più dei colori: luce, densità, peso dei segni. */
@@ -392,6 +394,7 @@ function Carte({
   }, [supporti, tema]);
 
   useEffect(() => {
+    mondo.cartaSotto = sopra !== null;
     document.body.style.cursor = sopra ? "pointer" : "";
     if (sopra) suono.effetto("sfiora");
     return () => {
@@ -937,7 +940,7 @@ function Ambiente({ tema }: { tema: Tema }) {
 /* ----------------------------------------------------------------- camera */
 
 function Regia({
-  carte, selezionato, focale, onSeleziona, onInteragisci, ridotto, stretto, conIngresso,
+  carte, selezionato, focale, onSeleziona, onInteragisci, ridotto, stretto, conIngresso, sguardoRef,
 }: Omit<Props, "onPronta" | "tema" | "testiMusica" | "testiEco" | "testoUlivo" | "onOlio">) {
   const { camera, gl } = useThree();
   const s = useRef({
@@ -946,6 +949,8 @@ function Regia({
     pitch: conIngresso && !ridotto ? -0.22 : SGUARDO,
     vy: 0,
     trascina: false, lx: 0, ly: 0, ultimo: -1e9,
+    /** l'ultima volta che il mouse si è mosso sulla scena: mentre si punta, la rotazione automatica aspetta */
+    mouse: -1e9,
   });
   const selRif = useRef(selezionato);
   useEffect(() => {
@@ -985,13 +990,18 @@ function Regia({
       s.current.ultimo = performance.now();
       onInteragisci();
     };
+    const punta = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") s.current.mouse = performance.now();
+    };
     el.addEventListener("pointerdown", giu);
+    el.addEventListener("pointermove", punta);
     window.addEventListener("pointermove", muovi);
     window.addEventListener("pointerup", su);
     window.addEventListener("pointercancel", su);
     el.addEventListener("wheel", rotella, { passive: false });
     return () => {
       el.removeEventListener("pointerdown", giu);
+      el.removeEventListener("pointermove", punta);
       window.removeEventListener("pointermove", muovi);
       window.removeEventListener("pointerup", su);
       window.removeEventListener("pointercancel", su);
@@ -1038,12 +1048,15 @@ function Regia({
         st.yaw += st.vy;
         st.vy *= Math.pow(0.92, dt * 60);
         const fermo = performance.now() - st.ultimo > 3000;
-        if (fermo && !ridotto) st.yaw += dt * 0.018;
+        // la stanza gira da sola, ma non mentre si punta una carta: altrimenti la carta scivola via sotto il clic
+        const puntando = mondo.cartaSotto || performance.now() - st.mouse < 4000;
+        if (fermo && !ridotto && !puntando) st.yaw += dt * 0.018;
       }
       if (!st.trascina) st.pitch = THREE.MathUtils.lerp(st.pitch, SGUARDO, ease(1.1));
       posB.set(0, 0, 0);
     }
 
+    if (sguardoRef) sguardoRef.current = st.yaw;
     camera.position.lerp(posB, ease(i >= 0 ? 2.4 : 1.4));
     guarda
       .set(

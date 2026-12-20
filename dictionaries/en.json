@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Gianlivio Iemolo — Full Stack Web Developer",
-    "descrizione": "Freelance full stack developer: websites from scratch, Open2B e-commerce, custom management software, GA4, Meta and Google Ads tracking, GDPR, accessibility, SEO and GEO. Working remotely in Italian, English and Spanish.",
+    "descrizione": "Freelance full stack developer. Mostly Open2B e-commerce and data: themes, integrations, GA4, Meta and Google Ads tracking, SEO and GEO. Also websites from scratch, custom management software, GDPR and accessibility. Working remotely in Italian, English and Spanish.",
     "mestiere": "Full Stack Web Developer"
   },
   "nome": "Gianlivio Iemolo",
@@ -19,7 +19,7 @@
     "shop": {
       "tipo": "E-commerce · Open2B",
       "titolo": "shop.puntoluce.net",
-      "riga": "B2B and B2C e-commerce for electrical and plumbing/HVAC supplies on Open2B, in four languages (IT/EN/ES/FR), turning over around €20,000 a day. I built the store theme from scratch and looked after its development and maintenance for almost two years.",
+      "riga": "B2B and B2C e-commerce for electrical and plumbing/HVAC supplies on Open2B, in four languages (IT/EN/ES/FR). I built the store theme from scratch and looked after its development and maintenance for almost two years.",
       "ruolo": "Full stack developer · Punto Luce / EDIF · employee",
       "compiti": [
         "New theme built from scratch on Open2B/Scriggo: home, product lists and pages, cart, customer area; mobile-first, dark mode, dynamic filters.",
@@ -272,7 +272,7 @@
   },
   "modulo": {
     "titolo": "What do you need?",
-    "sottotitolo": "Websites from scratch, showcase sites, e-commerce, custom management software. GA4, Meta and Google Ads tracking, GDPR, accessibility, SEO and GEO for online visibility and authority: whatever it takes to bring a business or a personal profile online. Tell me where things stand now.",
+    "sottotitolo": "Websites from scratch, showcase sites, e-commerce, custom management software. GA4, Meta and Google Ads tracking, GDPR, accessibility, SEO and GEO to be found by search engines and AI: whatever it takes to bring a business or a personal profile online. Tell me where things stand now.",
     "nome": "Name",
     "email": "Email",
     "messaggio": "Message",
@@ -294,7 +294,7 @@
         "GDPR and consent",
         "Accessibility",
         "SEO and GEO",
-        "Online visibility and authority",
+        "Being found online",
         "Business digitalisation",
         "Other"
       ]
@@ -323,6 +323,8 @@
     "musica": "Play music",
     "silenzio": "Stop music",
     "ascolta": "The album Semeiosis on",
+    "espandi": "Show all controls",
+    "riduci": "Collapse the player",
     "volume": "Volume",
     "posizione": "Track position",
     "prima": "Previous track",
@@ -333,6 +335,7 @@
     "liveNota": "Unreleased live set, played only once at the Forever Ravers night with Hesed and Inokines: the last live performance."
   },
   "avvio": "Semiosphere in alignment",
+  "fretta": "In a hurry? The text is already here: read the work",
   "ulivo": {
     "scritta": "KRYPTONITE"
   },

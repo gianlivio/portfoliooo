@@ -7,12 +7,23 @@ import { useEffect, useState } from "react";
  * sviluppatore) che si accendono a turno girando piano; sotto il nome e una riga che respira.
  * Quando la scena è pronta l'anello si apre verso chi guarda, come se ci si entrasse, e svanisce.
  * Resta almeno un attimo, perché non lampeggi; con "riduci movimento" niente giro, solo dissolvenza.
+ * Sotto, per chi ha fretta, il pulsante che apre l'elenco dei lavori in testo: la scena intanto continua a caricare.
  */
 const CARTE = 12;
 const MINIMO = 1700;
 const USCITA = 1100;
 
-export default function Avvio({ pronta, nome, testo }: { pronta: boolean; nome: string; testo: string }) {
+export default function Avvio({
+  pronta,
+  nome,
+  testo,
+  fretta,
+}: {
+  pronta: boolean;
+  nome: string;
+  testo: string;
+  fretta?: { testo: string; onApri: () => void };
+}) {
   const [minimo, setMinimo] = useState(false);
   const [via, setVia] = useState(false);
   useEffect(() => {
@@ -28,8 +39,8 @@ export default function Avvio({ pronta, nome, testo }: { pronta: boolean; nome: 
   if (via) return null;
   const passo = 360 / (CARTE + 1);
   return (
-    <div className={`avvio${chiude ? " avvio--chiude" : ""}`} aria-hidden="true">
-      <svg className="avvio-anello" viewBox="-100 -100 200 200">
+    <div className={`avvio${chiude ? " avvio--chiude" : ""}`}>
+      <svg className="avvio-anello" viewBox="-100 -100 200 200" aria-hidden="true">
         <circle className="avvio-orbita" r="70" />
         {Array.from({ length: CARTE }, (_, i) => (
           <rect
@@ -54,11 +65,16 @@ export default function Avvio({ pronta, nome, testo }: { pronta: boolean; nome: 
         />
         <circle className="avvio-centro" r="2.2" />
       </svg>
-      <p className="avvio-nome">{nome}</p>
-      <p className="avvio-testo">
+      <p className="avvio-nome" aria-hidden="true">{nome}</p>
+      <p className="avvio-testo" aria-hidden="true">
         {testo}
         <span className="avvio-punti" />
       </p>
+      {fretta && !chiude && (
+        <button className="avvio-fretta" onClick={fretta.onApri}>
+          {fretta.testo}
+        </button>
+      )}
     </div>
   );
 }

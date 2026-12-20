@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { suono } from "./audio";
 
-type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string; liveNota: string; album: string };
+type Testi = { volume: string; posizione: string; prima: string; dopo: string; pausa: string; riprendi: string; live: string; liveNota: string; album: string; espandi: string; riduci: string };
 
 const minuti = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -11,6 +11,7 @@ const minuti = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)
  * Il lettore del pezzo: compare in basso a sinistra quando suona la musica di Juan Lee.
  * Il titolo, il pezzo prima, fermo e riprendi, il pezzo dopo, il cursore per spostarsi nel brano, il volume;
  * in fondo i link all'album, o per il live set la nota sulla serata (dentro il riquadro: fuori, sul telefono, si sovrapponevano).
+ * Sul telefono parte ridotto a una riga, titolo e pausa: il tasto + mostra il resto.
  */
 export default function Lettore({ testi, link }: { testi: Testi; link: readonly { nome: string; href: string }[] }) {
   const leggi = () => {
@@ -22,6 +23,7 @@ export default function Lettore({ testi, link }: { testi: Testi; link: readonly 
   const [volume, setVolume] = useState(() => suono.volume());
   // mentre si trascina il cursore del brano, il tempo segue la mano e non il pezzo
   const [tiene, setTiene] = useState<number | null>(null);
+  const [aperto, setAperto] = useState(false);
 
   useEffect(() => {
     const giro = setInterval(() => setStato(leggi()), 250);
@@ -31,13 +33,13 @@ export default function Lettore({ testi, link }: { testi: Testi; link: readonly 
   if (!stato) return null;
   const t = tiene ?? stato.t;
   return (
-    <div className="lettore" role="group" aria-label={`${stato.artista} — ${stato.titolo}`}>
+    <div className={`lettore${aperto ? "" : " lettore--ridotto"}`} role="group" aria-label={`${stato.artista} — ${stato.titolo}`}>
       <div className="lettore-riga">
         <p className="lettore-titolo">
           <span>{stato.artista}</span> {stato.titolo}
           {stato.live && <span className="lettore-live">{testi.live}</span>}
         </p>
-        <button className="lettore-tasto" onClick={() => suono.cambiaBrano(-1)} aria-label={testi.prima} title={testi.prima}>
+        <button className="lettore-tasto lettore-prima" onClick={() => suono.cambiaBrano(-1)} aria-label={testi.prima} title={testi.prima}>
           ‹
         </button>
         <button
@@ -51,8 +53,17 @@ export default function Lettore({ testi, link }: { testi: Testi; link: readonly 
         >
           <span className={stato.fermo ? "lettore-segno-play" : "lettore-segno-pausa"} aria-hidden="true" />
         </button>
-        <button className="lettore-tasto" onClick={() => suono.cambiaBrano(1)} aria-label={testi.dopo} title={testi.dopo}>
+        <button className="lettore-tasto lettore-dopo" onClick={() => suono.cambiaBrano(1)} aria-label={testi.dopo} title={testi.dopo}>
           ›
+        </button>
+        <button
+          className="lettore-tasto lettore-apri"
+          onClick={() => setAperto((v) => !v)}
+          aria-expanded={aperto}
+          aria-label={aperto ? testi.riduci : testi.espandi}
+          title={aperto ? testi.riduci : testi.espandi}
+        >
+          <span aria-hidden="true">{aperto ? "−" : "+"}</span>
         </button>
       </div>
       <div className="lettore-riga">

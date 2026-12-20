@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Gianlivio Iemolo — Full Stack Web Developer",
-    "descrizione": "Sviluppatore full stack freelance: siti da zero, e-commerce Open2B, gestionali su misura, tracciamento GA4, Meta e Google Ads, GDPR, accessibilità, SEO e GEO. Da remoto, in italiano, inglese e spagnolo.",
+    "descrizione": "Sviluppatore full stack freelance. Soprattutto e-commerce su Open2B e dati: temi, integrazioni, tracciamento GA4, Meta e Google Ads, SEO e GEO. Poi siti da zero, gestionali su misura, GDPR e accessibilità. Da remoto, in italiano, inglese e spagnolo.",
     "mestiere": "Sviluppatore web full stack"
   },
   "nome": "Gianlivio Iemolo",
@@ -19,7 +19,7 @@
     "shop": {
       "tipo": "E-commerce · Open2B",
       "titolo": "shop.puntoluce.net",
-      "riga": "E-commerce B2B e B2C di materiale elettrico e termoidraulico su Open2B, in quattro lingue (IT/EN/ES/FR), con un fatturato di circa 20.000 € al giorno. Ho costruito da zero il tema del negozio e per quasi due anni ne ho curato sviluppo e manutenzione.",
+      "riga": "E-commerce B2B e B2C di materiale elettrico e termoidraulico su Open2B, in quattro lingue (IT/EN/ES/FR). Ho costruito da zero il tema del negozio e per quasi due anni ne ho curato sviluppo e manutenzione.",
       "ruolo": "Full stack developer · Punto Luce / EDIF · dipendente",
       "compiti": [
         "Tema nuovo costruito da zero su Open2B/Scriggo: home, liste e schede prodotto, carrello, area cliente; mobile-first, dark mode, filtri dinamici.",
@@ -272,7 +272,7 @@
   },
   "modulo": {
     "titolo": "Di cosa hai bisogno?",
-    "sottotitolo": "Siti da zero, vetrine, e-commerce, gestionali e software su misura. Tracciamento GA4, Meta e Google Ads, GDPR, accessibilità, SEO e GEO per visibilità e autorevolezza online: quello che serve per portare online un'azienda o un profilo personale. Raccontami com'è la situazione adesso.",
+    "sottotitolo": "Siti da zero, vetrine, e-commerce, gestionali e software su misura. Tracciamento GA4, Meta e Google Ads, GDPR, accessibilità, SEO e GEO per farsi trovare dai motori di ricerca e dalle IA: quello che serve per portare online un'azienda o un profilo personale. Raccontami com'è la situazione adesso.",
     "nome": "Nome",
     "email": "Email",
     "messaggio": "Messaggio",
@@ -294,7 +294,7 @@
         "GDPR e consenso",
         "Accessibilità",
         "SEO e GEO",
-        "Visibilità e autorevolezza online",
+        "Farsi trovare online",
         "Digitalizzazione dell'azienda",
         "Altro"
       ]
@@ -323,6 +323,8 @@
     "musica": "Accendi musica",
     "silenzio": "Spegni musica",
     "ascolta": "L'album Semeiosis su",
+    "espandi": "Mostra tutti i comandi",
+    "riduci": "Riduci il lettore",
     "volume": "Volume",
     "posizione": "Posizione nel brano",
     "prima": "Brano precedente",
@@ -333,6 +335,7 @@
     "liveNota": "Live set inedito, suonato una volta sola alla serata Forever Ravers, con Hesed e Inokines: l'ultima esibizione dal vivo."
   },
   "avvio": "Semiosfera in allineamento",
+  "fretta": "Hai fretta? Il testo c'è già: leggi i lavori",
   "ulivo": {
     "scritta": "CRIPTONITE"
   },

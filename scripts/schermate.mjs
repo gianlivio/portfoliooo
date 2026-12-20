@@ -1,11 +1,12 @@
-// Cattura le pagine dei siti dei lavori in public/lavori/<id>.jpg (pagina intera, fino a 2800 px)
+// Cattura le pagine dei siti dei lavori in public/lavori/<id>.webp (pagina intera, fino a 2800 px)
 // e scrive in content/schermate.json l'elenco delle catture riuscite.
 // Gira nell'azione GitHub .github/workflows/schermate.yml; in locale: node scripts/schermate.mjs
 import { chromium } from "playwright";
+import sharp from "sharp";
 import { writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 // shop.puntoluce.net e puntoluce.net/comefare sono dietro la verifica anti-bot di Cloudflare:
-// le loro schermate si aggiungono a mano in public/lavori/ (shop.jpg, blog.jpg).
+// le loro schermate si aggiungono a mano in public/lavori/ (shop.webp, blog.webp).
 // Un lavoro può chiedere la vista da telefono, che mette in primo piano ciò che sta in alto nella pagina
 // (per l'Osservatorio, il mappamondo coi flussi della pagina «Da dove arrivano»).
 const TELEFONO = new Set(["osservatorio"]);
@@ -62,17 +63,19 @@ for (const [id, url] of Object.entries(lavori)) {
     const alta = await pagina.evaluate((t) => Math.min(document.documentElement.scrollHeight, t), tetto);
     await pagina.setViewportSize({ width: largo, height: Math.max(basso, alta) });
     await pagina.waitForTimeout(tel ? 3000 : 1200);
-    await pagina.screenshot({ path: `public/lavori/${id}.jpg`, type: "jpeg", quality: 78 });
+    // in WebP pesano la metà dei JPEG: sono la parte più grossa del caricamento della scena
+    const scatto = await pagina.screenshot({ type: "png" });
+    await sharp(scatto).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 72 }).toFile(`public/lavori/${id}.webp`);
     await pagina.setViewportSize({ width: largo, height: basso });
     fatte.push(id);
     console.log("ok", id);
   } catch (e) {
     // se il sito non risponde resta la schermata precedente, se c'è
     console.log("non riuscita", id, e.message);
-    if (existsSync(`public/lavori/${id}.jpg`)) fatte.push(id);
+    if (existsSync(`public/lavori/${id}.webp`)) fatte.push(id);
   }
 }
 await browser.close();
 // le schermate aggiunte a mano restano valide
-for (const id of ["shop", "blog"]) if (existsSync(`public/lavori/${id}.jpg`)) fatte.push(id);
+for (const id of ["shop", "blog"]) if (existsSync(`public/lavori/${id}.webp`)) fatte.push(id);
 writeFileSync("content/schermate.json", JSON.stringify(fatte) + "\n");

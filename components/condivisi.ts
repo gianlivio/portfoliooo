@@ -24,10 +24,12 @@ export const SOLE = new THREE.Vector3(0.6, 0.35, 0.7).normalize();
  * ridotto: "riduci movimento" è attivo.
  * battito: il tempo del loop della drum machine (attivo solo a loop acceso); fase 0–1 dentro la battuta
  * da un quarto, n = numero del quarto dall'avvio del loop.
+ * cartaSotto: il mouse è su una carta (la rotazione automatica aspetta).
  */
 export const mondo = {
   modulo: false,
   ridotto: false,
+  cartaSotto: false,
   battito: { attivo: false, fase: 0, n: 0 },
 };
 

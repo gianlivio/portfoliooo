@@ -23,6 +23,21 @@ const Scena = dynamic(() => import("./Scena"), { ssr: false });
 const DISTANZE = { 1: 4.6, 2: 5.7, 3: 6.8 } as const;
 const GRANDEZZE = { 1: 1, 2: 0.88, 3: 0.76 } as const;
 
+/** L'indice della carta più vicina alla direzione in cui guarda la camera (angolo sull'anello). */
+function cartaDavanti(carte: Carta[], sguardo: number) {
+  const giro = Math.PI * 2;
+  let migliore = -1;
+  let scarto = Infinity;
+  carte.forEach((c, i) => {
+    const d = Math.abs(((((c.posto.a - sguardo) % giro) + giro * 1.5) % giro) - Math.PI);
+    if (d < scarto) {
+      scarto = d;
+      migliore = i;
+    }
+  });
+  return migliore;
+}
+
 function supportaWebGL() {
   try {
     const c = document.createElement("canvas");
@@ -95,6 +110,8 @@ export default function Esperienza({
   const palco = useRef<HTMLDivElement>(null);
   const titoloVignetta = useRef<HTMLHeadingElement>(null);
   const daTastiera = useRef(false);
+  const bottoneElenco = useRef<HTMLButtonElement>(null);
+  const sguardo = useRef(0);
 
   useEffect(() => {
     const leggi = () => {
@@ -182,11 +199,11 @@ export default function Esperienza({
         posto: {
           a: l.posto.passo * PASSO,
           r: DISTANZE[l.posto.piano],
-          s: GRANDEZZE[l.posto.piano],
+          s: GRANDEZZE[l.posto.piano] * (l.posto.scala ?? 1),
           supporto: l.posto.supporto ?? null,
         },
         immagine: (schermate as string[]).includes(l.id)
-          ? `/lavori/${l.id}.jpg`
+          ? `/lavori/${l.id}.webp`
           : null,
         frammento: frammenti[lingua][l.id] ?? "",
         dati: {
@@ -242,11 +259,20 @@ export default function Esperienza({
     return [...elenco, contatto, uliveto].sort((x, y) => x.posto.a - y.posto.a);
   }, [d, lingua]);
 
-  // la vista elenco: la classe sull'html la mostra sopra la scena; Esc la chiude; si apre col fuoco sul titolo
+  // la vista elenco: la classe sull'html la mostra sopra la scena; Esc la chiude; si apre col fuoco sul titolo.
+  // Chiudendola il fuoco esce dall'elenco: se restasse dentro, :focus-within lo terrebbe a schermo senza il pulsante ×
   useEffect(() => {
     const html = document.documentElement;
     html.classList.toggle("con-elenco", elencoAperto);
-    if (!elencoAperto) return;
+    if (!elencoAperto) {
+      const el = document.getElementById("elenco");
+      const attivo = document.activeElement as HTMLElement | null;
+      if (el && attivo && el.contains(attivo)) {
+        if (bottoneElenco.current && pronta) bottoneElenco.current.focus({ preventScroll: true });
+        else attivo.blur();
+      }
+      return;
+    }
     const el = document.getElementById("elenco");
     if (el) {
       el.tabIndex = -1;
@@ -261,7 +287,7 @@ export default function Esperienza({
       window.removeEventListener("keydown", tasti);
       html.classList.remove("con-elenco");
     };
-  }, [elencoAperto]);
+  }, [elencoAperto]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const seleziona = useCallback((id: string | null) => {
     // l'ingresso dell'uliveto (da tastiera): il passaggio parte dal centro dello schermo
@@ -366,15 +392,25 @@ export default function Esperienza({
         return (base + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
       });
     }
-    if ((e.key === "Enter" || e.key === " ") && focale !== null) {
+    if (e.key === "Enter" || e.key === " ") {
+      // senza una carta col fuoco, Invio apre quella che sta davanti alla camera
+      const i = focale ?? cartaDavanti(carte, sguardo.current);
+      if (i < 0) return;
       e.preventDefault();
       daTastiera.current = true;
-      seleziona(carte[focale].id);
+      seleziona(carte[i].id);
     }
   }
 
   // l'avvio sta sempre al primo posto dello stesso frammento: React lo tiene montato mentre arriva la scena
-  const avvio = <Avvio pronta={pronta} nome={d.nome} testo={d.avvio} />;
+  const avvio = (
+    <Avvio
+      pronta={pronta}
+      nome={d.nome}
+      testo={d.avvio}
+      fretta={{ testo: d.fretta, onApri: () => setElencoAperto(true) }}
+    />
+  );
   if (!ambiente) return <>{avvio}</>;
   if (!ambiente.webgl) {
     // senza WebGL resta l'elenco in HTML della pagina, più il modulo
@@ -432,6 +468,7 @@ export default function Esperienza({
             testiEco={testiEco}
             testoUlivo={d.ulivo.scritta}
             onOlio={versoUliveto}
+            sguardoRef={sguardo}
           />
         </div>
 
@@ -489,6 +526,7 @@ export default function Esperienza({
               />
             </button>
             <button
+              ref={bottoneElenco}
               className="cv"
               onClick={() => setElencoAperto((v) => !v)}
               aria-expanded={elencoAperto}
@@ -508,7 +546,7 @@ export default function Esperienza({
 
         {suonaJuan && (
           <Lettore
-            testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live, liveNota: d.audio.liveNota, album: d.audio.ascolta }}
+            testi={{ volume: d.audio.volume, posizione: d.audio.posizione, prima: d.audio.prima, dopo: d.audio.dopo, pausa: d.audio.pausa, riprendi: d.audio.riprendi, live: d.audio.live, liveNota: d.audio.liveNota, album: d.audio.ascolta, espandi: d.audio.espandi, riduci: d.audio.riduci }}
             link={musica}
           />
         )}
