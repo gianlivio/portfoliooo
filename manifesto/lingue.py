@@ -7,6 +7,14 @@ I testi dei lavori vengono dai dizionari del sito (dictionaries/en.json, diction
 
 COMUNI = {
     "en": [
+        ("\"Videogiochi, raccontati da chi ci gioca\"", "\"Video games, told by someone who plays them\""),
+        ("<b>LEGGI SU</b>", "<b>READ ON</b>"),
+        ("id=\"etichetta-r\">RECENSIONI</div>", "id=\"etichetta-r\">REVIEWS</div>"),
+        ("const SEZIONI_LZ = [[\"RECENSIONI\", \"#ff3dbe\"], [\"CONSIGLI\", \"#3dd6ff\"], [\"CLASSIFICHE\", \"#ffb23d\"], [\"RIFLESSIONI\", \"#a98bff\"], [\"APPROFONDIMENTI\", \"#3ddc97\"]];", "const SEZIONI_LZ = [[\"REVIEWS\", \"#ff3dbe\"], [\"TIPS\", \"#3dd6ff\"], [\"RANKINGS\", \"#ffb23d\"], [\"REFLECTIONS\", \"#a98bff\"], [\"DEEP DIVES\", \"#3ddc97\"]];"),
+        ("<span>Prima dei test</span><span>Dopo</span>", "<span>Before testing</span><span>After</span>"),
+        (">Invito duplicato</span>", ">Duplicate invite</span>"),
+        ("[\"Inviti\", 58, 86]", "[\"Invites\", 58, 86]"),
+        (" Console e controller di Livello Zero: foto di Evan-Amos (pubblico dominio), da Wikimedia Commons.", " Livello Zero consoles and controllers: photos by Evan-Amos (public domain), from Wikimedia Commons."),
         ("Google Merchant Center: categoria Google per tutti i 392 prodotti nelle tre lingue, controllo dei dati per le campagne Shopping.",
          "Google Merchant Center: a Google category for all 392 products in the three languages, checks on the data for Shopping campaigns."),
         ('aria-label="Sezioni"', 'aria-label="Sections"'),
@@ -119,6 +127,14 @@ COMUNI = {
          'const CITTA = [["Madrid", "ES"], ["Barcelona", "ES"], ["Rome", "IT"], ["Florence", "IT"], ["Valencia", "ES"], ["Seville", "ES"], ["Bologna", "IT"], ["Milan", "IT"], ["Pisa", "IT"], ["Forlì", "IT"], ["Padua", "IT"], ["Bari", "IT"], ["Sassari", "IT"], ["Lecco", "IT"], ["Naples", "IT"], ["Cagliari", "IT"], ["Trento", "IT"], ["Genoa", "IT"], ["Pescara", "IT"], ["Athens", "GR"], ["Varese", "IT"], ["Piraeus", "GR"], ["Salonica", "GR"], ["Sofia", "BG"], ["Glyfada", "GR"], ["Salamanca", "ES"]];'),
     ],
     "es": [
+        ("\"Videogiochi, raccontati da chi ci gioca\"", "\"Videojuegos, contados por quien los juega\""),
+        ("<b>LEGGI SU</b>", "<b>LEE EN</b>"),
+        ("id=\"etichetta-r\">RECENSIONI</div>", "id=\"etichetta-r\">RESEÑAS</div>"),
+        ("const SEZIONI_LZ = [[\"RECENSIONI\", \"#ff3dbe\"], [\"CONSIGLI\", \"#3dd6ff\"], [\"CLASSIFICHE\", \"#ffb23d\"], [\"RIFLESSIONI\", \"#a98bff\"], [\"APPROFONDIMENTI\", \"#3ddc97\"]];", "const SEZIONI_LZ = [[\"RESEÑAS\", \"#ff3dbe\"], [\"CONSEJOS\", \"#3dd6ff\"], [\"CLASIFICACIONES\", \"#ffb23d\"], [\"REFLEXIONES\", \"#a98bff\"], [\"A FONDO\", \"#3ddc97\"]];"),
+        ("<span>Prima dei test</span><span>Dopo</span>", "<span>Antes de las pruebas</span><span>Después</span>"),
+        (">Invito duplicato</span>", ">Invitación duplicada</span>"),
+        ("[\"Inviti\", 58, 86]", "[\"Invitaciones\", 58, 86]"),
+        (" Console e controller di Livello Zero: foto di Evan-Amos (pubblico dominio), da Wikimedia Commons.", " Consolas y mandos de Livello Zero: fotos de Evan-Amos (dominio público), de Wikimedia Commons."),
         ("Google Merchant Center: categoria Google per tutti i 392 prodotti nelle tre lingue, controllo dei dati per le campagne Shopping.",
          "Google Merchant Center: categoría de Google para los 392 productos en los tres idiomas, control de los datos para las campañas de Shopping."),
         ('aria-label="Sezioni"', 'aria-label="Secciones"'),

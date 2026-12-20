@@ -466,20 +466,53 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .giostra:not(.in-vista) .s-ghigo .fx-alveare img,.s-ghigo:not(.attiva) .fx-alveare img{clip-path:inset(100% 0 0 0)}
 .cella:hover{transform:scale(1.1);z-index:2;filter:drop-shadow(0 0 18px #FFE08A)}
 
-/* 4. Livello Zero: il tramonto sintetico, il tubo catodico, il titolo che si spezza */
-.s-livello{background:linear-gradient(#120024 0%,#3A0B5E 46%,#FF2E88 62%,#120024 62.2%);color:#F4E9FF;--fg:#00F0FF;--sf:#120024}
-.s-livello .sole{position:absolute;left:58%;top:12%;width:clamp(200px,26vw,340px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#FFE66D,#FF4FA3);-webkit-mask:repeating-linear-gradient(#000 0 14px,#0000 14px 18px) 0 55%/100% 200%;mask:repeating-linear-gradient(#000 0 14px,#0000 14px 18px) 0 55%/100% 200%;z-index:0;filter:drop-shadow(0 0 40px #FF4FA3)}
-.s-livello .suolo{position:absolute;left:-50%;right:-50%;bottom:0;height:42%;z-index:0;background-image:linear-gradient(#00F0FF 2px,#0000 2px),linear-gradient(90deg,#00F0FF 2px,#0000 2px);background-size:60px 60px;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;animation:corre .9s linear infinite;-webkit-mask:linear-gradient(#0000,#000 60%);mask:linear-gradient(#0000,#000 60%)}
-@keyframes corre{to{background-position:0 60px}}
-.s-livello::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.22) 0 1px,#0000 1px 3px);animation:sfarfalla 4s steps(2) infinite}
-@keyframes sfarfalla{50%{opacity:.75}}
-.s-livello h3{font:400 clamp(44px,5.6vw,80px)/1 'VT323',var(--m);letter-spacing:.02em;position:relative;text-shadow:0 0 18px #00F0FF}
-.s-livello:hover h3{animation:glitch .35s steps(2) infinite}
-@keyframes glitch{0%{text-shadow:3px 0 #FF2E88,-3px 0 #00F0FF;clip-path:inset(0 0 55% 0)}50%{text-shadow:-4px 0 #FF2E88,4px 0 #00F0FF;clip-path:inset(40% 0 0 0);transform:translateX(3px)}100%{text-shadow:2px 0 #FF2E88,-2px 0 #00F0FF;clip-path:inset(0)}}
-.s-livello .tipo,.s-livello .ruolo{font-family:'VT323',var(--m);font-size:18px}
+/* 4. Livello Zero: i Reel che il sito pubblica. Griglia, pavimento, bagliore, pixel; un colore per sezione */
+@property --acc{syntax:'<color>';inherits:true;initial-value:#ff3dbe}
+.s-livello{--acc:#ff3dbe;background:#22262a;color:#E5E8EB;--fg:var(--acc);--sf:#22262a;transition:--acc .9s}
+.s-livello .griglia{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,#0000 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,#0000 1px);background-size:24px 24px;animation:griglia 3s linear infinite}
+@keyframes griglia{to{background-position:24px 24px}}
+.s-livello .orizzonte{position:absolute;left:0;right:0;top:64%;height:2px;z-index:0;background:var(--acc);box-shadow:0 0 30px 8px color-mix(in srgb,var(--acc) 45%,transparent);opacity:.7}
+.s-livello .sole{position:absolute;left:50%;top:64%;width:clamp(220px,30vw,400px);aspect-ratio:2;transform:translate(-50%,-100%);z-index:0;border-radius:999px 999px 0 0;background:linear-gradient(color-mix(in srgb,var(--acc) 38%,transparent),color-mix(in srgb,var(--acc) 12%,transparent));-webkit-mask:repeating-linear-gradient(#000 0 10px,#0000 10px 13px);mask:repeating-linear-gradient(#000 0 10px,#0000 10px 13px);animation:sole-sale 2.4s linear infinite}
+@keyframes sole-sale{to{-webkit-mask-position:0 -13px;mask-position:0 -13px}}
+.s-livello .suolo{position:absolute;left:-50%;right:-50%;top:64%;bottom:0;z-index:0;background-image:linear-gradient(color-mix(in srgb,var(--acc) 55%,transparent) 1.5px,#0000 1.5px),linear-gradient(90deg,color-mix(in srgb,var(--acc) 55%,transparent) 1.5px,#0000 1.5px);background-size:56px 56px;transform:perspective(300px) rotateX(64deg);transform-origin:top;animation:corre .7s linear infinite;-webkit-mask:linear-gradient(#000,#0000 85%);mask:linear-gradient(#000 30%,#0000)}
+@keyframes corre{to{background-position:0 56px}}
+.s-livello .pixel{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.s-livello .pixel i{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);background:var(--acc);z-index:0;animation:pixel-sale var(--d) linear var(--rit) infinite}
+@keyframes pixel-sale{0%{transform:translateY(0);opacity:0}15%{opacity:.85}85%{opacity:.85}100%{transform:translateY(-110vh);opacity:0}}
+.s-livello h3{font:800 clamp(46px,6vw,86px)/.9 var(--s);letter-spacing:.02em;text-transform:uppercase}
+.s-livello h3:hover{animation:glitch .35s steps(2) infinite}
+@keyframes glitch{0%{text-shadow:3px 0 #ff3dbe,-3px 0 #3dd6ff;clip-path:inset(0 0 55% 0)}50%{text-shadow:-4px 0 #ff3dbe,4px 0 #3dd6ff;clip-path:inset(40% 0 0 0);transform:translateX(3px)}100%{text-shadow:2px 0 #ff3dbe,-2px 0 #3dd6ff;clip-path:inset(0)}}
+.s-livello .tipo{color:var(--acc);border-color:var(--acc)}
+.s-livello .visita{background:var(--acc);color:#22262a}
 .fx-rimbalzo{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.fx-rimbalzo .ogg{position:absolute;left:0;top:0;width:clamp(90px,10vw,150px)}
-.fx-rimbalzo img{width:100%;filter:drop-shadow(0 0 14px #FF2E88)}
+.fx-rimbalzo .ogg{position:absolute;left:0;top:0;width:clamp(80px,9vw,140px)}
+.fx-rimbalzo img{width:100%;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--acc) 70%,transparent)) drop-shadow(0 10px 10px rgba(0,0,0,.4))}
+/* il telefono: un Reel come quelli del sito */
+.s-livello .scena{display:grid;place-items:center}
+.reel{position:relative;height:100%;max-height:520px;aspect-ratio:9/16;border-radius:28px;border:3px solid #3a3f45;background:#22262a;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 8px #15171a;font-family:var(--s)}
+.reel .griglia{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,#0000 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,#0000 1px);background-size:16px 16px;animation:griglia 3s linear infinite}
+.reel .suolo-r{position:absolute;left:-60%;right:-60%;top:67%;bottom:0;background-image:linear-gradient(color-mix(in srgb,var(--acc) 50%,transparent) 1px,#0000 1px),linear-gradient(90deg,color-mix(in srgb,var(--acc) 50%,transparent) 1px,#0000 1px);background-size:30px 30px;transform:perspective(160px) rotateX(62deg);transform-origin:top;animation:corre-r .6s linear infinite}
+@keyframes corre-r{to{background-position:0 30px}}
+.reel .bagliore-r{position:absolute;left:0;right:0;top:67%;height:120px;transform:translateY(-50%);background:radial-gradient(ellipse 60% 30% at 50% 50%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%);animation:respira-r 2s ease-in-out infinite alternate}
+@keyframes respira-r{to{opacity:.55}}
+.reel .testa-r{position:absolute;left:7%;top:5%;display:flex;align-items:center;gap:8px;font:800 11px var(--s);letter-spacing:.14em;color:#E5E8EB}
+.reel .testa-r img{width:24px;height:24px}
+.reel .card-r{position:absolute;left:7%;right:7%;top:13%;aspect-ratio:312/176;border-radius:7px;overflow:hidden;background:#2a2f35;animation:card-r 4s ease-in-out infinite;transform-style:preserve-3d}
+.reel .card-r img{width:100%;height:100%;object-fit:cover;object-position:top}
+.reel .card-r::after{content:"";position:absolute;inset:-50%;background:linear-gradient(105deg,#0000 42%,rgba(255,255,255,.3) 50%,#0000 58%);animation:passa-luce 3s ease-in-out infinite}
+@keyframes card-r{0%,100%{transform:perspective(500px) rotateY(-9deg) translateY(0)}50%{transform:perspective(500px) rotateY(9deg) translateY(-4px)}}
+@keyframes passa-luce{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.reel .etichetta-r{position:absolute;left:7%;top:47%;font:600 10px var(--s);letter-spacing:.08em;color:var(--acc)}
+.reel .titolo-r{position:absolute;left:7%;right:12%;top:51%;font:800 clamp(16px,1.6vw,21px)/1.12 var(--s);color:#fff;text-shadow:0 2px 8px rgba(20,22,25,.9)}
+.reel .titolo-r span{display:inline-block;opacity:0;transform:translateY(8px);animation:parola .25s ease-out forwards;animation-delay:calc(var(--i) * .12s + .3s)}
+@keyframes parola{to{opacity:1;transform:none}}
+.reel .cifra-r{position:absolute;right:6%;top:58%;font:800 120px/1 var(--s);color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--acc) 60%,transparent);animation:cifra-r 4s ease-in-out infinite}
+@keyframes cifra-r{50%{transform:translateY(-6px) rotate(4deg)}}
+.reel .invito-r{position:absolute;left:0;right:0;bottom:7%;text-align:center}
+.reel .invito-r b{display:block;font:800 clamp(18px,2vw,26px) var(--s);color:var(--acc);text-shadow:0 0 14px var(--acc);animation:pulsa-r 1s ease-in-out infinite alternate}
+.reel .invito-r small{font:400 11px var(--m);color:#98a2ab}
+@keyframes pulsa-r{to{transform:scale(1.04)}}
+@media(max-width:860px){.reel{height:460px}}
 
 /* 5. AuctoRank: la classifica, il bordo che gira, i punti sotto la luce */
 .s-auctorank{background:#F3EFE6;color:#151515;--fg:#151515;--sf:#F3EFE6}
@@ -543,14 +576,35 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .s-esh:hover .lettera span{color:#FFC83D;text-shadow:0 0 10px rgba(255,200,61,.7)}
 @media(max-width:860px){.lettera{width:17px;height:26px;font-size:15px;line-height:26px}.fila .ora{width:42px;font-size:11px}}
 
-/* 8. Beauty Broker World: la carta olografica che segue la mano */
+/* 8. Beauty Broker World: prima e dopo i test, come nei siti di medicina estetica; brillantini, specchio, conchiglia */
 .s-beauty{background:#FBE9F0;color:#3A1530;--fg:#3A1530;--sf:#FBE9F0}
 .s-beauty::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,#FFD6E8,#E3D9FF,#CFF5FF,#FFF4C9,#FFD6E8);background-size:300% 300%;background-position:var(--mx) var(--my);transition:background-position .4s}
-.s-beauty h3{font:italic 400 clamp(52px,7vw,104px)/.9 var(--se);text-transform:none}
-.carta{position:relative;top:50%;width:min(100%,520px);margin:0 auto;transform:translateY(-50%) perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .15s;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(58,21,48,.3)}
-.carta img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
-.carta::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ff7eb3 0%,#7afcff 7%,#feff9c 14%,#b3a1ff 21%,#ff7eb3 28%);background-size:400% 400%;background-position:var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:.45}
-.carta::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.75),#0000 40%);mix-blend-mode:overlay}
+.s-beauty h3{font:italic 400 clamp(52px,7vw,104px)/.9 var(--se);text-transform:none;background:linear-gradient(100deg,#3A1530 30%,#C2549A 45%,#7A6CFF 55%,#3A1530 70%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cangiante 6s ease-in-out infinite alternate}
+@keyframes cangiante{to{background-position:100% 0}}
+.s-beauty .galleggia{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 18px 16px rgba(58,21,48,.25));transform:translate(calc((var(--mx) - 50%) * var(--p)),calc((var(--my) - 50%) * var(--p)));transition:transform .3s ease-out}
+.s-beauty .galleggia img{width:100%;animation:dondola-b var(--d) ease-in-out infinite alternate}
+@keyframes dondola-b{from{transform:rotate(-8deg) translateY(-6px)}to{transform:rotate(7deg) translateY(8px)}}
+.s-beauty .specchio{width:clamp(90px,10vw,150px);left:44%;top:6%;--p:-.18;--d:4.5s}
+.s-beauty .conchiglia{width:clamp(110px,12vw,190px);right:3%;bottom:6%;--p:.22;--d:5.5s}
+.pillole{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pillola{position:absolute;left:var(--x);top:var(--y);pointer-events:auto;font:600 13px var(--m);background:#fff;color:#3A1530;border:2px solid #3A1530;border-radius:999px;padding:6px 12px;box-shadow:4px 4px 0 #3A1530;animation:pillola 3.4s ease-in-out var(--rit) infinite alternate;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.pillola::before{content:"✓ ";color:#1E9E5A;font-weight:800}
+.pillola:hover{background:#C2FFD9;transform:scale(1.18) rotate(-6deg)}
+@keyframes pillola{from{translate:0 -6px;rotate:-3deg}to{translate:0 8px;rotate:4deg}}
+.brillo{position:absolute;z-index:3;width:var(--s);height:var(--s);pointer-events:none;background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:brillo .9s ease-out forwards}
+@keyframes brillo{from{transform:scale(0) rotate(0)}40%{transform:scale(1.2) rotate(60deg)}to{transform:scale(0) translateY(24px) rotate(160deg);opacity:0}}
+.prima-dopo{position:relative;top:50%;width:min(100%,540px);margin:0 auto;transform:translateY(-50%) perspective(1000px) rotateY(calc(var(--ry,0deg) * .5)) rotateX(calc(var(--rx,0deg) * .5));border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(58,21,48,.3);touch-action:pan-y;cursor:ew-resize;--taglio:50%}
+.prima-dopo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
+.prima-dopo .dopo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ff7eb3 0%,#7afcff 7%,#feff9c 14%,#b3a1ff 21%,#ff7eb3 28%);background-size:400% 400%;background-position:var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:.35;pointer-events:none}
+.prima-dopo .prima{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--taglio)) 0 0)}
+.prima-dopo .prima img{filter:grayscale(.6) contrast(1.2) hue-rotate(-20deg);animation:sbaglia 2.2s steps(1) infinite}
+@keyframes sbaglia{0%,70%{transform:none}72%{transform:translate(6px,-2px);filter:grayscale(.6) contrast(1.2) hue-rotate(80deg)}76%{transform:translate(-5px,3px)}80%{transform:none}}
+.errore{position:absolute;left:var(--x);top:var(--y);font:700 12px var(--m);background:#D7263D;color:#fff;padding:6px 10px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.25);transform:rotate(var(--r));animation:errore 1.8s ease-in-out var(--rit) infinite}
+@keyframes errore{0%,100%{translate:0 0}25%{translate:-2px 1px}50%{translate:2px -1px}75%{translate:-1px -1px}}
+.maniglia{position:absolute;top:0;bottom:0;left:var(--taglio);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(58,21,48,.4)}
+.maniglia::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#3A1530;display:grid;place-items:center;font:700 18px var(--m);box-shadow:0 6px 16px rgba(58,21,48,.35)}
+.didascalie{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;padding:0 12px;font:600 12px var(--m);pointer-events:none}
+.didascalie span{background:rgba(58,21,48,.85);color:#fff;padding:4px 8px;border-radius:4px}
 
 /* 9. ALLSTUDIA: lo scatto, la grana, le bande del cinema */
 .s-allstudia{background:#0D0D0D;color:#F1ECE0;--fg:#F1ECE0;--sf:#0D0D0D}
@@ -654,7 +708,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .slide .scena{order:-1;height:auto;min-height:300px}
   .fx-serp,.fx-istruzioni,.fx-lente,.tabellone,.finestra,.fx-alveare{top:auto;transform:none;translate:none}
   .finestra{transform:rotate(var(--rot,1.5deg))}
-  .carta{top:auto;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+  .prima-dopo{top:auto;transform:none}
   .anelli,.macchinascrive{min-height:300px}
   .s-violenza .scena,.s-jty .scena{height:300px}
 }
@@ -784,7 +838,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>La versione 3D dello stesso portfolio. Più lenta da caricare.</p>
   </div>
 </a>
-<footer class="piede"><div class="w">Versione manifesto del portfolio. Le foto dei prodotti vengono dai siti dei clienti; gli altri oggetti sono scansioni 3D di oggetti veri (Poly Haven, licenza CC0). Collage dell'Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (pubblico dominio), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), foto in pubblico dominio della Giudecca; i titoli sono quelli originali, ciascuno col link all'articolo. Aeromodelli in volo: foto di Pacific Aviation Museum (CC BY 2.0) e Oren Rozen (CC BY-SA 3.0), da Wikimedia Commons, scontornate.</div></footer>
+<footer class="piede"><div class="w">Versione manifesto del portfolio. Le foto dei prodotti vengono dai siti dei clienti; gli altri oggetti sono scansioni 3D di oggetti veri (Poly Haven, licenza CC0). Collage dell'Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (pubblico dominio), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), foto in pubblico dominio della Giudecca; i titoli sono quelli originali, ciascuno col link all'articolo. Aeromodelli in volo: foto di Pacific Aviation Museum (CC BY 2.0) e Oren Rozen (CC BY-SA 3.0), da Wikimedia Commons, scontornate. Console e controller di Livello Zero: foto di Evan-Amos (pubblico dominio), da Wikimedia Commons.</div></footer>
 
 <script>
 {
@@ -944,8 +998,16 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       };
     },
     livellozero: l => ({
-      sfondo: `<div class="sole" aria-hidden="true"></div><div class="suolo" aria-hidden="true"></div><div class="fx-rimbalzo" aria-hidden="true">${P(["gamepad", "gaming_console", "television_01", "boombox"]).map(x => `<span class="ogg">${x}</span>`).join("")}</div>`,
-      scena: "",
+      sfondo: `<div class="griglia" aria-hidden="true"></div><div class="sole" aria-hidden="true"></div><div class="orizzonte" aria-hidden="true"></div><div class="suolo" aria-hidden="true"></div>`
+        + `<div class="pixel" aria-hidden="true">${Array.from({ length: 12 }, () => `<i style="--x:${rnd(2, 98).toFixed(0)}%;--s:${[3, 4, 5, 6][Math.floor(rnd(0, 4))]}px;--d:${rnd(6, 13).toFixed(1)}s;--rit:-${rnd(0, 13).toFixed(1)}s"></i>`).join("")}</div>`
+        + `<div class="fx-rimbalzo" aria-hidden="true">${["gameboy", "nes-pad", "n64-pad", "atari", "sega-pad", "gba"].map(n => `<span class="ogg"><img src="/manifesto/giochi/${n}.webp" alt="" loading="lazy" draggable="false"></span>`).join("")}</div>`,
+      scena: `<div class="reel" aria-hidden="true"><div class="griglia"></div><div class="bagliore-r"></div><div class="suolo-r"></div>
+        <div class="testa-r"><img src="/manifesto/giochi/logo-lz.webp" alt="">LIVELLO ZERO</div>
+        <div class="card-r"><img src="/manifesto/lavori/livellozero.webp" alt="" loading="lazy"></div>
+        <div class="etichetta-r" id="etichetta-r">RECENSIONI</div>
+        <div class="titolo-r" id="titolo-r">${"Videogiochi, raccontati da chi ci gioca".split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ")}</div>
+        <div class="cifra-r">3</div>
+        <div class="invito-r"><b>LEGGI SU</b><small>livellozero.games</small></div></div>`,
     }),
     futuraauthor: l => ({
       sfondo: "",
@@ -956,7 +1018,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       scena: `<div class="anelli"><div><div class="anello" style="--da:96"><b></b></div><span>Accessibilità<br>Lighthouse</span></div><div><div class="anello" style="--da:92"><b></b></div><span>SEO<br>Lighthouse</span></div></div>`,
     }),
     esh: l => ({ sfondo: "", scena: tabellone() }),
-    beautybroker: l => ({ sfondo: "", scena: `<div class="carta">${schermata("beautybroker", "La home di Beauty Broker World")}</div>` }),
+    beautybroker: l => ({
+      sfondo: `<span class="galleggia specchio" aria-hidden="true">${P(["ornate_mirror_01"])[0]}</span><span class="galleggia conchiglia" aria-hidden="true">${P(["lambis_shell"])[0]}</span>`
+        + `<div class="pillole" aria-hidden="true">${[["OTP", 46, 8], ["Inviti", 58, 86], ["IBAN", 88, 14], ["Referral", 40, 90], ["Checkout", 92, 72], ["Account", 6, 92]].map(([t, x, y], k) => `<span class="pillola" style="--x:${x}%;--y:${y}%;--rit:-${(k * .7).toFixed(1)}s">${t}</span>`).join("")}</div>`,
+      scena: `<div class="prima-dopo" id="prima-dopo"><div class="dopo">${schermata("beautybroker", "La home di Beauty Broker World")}</div>
+        <div class="prima" aria-hidden="true"><img src="/manifesto/lavori/beautybroker.webp" alt="" loading="lazy" draggable="false">
+          <span class="errore" style="--x:8%;--y:14%;--r:-4deg;--rit:0s">502 Bad Gateway</span>
+          <span class="errore" style="--x:20%;--y:48%;--r:3deg;--rit:-.6s">409 Conflict</span>
+          <span class="errore" style="--x:6%;--y:72%;--r:-2deg;--rit:-1.2s">Invito duplicato</span></div>
+        <span class="maniglia" aria-hidden="true"></span>
+        <div class="didascalie" aria-hidden="true"><span>Prima dei test</span><span>Dopo</span></div></div>`,
+    }),
     allstudios: l => ({
       sfondo: `<div class="luce" aria-hidden="true"></div><div class="bande" aria-hidden="true"></div>`,
       scena: `<div class="finestra" style="--rot:1.5deg"><div class="barra"><i></i><i></i><i></i><span>allstudia.com</span></div><div class="vista"><div class="pellicola">${schermata("allstudios", "La home di ALLSTUDIA")}</div><span class="mirino"></span><span class="otturatore"></span><span class="lampo"></span></div></div><span class="macchina" aria-hidden="true">${P(["camera_01"])[0]}</span>`,
@@ -1160,6 +1232,45 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     };
     if (!fermo) requestAnimationFrame(giro);
   });
+
+  // Livello Zero: come nei Reel del sito, ogni sezione ha il suo colore; il titolo rientra parola per parola
+  const SEZIONI_LZ = [["RECENSIONI", "#ff3dbe"], ["CONSIGLI", "#3dd6ff"], ["CLASSIFICHE", "#ffb23d"], ["RIFLESSIONI", "#a98bff"], ["APPROFONDIMENTI", "#3ddc97"]];
+  const lz = document.getElementById("livellozero"), etiLz = document.getElementById("etichetta-r"), titLz = document.getElementById("titolo-r");
+  let sezLz = 0;
+  if (lz && !fermo) setInterval(() => {
+    if (slides[attuale]?.id !== "livellozero" || !giostra.classList.contains("in-vista")) return;
+    sezLz = (sezLz + 1) % SEZIONI_LZ.length;
+    lz.style.setProperty("--acc", SEZIONI_LZ[sezLz][1]);
+    etiLz.textContent = SEZIONI_LZ[sezLz][0];
+    const copia = titLz.innerHTML; titLz.innerHTML = ""; void titLz.offsetWidth; titLz.innerHTML = copia;
+  }, 4000);
+
+  // Beauty Broker: prima e dopo i test; la maniglia si trascina, da sola oscilla
+  const pd = document.getElementById("prima-dopo");
+  if (pd) {
+    let tocco = 0, preso = false;
+    const metti = x => { const r = pd.getBoundingClientRect(); pd.style.setProperty("--taglio", Math.min(96, Math.max(4, (x - r.left) / r.width * 100)).toFixed(1) + "%"); tocco = performance.now(); };
+    pd.addEventListener("pointerdown", e => { preso = true; pd.setPointerCapture(e.pointerId); metti(e.clientX); });
+    pd.addEventListener("pointermove", e => { if (preso || e.pointerType === "mouse") metti(e.clientX); });
+    pd.addEventListener("pointerup", () => { preso = false; });
+    const oscilla = t => {
+      if (slides[attuale]?.id === "beautybroker" && giostra.classList.contains("in-vista") && t - tocco > 2500)
+        pd.style.setProperty("--taglio", (50 + 38 * Math.sin(t / 1400)).toFixed(1) + "%");
+      requestAnimationFrame(oscilla);
+    };
+    if (!fermo) requestAnimationFrame(oscilla);
+    // i brillantini dietro il mouse
+    const bb = document.getElementById("beautybroker");
+    const COLORI_B = ["#FF7EB3", "#7AFCFF", "#FEFF9C", "#B3A1FF", "#FFFFFF"];
+    let ultimoB = 0;
+    if (!fermo) bb.addEventListener("pointermove", e => {
+      const t = performance.now(); if (t - ultimoB < 35) return; ultimoB = t;
+      const r = bb.getBoundingClientRect(), b = document.createElement("i");
+      b.className = "brillo";
+      b.style.cssText = `left:${e.clientX - r.left - 8}px;top:${e.clientY - r.top - 8}px;--s:${(8 + Math.random() * 14).toFixed(0)}px;--c:${COLORI_B[Math.floor(Math.random() * 5)]}`;
+      bb.appendChild(b); setTimeout(() => b.remove(), 900);
+    });
+  }
 
   // Livello Zero: come il salvaschermo del DVD, gli oggetti sbattono contro i bordi
   document.querySelectorAll(".fx-rimbalzo").forEach(strato => {

@@ -102,7 +102,7 @@ def genera(lingua):
     s = s.replace('<span class="lingue">IT · EN · ES</span>', f'<span class="lingue">{" · ".join(voci)}</span>')
 
     # le immagini: percorsi assoluti sotto /manifesto/, perché la pagina è servita su /it, /en, /es
-    s = re.sub(r'(["`(])(lavori|clienti|foto|scacchi|aerei|oss|visita)/', r'\1/manifesto/\2/', s)
+    s = re.sub(r'(["`(])(lavori|clienti|foto|scacchi|aerei|oss|visita|giochi)/', r'\1/manifesto/\2/', s)
 
     (RADICE / "public" / "manifesto" / f"{lingua}.html").write_text(s)
     print(f"public/manifesto/{lingua}.html", len(s))
