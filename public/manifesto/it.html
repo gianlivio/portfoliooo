@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gianlivio Iemolo — Full Stack Web Developer</title>
-<meta name="description" content="Sviluppatore full stack freelance. Soprattutto e-commerce su Open2B e dati: temi, integrazioni, tracciamento GA4, Meta e Google Ads, SEO e GEO. Poi siti da zero, gestionali su misura, GDPR e accessibilità.">
+<meta name="description" content="Sviluppatore full stack freelance. Soprattutto e-commerce su Open2B e dati: temi, integrazioni, tracciamento GA4, Meta e Google Ads, SEO e GEO. Poi siti da zero, gestionali su misura, GDPR e accessibilità. Da remoto, in italiano, inglese e spagnolo.">
 <link rel="canonical" href="/it/stanza">
 <link rel="alternate" hreflang="it" href="/it/stanza">
 <link rel="alternate" hreflang="en" href="https://gianlivioiemolo.com/en">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="/it/stanza">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Gianlivio Iemolo — Full Stack Web Developer">
-<meta property="og:description" content="Sviluppatore full stack freelance. Soprattutto e-commerce su Open2B e dati: temi, integrazioni, tracciamento GA4, Meta e Google Ads, SEO e GEO. Poi siti da zero, gestionali su misura, GDPR e accessibilità.">
+<meta property="og:description" content="Sviluppatore full stack freelance. Soprattutto e-commerce su Open2B e dati: temi, integrazioni, tracciamento GA4, Meta e Google Ads, SEO e GEO. Poi siti da zero, gestionali su misura, GDPR e accessibilità. Da remoto, in italiano, inglese e spagnolo.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://gianlivioiemolo.com/it">
 <meta property="og:image" content="https://gianlivioiemolo.com/og.png">
@@ -1192,7 +1192,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const scivolaTitoli = () => scivolano.forEach(el => {
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = (r.top + r.height / 2) / innerHeight - .5;
-    el.style.transform = `translateX(${(p * +el.dataset.scivola * Math.min(90, innerWidth * .07)).toFixed(1)}px)`;
+    el.style.transform = `translateX(${(Math.abs(p) * +el.dataset.scivola * Math.min(90, innerWidth * .07)).toFixed(1)}px)`; // sempre verso l'esterno: le parole non si accavallano
   });
   if (!fermo) { scivolaTitoli(); addEventListener("scroll", () => requestAnimationFrame(scivolaTitoli), { passive: true }); }
 

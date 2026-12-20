@@ -1,58 +1,111 @@
-"""Genera la versione manifesto del portfolio, servita su /it.
+"""Genera la versione manifesto del portfolio in italiano, inglese e spagnolo.
 
-Sorgente: manifesto/sito.html (con i segnaposto __LAVORI__, __CRONO__, __SCHERMATE__),
-manifesto/lavori.json e manifesto/cronoregistro.json.
-Uscita: public/manifesto/index.html. Le immagini stanno già in public/manifesto/.
+Sorgenti: manifesto/sito.html (italiano, con i segnaposto __LAVORI__, __CRONO__, __SCHERMATE__),
+manifesto/lavori.json, manifesto/cronoregistro.json, manifesto/lingue.py (traduzioni),
+dictionaries/en.json e dictionaries/es.json (testi dei lavori).
+Uscita: public/manifesto/it.html, en.html, es.html, servite su /it, /en, /es (vedi next.config.ts).
+La stanza 3D sta su /it/stanza, /en/stanza, /es/stanza.
 Uso: python3 manifesto/genera.py (dalla radice del repository).
 """
 import json
 import re
 from pathlib import Path
 
+from lingue import CATEGORIE, COMUNI, CRONO
+
 QUI = Path(__file__).resolve().parent
 RADICE = QUI.parent
 SITO = "https://gianlivioiemolo.com"
+LOCALE = {"it": "it_IT", "en": "en_GB", "es": "es_ES"}
 
-s = (QUI / "sito.html").read_text()
-lavori = json.loads((QUI / "lavori.json").read_text())
-crono = json.loads((QUI / "cronoregistro.json").read_text())
+modello = (QUI / "sito.html").read_text()
+lavori_it = json.loads((QUI / "lavori.json").read_text())
+crono_it = json.loads((QUI / "cronoregistro.json").read_text())
 schermate = ["bellelli", "8fly", "sanires", "ghigomiranda", "osservatorio", "violenza", "livellozero", "ndnluxury", "esh",
              "beautybroker", "allstudios", "jointoyou", "copystudio", "hetaweb", "shop", "blog", "futuraauthor"]
-s = (s.replace("__LAVORI__", json.dumps(lavori, ensure_ascii=False))
-      .replace("__CRONO__", json.dumps(crono, ensure_ascii=False))
-      .replace("__SCHERMATE__", json.dumps(schermate)))
+dizionari = {l: json.loads((RADICE / "dictionaries" / f"{l}.json").read_text()) for l in ("it", "en", "es")}
 
-# la testa: titolo, descrizione, canonico, lingue, anteprima social
-descrizione = ("Sviluppatore full stack freelance. Soprattutto e-commerce su Open2B e dati: temi, integrazioni, tracciamento "
-               "GA4, Meta e Google Ads, SEO e GEO. Poi siti da zero, gestionali su misura, GDPR e accessibilità.")
-testa = f"""<title>Gianlivio Iemolo — Full Stack Web Developer</title>
-<meta name="description" content="{descrizione}">
-<link rel="canonical" href="{SITO}/it">
+
+def lavori_in(lingua):
+    if lingua == "it":
+        return lavori_it
+    voci = dizionari[lingua]["lavori"]
+    fuori = []
+    for l in lavori_it:
+        t = dict(l)
+        for campo in ("titolo", "tipo", "ruolo", "riga", "compiti", "strumenti"):
+            if campo in voci.get(l["id"], {}):
+                t[campo] = voci[l["id"]][campo]
+        fuori.append(t)
+    return fuori
+
+
+def coppie_dai_lavori(lingua):
+    """I testi dei lavori ripetuti a mano nella pagina (per esempio i compiti di Bellelli)."""
+    it, tr = dizionari["it"]["lavori"], dizionari[lingua]["lavori"]
+    coppie = []
+    for k, v in it.items():
+        for campo in ("riga", "ruolo", "tipo"):
+            if isinstance(v.get(campo), str) and campo in tr.get(k, {}):
+                coppie.append((v[campo], tr[k][campo]))
+        for a, b in zip(v.get("compiti", []), tr.get(k, {}).get("compiti", [])):
+            coppie.append((a, b))
+    return coppie
+
+
+def genera(lingua):
+    s = modello
+    if lingua != "it":
+        for a, b in sorted(COMUNI[lingua], key=lambda c: -len(c[0])):
+            assert a in s, f"{lingua}: non trovo {a[:70]!r}"
+            s = s.replace(a, b)
+        for a, b in sorted(coppie_dai_lavori(lingua), key=lambda c: -len(c[0])):
+            if len(a) > 25:
+                s = s.replace(a, b)
+        cat = CATEGORIE[lingua]
+        crono = {cat[k]: CRONO[lingua][k] for k in crono_it}
+        assert all(len(CRONO[lingua][k]) == len(crono_it[k]) for k in crono_it), "cronoregistro: conti diversi"
+    else:
+        crono = crono_it
+    s = (s.replace("__LAVORI__", json.dumps(lavori_in(lingua), ensure_ascii=False))
+          .replace("__CRONO__", json.dumps(crono, ensure_ascii=False))
+          .replace("__SCHERMATE__", json.dumps(schermate)))
+
+    # la testa: titolo, descrizione, canonico, lingue, anteprima social
+    meta = dizionari[lingua]["meta"]
+    testa = f"""<title>{meta['titolo']}</title>
+<meta name="description" content="{meta['descrizione']}">
+<link rel="canonical" href="{SITO}/{lingua}">
 <link rel="alternate" hreflang="it" href="{SITO}/it">
 <link rel="alternate" hreflang="en" href="{SITO}/en">
 <link rel="alternate" hreflang="es" href="{SITO}/es">
 <link rel="alternate" hreflang="x-default" href="{SITO}/it">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Gianlivio Iemolo — Full Stack Web Developer">
-<meta property="og:description" content="{descrizione}">
+<meta property="og:title" content="{meta['titolo']}">
+<meta property="og:description" content="{meta['descrizione']}">
 <meta property="og:type" content="profile">
-<meta property="og:url" content="{SITO}/it">
+<meta property="og:url" content="{SITO}/{lingua}">
 <meta property="og:image" content="{SITO}/og.png">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{LOCALE[lingua]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITO}/og.png">"""
-s = re.sub(r"<title>.*?</title>\n<meta name=\"claude:search\"[^>]*>", lambda m: testa, s, count=1, flags=re.S)
-assert "claude:search" not in s
+    s = re.sub(r"<title>.*?</title>\n<meta name=\"claude:search\"[^>]*>", lambda m: testa, s, count=1, flags=re.S)
+    assert "claude:search" not in s
+    s = s.replace('<html lang="it">', f'<html lang="{lingua}">')
 
-# i collegamenti: la stanza 3D ora sta su /it/stanza; inglese e spagnolo restano la versione 3D
-s = s.replace(f'href="{SITO}/it/olio"', 'href="/it/olio"')
-s = s.replace(f'href="{SITO}/it"', 'href="/it/stanza"')
-s = s.replace(f'href="{SITO}/cv/', 'href="/cv/')
-s = s.replace('<span class="lingue">IT · EN · ES</span>',
-              '<span class="lingue">IT · <a href="/en" hreflang="en" lang="en">EN</a> · <a href="/es" hreflang="es" lang="es">ES</a></span>')
+    # i collegamenti: la stanza 3D, l'uliveto, il CV e le altre lingue
+    s = s.replace(f'href="{SITO}/it/olio"', f'href="/{lingua}/olio"')
+    s = s.replace(f'href="{SITO}/it"', f'href="/{lingua}/stanza"')
+    s = s.replace(f'href="{SITO}/cv/GianlivioIemolo_CV_IT.pdf"', f'href="/cv/GianlivioIemolo_CV_{lingua.upper()}.pdf"')
+    voci = [l.upper() if l == lingua else f'<a href="/{l}" hreflang="{l}" lang="{l}">{l.upper()}</a>' for l in ("it", "en", "es")]
+    s = s.replace('<span class="lingue">IT · EN · ES</span>', f'<span class="lingue">{" · ".join(voci)}</span>')
 
-# le immagini: percorsi assoluti sotto /manifesto/, perché la pagina è servita su /it
-s = re.sub(r'(["`(])(lavori|clienti|foto|scacchi|aerei|oss|visita)/', r'\1/manifesto/\2/', s)
+    # le immagini: percorsi assoluti sotto /manifesto/, perché la pagina è servita su /it, /en, /es
+    s = re.sub(r'(["`(])(lavori|clienti|foto|scacchi|aerei|oss|visita)/', r'\1/manifesto/\2/', s)
 
-(RADICE / "public" / "manifesto" / "index.html").write_text(s)
-print("public/manifesto/index.html", len(s))
+    (RADICE / "public" / "manifesto" / f"{lingua}.html").write_text(s)
+    print(f"public/manifesto/{lingua}.html", len(s))
+
+
+for lingua in ("it", "en", "es"):
+    genera(lingua)

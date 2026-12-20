@@ -488,7 +488,7 @@ export default function Esperienza({
             {lingue.map((l) => (
               <a
                 key={l}
-                href={l === "it" ? "/it/stanza" : `/${l}`}
+                href={`/${l}/stanza`}
                 hrefLang={l}
                 lang={l}
                 aria-current={l === lingua ? "true" : undefined}

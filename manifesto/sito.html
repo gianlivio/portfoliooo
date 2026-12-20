@@ -1178,7 +1178,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const scivolaTitoli = () => scivolano.forEach(el => {
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = (r.top + r.height / 2) / innerHeight - .5;
-    el.style.transform = `translateX(${(p * +el.dataset.scivola * Math.min(90, innerWidth * .07)).toFixed(1)}px)`;
+    el.style.transform = `translateX(${(Math.abs(p) * +el.dataset.scivola * Math.min(90, innerWidth * .07)).toFixed(1)}px)`; // sempre verso l'esterno: le parole non si accavallano
   });
   if (!fermo) { scivolaTitoli(); addEventListener("scroll", () => requestAnimationFrame(scivolaTitoli), { passive: true }); }
 
