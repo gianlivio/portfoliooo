@@ -696,19 +696,28 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .s-violenza:hover .scena img{filter:grayscale(.2) brightness(1)}
 .s-violenza h3{font:700 clamp(40px,5vw,72px)/1 var(--gi);text-transform:none}
 
-/* 11. jointoyou.it: tre gocce che si uniscono */
-.s-jty{background:#FFF7E8;color:#151515;--fg:#151515;--sf:#FFF7E8;transition:background .6s}
-.s-jty:hover{background:#151515;color:#FFF7E8;--fg:#FFF7E8;--sf:#151515}
-.gocce{position:absolute;inset:0;filter:url(#goo)}
-.gocce i{position:absolute;left:50%;top:50%;width:clamp(110px,14vw,170px);aspect-ratio:1;border-radius:50%;margin:calc(clamp(110px,14vw,170px) / -2) 0 0 calc(clamp(110px,14vw,170px) / -2);animation:orbita var(--d) ease-in-out infinite alternate;transition:transform .9s cubic-bezier(.5,0,.2,1.4)}
-.gocce i:nth-child(1){background:#FF3B1F;--d:5s;--tx:-130%;--ty:-40%}
-.gocce i:nth-child(2){background:#2C5BFF;--d:6s;--tx:120%;--ty:-60%}
-.gocce i:nth-child(3){background:#FFC83D;--d:7s;--tx:0%;--ty:85%}
-@keyframes orbita{from{transform:translate(var(--tx),var(--ty))}to{transform:translate(calc(var(--tx) * .45),calc(var(--ty) * .45))}}
-.s-jty:hover .gocce i{animation:none;transform:translate(0,0) scale(1.25)}
-.s-jty .scena{background:inherit}
-.parole{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(44px,6vw,90px)/.9 var(--d);text-transform:uppercase;color:#fff;mix-blend-mode:difference;text-align:center;pointer-events:none}
-.s-jty h3{font:900 clamp(44px,5.6vw,84px)/.9 var(--st)}
+/* 11. jointoyou.it: il bancone di un headshop, al neon, nel fumo. Prodotti veri del negozio; bong, cartine e grinder da Wikimedia Commons */
+.s-jty{background:#0c0f0c;color:#EAF5E6;--fg:#00D500;--sf:#0c0f0c}
+.s-jty::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 72% 28%,rgba(0,213,0,.2),transparent 58%),radial-gradient(circle,rgba(0,213,0,.07) 1px,transparent 1.2px) 0 0/16px 16px;transition:opacity .6s;opacity:.7}
+.s-jty:hover::before{opacity:1}
+.s-jty .tipo{color:#00D500}
+.s-jty h3{font:900 clamp(44px,5.6vw,84px)/.9 var(--st);color:#fff;text-shadow:0 0 20px rgba(0,213,0,.6)}
+.s-jty .visita{color:#0c0f0c}
+.fumo{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.fumo i{position:absolute;bottom:-25%;left:var(--x);width:clamp(160px,22vw,320px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(225,240,225,.2),transparent 65%);filter:blur(16px);opacity:0;animation:fumo var(--d) linear var(--rit) infinite}
+@keyframes fumo{20%{opacity:1}to{transform:translate(var(--dx),-150%) scale(1.7);opacity:0}}
+.s-jty:hover .fumo i{animation-duration:calc(var(--d) * .55)}
+.insegna{position:absolute;top:0;left:50%;z-index:2;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;font:italic 400 clamp(30px,4vw,58px)/1 var(--se);color:#F2FFF0;padding:.1em .5em .18em;border:2px solid rgba(0,213,0,.8);border-radius:14px;text-shadow:0 0 6px #00D500,0 0 18px #00D500,0 0 36px rgba(0,213,0,.8);box-shadow:0 0 14px rgba(0,213,0,.55),inset 0 0 14px rgba(0,213,0,.4);animation:sfarfalla 7s steps(1) infinite}
+@keyframes sfarfalla{0%,100%{opacity:1}31%{opacity:.35}32%{opacity:1}33%{opacity:.5}34%,88%{opacity:1}89%{opacity:.4}90%{opacity:1}}
+.bancone{position:absolute;inset:19% 0 2%}
+.ripiano{position:absolute;right:0;height:9px;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.08));border-top:1px solid rgba(255,255,255,.7);box-shadow:0 0 18px rgba(0,213,0,.6),0 7px 0 rgba(0,0,0,.45)}
+.ripiano.r1{left:27%;top:47%}
+.ripiano.r2{left:0;bottom:0}
+.merce{position:absolute;left:var(--x);bottom:var(--b);height:var(--h);transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--rit,0s),filter .3s;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}
+.merce img{height:100%;width:auto;max-width:none}
+.s-jty:hover .merce{transform:translateY(-8px) rotate(calc(var(--r,0deg) * -1))}
+.s-jty .merce:hover{transform:translateY(-16px) scale(1.08);filter:drop-shadow(0 0 16px rgba(0,213,0,.85))}
+@media(max-width:820px){.s-jty .scena{min-height:360px}.bancone{inset:24% 0 2%}}
 
 /* 12. Come fare: il progetto tecnico che si disegna */
 .fx-istruzioni{position:relative;top:50%;transform:translateY(-50%);background:#1F4E9E;color:#fff;padding:18px 18px 22px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:22px 22px;transition:background-position .8s}
@@ -891,7 +900,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>La versione 3D dello stesso portfolio. Più lenta da caricare.</p>
   </div>
 </a>
-<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · prodotti: siti dei clienti ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · prodotti: siti dei clienti ·</span></div></div>
 
 <script>
 {
@@ -1087,7 +1096,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       scena: `<div class="finestra" style="--rot:1.5deg"><div class="barra"><i></i><i></i><i></i><span>allstudia.com</span></div><div class="vista"><div class="pellicola">${schermata("allstudios", "La home di ALLSTUDIA")}</div><span class="mirino"></span><span class="otturatore"></span><span class="lampo"></span></div></div><span class="macchina" aria-hidden="true">${P(["camera_01"])[0]}</span>`,
     }),
     violenza: l => ({ sfondo: `<div class="buio" aria-hidden="true">${esc(l.riga)}</div>`, scena: schermata("violenza", "La home di Violenza contro gli uomini") }),
-    jointoyou: l => ({ sfondo: "", scena: `<div class="gocce" aria-hidden="true"><i></i><i></i><i></i></div><div class="parole" aria-hidden="true">Join<br>to you</div>` }),
+    jointoyou: l => ({
+      sfondo: `<div class="fumo" aria-hidden="true">${[[8,11,0,40],[34,14,-4,-30],[58,12,-8,50],[80,15,-2,-60]].map(([x, d, r, dx]) => `<i style="--x:${x}%;--d:${d}s;--rit:${r}s;--dx:${dx}px"></i>`).join("")}</div>`,
+      scena: `<div class="insegna" aria-hidden="true">Canapa delivery</div><div class="bancone" aria-hidden="true"><span class="ripiano r1"></span><span class="ripiano r2"></span>`
+        + [["bong", 2, "9px", "86%", "-2deg", 0], ["popper-everest", 29, "53%", "27%", "-3deg", .05], ["popper-superrush", 40, "53%", "35%", "2deg", .1], ["popper-rushgold", 53, "53%", "35%", "-2deg", .15], ["olio-cbd", 67, "53%", "34%", "3deg", .2], ["cartine", 79, "53%", "11%", "-6deg", .25], ["grinder", 28, "9px", "34%", "0deg", .1], ["cima", 60, "9px", "31%", "2deg", .2]]
+          .map(([n, x, b, h, r, d]) => `<span class="merce" style="--x:${x}%;--b:${b};--h:${h};--r:${r};--rit:${d}s">${cli("jty-" + n)}</span>`).join("") + `</div>`,
+    }),
     blog: l => ({
       sfondo: "",
       scena: `<div class="fx-istruzioni" aria-hidden="true"><div class="foglio-t"><span>Come fare</span><span>Tav. 1</span></div><svg viewBox="0 0 90 120"><path d="M45 8a30 30 0 0 0-18 54c5 4 7 9 7 15h22c0-6 2-11 7-15A30 30 0 0 0 45 8Z"/><path d="M34 84h22M35 92h20M38 100h14M45 100v14"/><path d="M38 77V56l7-8 7 8v21"/></svg><ol>${P(["flathead_screwdriver", "pliers", "drill_01", "measuring_tape_01"]).map((x, k) => `<li style="--i:${k}"><b>${k + 1}</b>${x}</li>`).join("")}</ol><div class="metro"><span></span></div></div>`,
