@@ -36,22 +36,24 @@ export const SOTTOFONDO: { url: string | null; volume: number } = { url: null, v
 export type Brano = { url: string | { giorno: string; notte: string }; titolo: string; quarti: number; bpm: number; volume: number; live?: boolean };
 const urlDi = (b: Brano, notte: boolean) => (typeof b.url === "string" ? b.url : notte ? b.url.notte : b.url.giorno);
 export const ARTISTA = "Juan Lee";
+/** I brani stanno su GitHub Pages (ramo gh-pages del repo), non in public/: così non finiscono in ogni deployment di Vercel */
+const CARTELLA_BRANI = "https://gianlivio.github.io/portfoliooo/audio/";
 /**
  * L'album intero, pezzo per pezzo, dall'inizio alla fine: i file sono gli originali portati a -16 LUFS
  * (ffmpeg loudnorm) e compressi in mp3 VBR; per questo il volume è lo stesso per tutti.
  * quarti: i battiti del pezzo (durata × bpm / 60), per il musicista che suona a tempo.
  */
 export const BRANI: Brano[] = [
-  { url: "/audio/juan-lee-signification.mp3", titolo: "Signification", quarti: 816, bpm: 120, volume: 0.8 },
-  { url: "/audio/juan-lee-the-platipus-paradox.mp3", titolo: "The Platipus Paradox", quarti: 1032, bpm: 120, volume: 0.8 },
-  { url: "/audio/juan-lee-ecology-of-mind.mp3", titolo: "Ecology of Mind", quarti: 1418, bpm: 150, volume: 0.8 },
-  { url: "/audio/juan-lee-probabilistic-regime.mp3", titolo: "Probabilistic Regime", quarti: 1416, bpm: 150, volume: 0.8 },
-  { url: "/audio/juan-lee-epigenetica.mp3", titolo: "Epigenetica", quarti: 1032, bpm: 120, volume: 0.8 },
-  { url: "/audio/juan-lee-rizoma.mp3", titolo: "Rizoma", quarti: 1100, bpm: 120, volume: 0.8 },
-  { url: "/audio/juan-lee-semiosi-illimitata.mp3", titolo: "Semiosi Illimitata", quarti: 950, bpm: 150, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-signification.mp3", titolo: "Signification", quarti: 816, bpm: 120, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-the-platipus-paradox.mp3", titolo: "The Platipus Paradox", quarti: 1032, bpm: 120, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-ecology-of-mind.mp3", titolo: "Ecology of Mind", quarti: 1418, bpm: 150, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-probabilistic-regime.mp3", titolo: "Probabilistic Regime", quarti: 1416, bpm: 150, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-epigenetica.mp3", titolo: "Epigenetica", quarti: 1032, bpm: 120, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-rizoma.mp3", titolo: "Rizoma", quarti: 1100, bpm: 120, volume: 0.8 },
+  { url: CARTELLA_BRANI + "juan-lee-semiosi-illimitata.mp3", titolo: "Semiosi Illimitata", quarti: 950, bpm: 150, volume: 0.8 },
   // dopo l'album, il live set inedito suonato una volta sola alla serata Forever Ravers: 36 minuti a 160 BPM.
   // Portato a -16 LUFS come gli altri, che però misurano circa -14,8: il volume più alto pareggia il pezzo.
-  { url: "/audio/juan-lee-forever-ravers.mp3", titolo: "Forever Ravers", quarti: 5805, bpm: 160, volume: 0.9, live: true },
+  { url: CARTELLA_BRANI + "juan-lee-forever-ravers.mp3", titolo: "Forever Ravers", quarti: 5805, bpm: 160, volume: 0.9, live: true },
 ];
 
 const CHIAVE = "audio";
