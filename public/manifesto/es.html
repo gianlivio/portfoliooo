@@ -787,7 +787,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* 10. Violenza contro gli uomini: quello che si vede solo se ci si fa luce */
 .s-violenza{background:#0B0B0B;color:#EDEDED;--fg:#EDEDED;--sf:#0B0B0B}
 /* il registro: i dati che esistono e quelli che mancano; sulle celle vuote, barre di censura che si alzano su «n.d.» */
-.buio{position:absolute;inset:0;z-index:0;padding:clamp(20px,4vw,48px);font:700 clamp(28px,4vw,58px)/1.05 var(--gi);color:#EDEDED;text-transform:none;overflow:hidden;-webkit-mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,#0000 100%);mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,#0000 100%);opacity:.9}
+.buio{position:absolute;inset:0;z-index:0;padding:clamp(20px,4vw,48px);font:700 clamp(28px,4vw,58px)/1.05 var(--gi);color:#EDEDED;text-transform:none;overflow:hidden;-webkit-mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,#0000 100%);mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,#0000 100%);opacity:var(--chiaro,.9)}
 .registro{position:relative;width:min(100%,560px);background:#F4F1EA;color:#141414;padding:22px 24px 18px;box-shadow:12px 12px 0 #000,0 0 0 1px #333;transform:rotate(-1.2deg);font:500 14px var(--m)}
 .registro .reg-t{font:700 clamp(20px,2vw,26px)/1.15 var(--gi);margin:0 0 14px;max-width:24ch}
 .registro table{width:100%;border-collapse:collapse}
@@ -1376,6 +1376,18 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     s.style.setProperty("--mx", x.toFixed(1) + "%"); s.style.setProperty("--my", y.toFixed(1) + "%");
     s.style.setProperty("--ry", ((x - 50) * .22).toFixed(1) + "deg"); s.style.setProperty("--rx", ((50 - y) * .18).toFixed(1) + "deg");
   });
+  // Violenza: la scritta nel buio si scurisce quando la luce passa sopra il titolo, così il titolo resta leggibile
+  const titoloV = document.querySelector("#violenza h3");
+  const scurisci = s => {
+    if (!titoloV || s.id !== "violenza") return;
+    const r = s.getBoundingClientRect(), t = titoloV.getBoundingClientRect();
+    const px = r.left + parseFloat(s.style.getPropertyValue("--mx") || 50) / 100 * r.width;
+    const py = r.top + parseFloat(s.style.getPropertyValue("--my") || 50) / 100 * r.height;
+    const dx = Math.max(t.left - px, 0, px - t.right), dy = Math.max(t.top - py, 0, py - t.bottom);
+    const k = Math.min(Math.max((Math.hypot(dx, dy) - 40) / 150, 0), 1);
+    s.style.setProperty("--chiaro", (.18 + .72 * k).toFixed(2));
+  };
+  binario.addEventListener("pointermove", () => { const s = slides[attuale]; if (s) scurisci(s); });
   const SENZA_MOUSE = ["violenza", "ndnluxury", "futuraauthor", "beautybroker", "ghigomiranda"];
   const deriva = t => {
     const s = slides[attuale];
@@ -1383,6 +1395,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       const k = t / 1000, x = 50 + 32 * Math.sin(k * .5), y = 50 + 28 * Math.sin(k * .8);
       s.style.setProperty("--mx", x.toFixed(1) + "%"); s.style.setProperty("--my", y.toFixed(1) + "%");
       s.style.setProperty("--ry", ((x - 50) * .22).toFixed(1) + "deg"); s.style.setProperty("--rx", ((50 - y) * .18).toFixed(1) + "deg");
+      scurisci(s);
     }
     requestAnimationFrame(deriva);
   };
