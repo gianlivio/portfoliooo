@@ -145,8 +145,35 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .finestra-pl:hover{transform:translate(-4px,-4px)}
 .finestra-pl .barra-pl{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:3px solid var(--ink);font:500 12px var(--m);background:var(--paper)}
 .finestra-pl .barra-pl i{width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.finestra-pl .barra-pl span{margin-left:8px}
-.finestra-pl img,.finestra-pl video{display:block;width:100%;height:auto;aspect-ratio:960/580;background:#fff}
+.finestra-pl .barra-pl{transition:background .6s,color .6s}
+.finestra-pl .barra-pl i{transition:background .6s}
+.finestra-pl .barra-pl span{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.finestra-pl.notte .barra-pl{background:#1a1c1e;color:#f1f3f5}
+.finestra-pl.notte .barra-pl i{background:#f1f3f5}
+/* il visore del negozio: home, categoria, prodotto, e com'era nel 2022; giorno e notte con la modalità scura vera del tema */
+.tema-pl{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;border:2px solid currentColor;border-radius:99px;padding:1px 3px;font:600 13px/1 var(--m)}
+.tema-pl b{display:grid;place-items:center;width:22px;height:20px;border-radius:99px;transition:background .3s,color .3s}
+.tema-pl[aria-pressed=false] .sole{background:#ffbe00;color:#121212}
+.tema-pl[aria-pressed=true] .luna{background:#f1f3f5;color:#1a1c1e}
+.tema-pl:disabled{cursor:not-allowed;opacity:.35}
+.tema-pl:focus-visible,.schede-pl button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
+.schermo-pl{position:relative;aspect-ratio:960/580;overflow:hidden;background:#fff;transition:background .6s}
+.finestra-pl.notte .schermo-pl{background:#1a1c1e}
+.pagina-pl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.pagina-pl.attiva{opacity:1;visibility:visible;transition:opacity .5s}
+.pagina-pl img{display:block;width:100%;height:auto;transform:translateY(var(--y,0px))}
+.pagina-pl img.n{position:absolute;left:0;top:0;clip-path:inset(0 0 0 100%);transition:clip-path .9s cubic-bezier(.7,0,.3,1)}
+.finestra-pl.notte .pagina-pl img.n{clip-path:inset(0)}
+.fermo-pl .pagina-pl{overflow-y:auto}
+.timbro-pl{position:absolute;right:14px;top:14px;z-index:2;background:#ffbe00;color:#121212;border:2px solid #121212;padding:6px 10px;font:600 12px var(--m);text-transform:uppercase;transform:rotate(-5deg) scale(.6);opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.finestra-pl.vecchio .timbro-pl{opacity:1;transform:rotate(-5deg) scale(1)}
+.schede-pl{display:flex;border-top:3px solid var(--ink);background:var(--paper)}
+.schede-pl button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 4px;font:600 12px var(--m);text-transform:uppercase;border-left:3px solid var(--ink);position:relative}
+.schede-pl button:first-child{border-left:0}
+.schede-pl button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffbe00;transform:scaleX(var(--k,0));transform-origin:left}
+.schede-pl button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.schede-pl button:hover:not([aria-pressed=true]){background:#ffbe00}
+@media(max-width:520px){.schede-pl button{font-size:10.5px;padding:8px 2px}.timbro-pl{font-size:10px;right:8px;top:8px}}
 @media(max-width:980px){.pl .duo .testa{grid-template-columns:minmax(0,1fr);padding-inline:clamp(16px,4vw,40px)}.colonna-v{display:none}.pl .duo .testa > div:not(.colonna-v){padding-block:clamp(24px,4vw,40px) 0}.pl .duo .testa > .finestra-pl{margin-bottom:32px}}
 .pl .num{font:500 14px var(--m)}
 .pl h2{font:900 clamp(30px,4.2vw,64px)/.95 var(--st);overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:.01em;margin-top:6px}
@@ -215,7 +242,17 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
       <h2>shop.puntoluce.net</h2>
       <p class="ruolo">Full stack developer · Punto Luce / EDIF · dipendente</p>
     </div>
-    <div class="finestra-pl"><div class="barra-pl"><i></i><i></i><i></i><span>shop.puntoluce.net</span></div><video id="video-pl" src="lavori/shop.mp4" poster="lavori/shop-video.webp" autoplay muted loop playsinline preload="metadata" aria-label="La home di shop.puntoluce.net che scorre"></video></div>
+    <div class="finestra-pl" id="finestra-pl">
+      <div class="barra-pl"><i></i><i></i><i></i><span id="url-pl">shop.puntoluce.net</span><button type="button" class="tema-pl" id="tema-pl" aria-pressed="false" aria-label="Modalità notte" title="Giorno o notte: la modalità scura del tema"><b class="sole" aria-hidden="true">☀</b><b class="luna" aria-hidden="true">☾</b></button></div>
+      <div class="schermo-pl" id="schermo-pl" role="img" aria-label="Il negozio shop.puntoluce.net: home, categoria, scheda prodotto, e com'era nel 2022">
+        <div class="pagina-pl attiva" data-p="home" data-url="shop.puntoluce.net"><img class="g" src="lavori/pl-home-giorno.webp" alt=""><img class="n" src="lavori/pl-home-notte.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl" data-p="categoria" data-url="shop.puntoluce.net/en/Led-strip-profiles-and-accessories"><img class="g" src="lavori/pl-categoria-giorno.webp" alt="" loading="lazy"><img class="n" src="lavori/pl-categoria-notte.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl" data-p="prodotto" data-url="shop.puntoluce.net/Cassetta-di-derivazione-da-incasso-PT09-MULTIBOX"><img class="g" src="lavori/pl-prodotto-giorno.webp" alt="" loading="lazy"><img class="n" src="lavori/pl-prodotto-notte.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl" data-p="2022" data-url="shop.puntoluce.net · agosto 2022"><img class="g" src="lavori/pl-home-2022.webp" alt="" loading="lazy"></div>
+        <span class="timbro-pl" aria-hidden="true">Prima di me</span>
+      </div>
+      <div class="schede-pl"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Categoria</button><button type="button" aria-pressed="false">Prodotto</button><button type="button" aria-pressed="false">Nel 2022</button></div>
+    </div>
     <div class="colonna-v giu" aria-hidden="true"><div class="su" data-colonna="idraulico"></div></div>
   </div></div>
   <div class="nastro n2" aria-hidden="true"><div class="giro indietro" style="--t:30s" data-oggetti="idraulico"></div></div>
@@ -1470,9 +1507,48 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   }, 1300);
   io.observe(deco);
 
-  // il video del negozio: fermo per chi chiede meno movimento
-  const videoPl = document.getElementById("video-pl");
-  if (fermo && videoPl) { videoPl.removeAttribute("autoplay"); videoPl.pause(); }
+  // il visore del negozio: home, categoria, prodotto e il 2022; a metà di ogni pagina scende la notte
+  const fin = document.getElementById("finestra-pl");
+  if (fin) {
+    const pagine = [...fin.querySelectorAll(".pagina-pl")], schede = [...fin.querySelectorAll(".schede-pl button")];
+    const tema = document.getElementById("tema-pl"), url = document.getElementById("url-pl"), schermo = document.getElementById("schermo-pl");
+    const DURATA = { home: 12000, categoria: 8000, prodotto: 6500, "2022": 9000 };
+    let i = 0, trascorso = 0, prima = 0, auto = !fermo, scelta = null;
+    const imposta = n => { fin.classList.toggle("notte", n); tema.setAttribute("aria-pressed", n); };
+    const mostra = k => {
+      i = k; trascorso = 0;
+      pagine.forEach((p, j) => { p.classList.toggle("attiva", j === k); p.style.setProperty("--y", "0px"); if (j === k) p.scrollTop = 0; });
+      schede.forEach((b, j) => { b.setAttribute("aria-pressed", j === k); b.style.setProperty("--k", 0); });
+      const vecchia = pagine[k].dataset.p === "2022";
+      url.textContent = pagine[k].dataset.url;
+      fin.classList.toggle("vecchio", vecchia);
+      tema.disabled = vecchia;
+      imposta(vecchia ? false : scelta ?? false);
+    };
+    tema.addEventListener("click", () => { scelta = !fin.classList.contains("notte"); imposta(scelta); });
+    schede.forEach((b, j) => b.addEventListener("click", () => { auto = false; schede.forEach(x => x.style.setProperty("--k", 0)); mostra(j); }));
+    if (fermo) fin.classList.add("fermo-pl");
+    else {
+      io.observe(fin);
+      const passo = t => {
+        const dt = prima ? Math.min(t - prima, 100) : 0; prima = t;
+        if (vede.get(fin)) {
+          const p = pagine[i], d = DURATA[p.dataset.p];
+          trascorso = Math.min(trascorso + dt, d);
+          const k = trascorso / d, e = Math.min(Math.max((k - .12) / .76, 0), 1);
+          const corsa = Math.max(0, p.querySelector("img").offsetHeight - schermo.offsetHeight);
+          p.style.setProperty("--y", (-corsa * (e < .5 ? 2 * e * e : 1 - (-2 * e + 2) ** 2 / 2)).toFixed(1) + "px");
+          if (auto) {
+            schede[i].style.setProperty("--k", k.toFixed(3));
+            if (scelta === null && p.dataset.p !== "2022") imposta(k > .5);
+            if (k >= 1) mostra((i + 1) % pagine.length);
+          }
+        }
+        requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    }
+  }
   // la gara: la barra di prima si riempie in dodici tempi, quella di dopo in quattro
   const garaP = document.getElementById("gara-prima"), garaD = document.getElementById("gara-dopo");
   let s = 12, pausa = 0;
