@@ -574,24 +574,27 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @media(max-width:860px){.fx-serp .lista{height:300px}.ris{transform:translateY(calc(var(--s) * 60px));height:52px}.ris .mini{width:52px;height:52px}}
 
 /* 6. NDN Luxury: la resina che si muove, il riflesso, i punteggi che salgono */
-.s-ndn{background:#D9D4CC;color:#1E1C1A;--fg:#1E1C1A;--sf:#EDE9E3}
-.resina{position:absolute;inset:-20%;z-index:0;filter:blur(50px) saturate(1.1);opacity:.9}
-.resina i{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;animation:deriva var(--d) ease-in-out infinite alternate}
-.resina i:nth-child(1){background:#B9AFA3;left:10%;top:10%;--d:14s}
-.resina i:nth-child(2){background:#8E99A4;left:50%;top:30%;--d:18s}
-.resina i:nth-child(3){background:#EFEAE2;left:25%;top:50%;--d:11s}
-.resina i:nth-child(4){background:#6F6A64;left:60%;top:-5%;--d:21s}
-@keyframes deriva{to{transform:translate(18%,-14%) scale(1.25)}}
-.s-ndn::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 260px at var(--mx) var(--my),rgba(255,255,255,.65),#0000 70%);mix-blend-mode:soft-light}
-.s-ndn::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-.s-ndn h3{font:400 clamp(46px,6vw,88px)/.95 var(--gi);font-weight:700;text-transform:none;letter-spacing:-.02em}
-.anelli{display:flex;gap:clamp(18px,4vw,48px);justify-content:center;align-items:center;height:100%}
-.anello{width:clamp(130px,15vw,200px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#EDE9E3 79%,#0000 80% 100%),conic-gradient(#0C8A4A calc(var(--n) * 1%),rgba(30,28,26,.15) 0);transition:--n 2s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 40px rgba(30,28,26,.18)}
-.anello b{font:400 clamp(40px,5vw,64px)/1 var(--d);counter-reset:n var(--n);transition:--n 2s cubic-bezier(.2,.8,.2,1);color:#0C8A4A}
-.anello b::after{content:counter(n)}
-.anello span{display:block;font:500 12px var(--m);text-align:center;margin-top:4px}
-.anello,.anello b{--n:var(--da)}
-.giostra.in-vista .s-ndn.attiva .anello,.giostra.in-vista .s-ndn.attiva .anello b{--n:100}
+/* NDN Luxury: un loro pavimento vero; la resina si versa, si stende e si livella; i due 100 si specchiano nella colata */
+.s-ndn{background:#FBEFEF;color:#3A0F1D;--fg:#7A1E38;--sf:#FBEFEF}
+.s-ndn h3{font:400 clamp(46px,6vw,88px)/.95 var(--gi);font-weight:700;text-transform:none;letter-spacing:-.02em;color:#7A1E38}
+.s-ndn .scena{display:grid;place-items:center}
+.pavimento{position:relative;width:min(100%,620px);aspect-ratio:4/3;overflow:hidden;border-radius:6px;box-shadow:0 30px 60px rgba(58,15,29,.28),0 0 0 8px #fff;--px:50%;--py:70%}
+.pavimento > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.getto{position:absolute;left:50%;top:-2%;width:14px;margin-left:-7px;height:0;border-radius:0 0 7px 7px;background:linear-gradient(90deg,#5C1229,#B23A5C 45%,#7A1E38);animation:getto 11s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes getto{0%{height:0;top:-2%}12%,30%{height:76%;top:-2%}40%,100%{height:0;top:74%}}
+.pozza{position:absolute;left:50%;top:74%;width:0;height:0;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 60% 70%,#D0587A,#A8334F 70%,#8A2440);mix-blend-mode:multiply;box-shadow:inset 0 -6px 18px rgba(0,0,0,.25);animation:pozza 11s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes pozza{0%,10%{width:0;height:0;border-radius:50%;opacity:1}38%{width:70%;height:30%;border-radius:48% 52% 46% 54%/50% 44% 56% 50%}60%,88%{width:135%;height:62%;border-radius:42%;opacity:.9}100%{width:135%;height:62%;border-radius:42%;opacity:0}}
+.onda{position:absolute;left:var(--px);top:var(--py);width:10px;height:5px;margin:-2.5px 0 0 -5px;border-radius:50%;border:2px solid rgba(255,255,255,.75);opacity:0;pointer-events:none}
+.onda.via{animation:onda 1.1s ease-out}
+@keyframes onda{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(28)}}
+.punteggi{position:absolute;left:0;right:0;top:12%;display:flex;justify-content:center;gap:clamp(24px,6vw,70px);z-index:2;pointer-events:none}
+.punteggi div{text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.punteggi b{display:block;font:700 clamp(64px,9vw,120px)/1 var(--gi);counter-reset:n var(--n);transition:--n 2s cubic-bezier(.2,.8,.2,1);-webkit-box-reflect:below -6px linear-gradient(transparent 35%,rgba(255,255,255,.45))}
+.punteggi b::after{content:counter(n)}
+.punteggi span{display:block;margin-top:clamp(36px,5vw,64px);font:500 12px var(--m);letter-spacing:.06em;text-transform:uppercase}
+.punteggi b{--n:var(--da)}
+.giostra.in-vista .s-ndn.attiva .punteggi b{--n:100}
+@media(prefers-reduced-motion:reduce){.getto{display:none}.pozza{animation:none;width:135%;height:62%;border-radius:42%;opacity:.9}}
 
 /* 7. ESH: il tabellone delle partenze */
 .s-esh{background:#0F1B3D;color:#F2F0E6;--fg:#FFC83D;--sf:#0F1B3D}
@@ -766,7 +769,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .fx-serp,.fx-istruzioni,.fx-lente,.tabellone,.finestra,.fx-alveare{top:auto;transform:none;translate:none}
   .finestra{transform:rotate(var(--rot,1.5deg))}
   .prima-dopo{top:auto;transform:none}
-  .anelli,.macchinascrive{min-height:300px}
+  .macchinascrive{min-height:300px}
   .s-jty .scena{height:300px}
   .s-violenza .scena{height:auto;padding:10px 6px 24px}
   .registro{transform:none}
@@ -1077,8 +1080,8 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       scena: `<div class="fx-serp" aria-hidden="true"><div class="cerca"><span class="cursore"></span></div><div class="pos">Posizione<b>5</b></div><div class="lista">${[0, 1, 2, 3].map(k => `<div class="ris" data-k="${k}" style="--s:${k}"><span class="mini"></span><span><b class="g"></b><i></i><i class="c"></i></span></div>`).join("")}<div class="ris noi" style="--s:4"><span class="mini">${cli("auctorank-1")}</span><span><b>auctorank.it</b><i></i><i class="c"></i></span></div></div></div>`,
     }),
     ndnluxury: l => ({
-      sfondo: `<div class="resina" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`,
-      scena: `<div class="anelli"><div><div class="anello" style="--da:96"><b></b></div><span>Accessibilità<br>Lighthouse</span></div><div><div class="anello" style="--da:92"><b></b></div><span>SEO<br>Lighthouse</span></div></div>`,
+      sfondo: "",
+      scena: `<div class="pavimento" id="pavimento"><img src="clienti/ndn-pavimento.webp" alt="Un pavimento in resina posato da NDN Luxury" loading="lazy"><span class="getto" aria-hidden="true"></span><span class="pozza" aria-hidden="true"></span><span class="onda" id="onda" aria-hidden="true"></span><div class="punteggi"><div><b style="--da:96"></b><span>Accessibilità · Lighthouse</span></div><div><b style="--da:92"></b><span>SEO · Lighthouse</span></div></div></div>`,
     }),
     esh: l => ({ sfondo: "", scena: tabellone() }),
     beautybroker: l => ({
@@ -1562,6 +1565,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   }, 1300);
   io.observe(deco);
 
+  // NDN: un'onda nella resina dove passa il mouse
+  const pav = document.getElementById("pavimento"), onda = document.getElementById("onda");
+  if (pav && !fermo) {
+    let ultima = 0;
+    pav.addEventListener("pointermove", e => {
+      const t = performance.now(); if (t - ultima < 450) return; ultima = t;
+      const r = pav.getBoundingClientRect();
+      pav.style.setProperty("--px", (e.clientX - r.left) + "px"); pav.style.setProperty("--py", (e.clientY - r.top) + "px");
+      onda.classList.remove("via"); void onda.offsetWidth; onda.classList.add("via");
+    });
+  }
   // il visore del negozio: home, categoria, prodotto e il 2022; a metà di ogni pagina scende la notte
   const fin = document.getElementById("finestra-pl");
   if (fin) {
