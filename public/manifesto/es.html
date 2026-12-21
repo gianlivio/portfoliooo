@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gianlivio Iemolo — Full Stack Web Developer</title>
-<meta name="description" content="Desarrollador full stack freelance. Sobre todo e-commerce en Open2B y datos: temas, integraciones, seguimiento GA4, Meta y Google Ads, SEO y GEO. Además, sitios desde cero, software de gestión a medida, RGPD y accesibilidad. En remoto, en italiano, inglés y español.">
+<meta name="description" content="Desarrollador web full stack. Diseño, desarrollo y mantengo sitios web, tiendas online y software de gestión: integraciones y API, seguimiento y análisis de datos, SEO y GEO, textos y contenidos. En remoto, como nómada digital, en italiano, inglés y español.">
 <link rel="canonical" href="https://gianlivioiemolo.com/es">
 <link rel="alternate" hreflang="it" href="/es/stanza">
 <link rel="alternate" hreflang="en" href="https://gianlivioiemolo.com/en">
@@ -13,7 +13,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Gianlivio Iemolo — Full Stack Web Developer">
-<meta property="og:description" content="Desarrollador full stack freelance. Sobre todo e-commerce en Open2B y datos: temas, integraciones, seguimiento GA4, Meta y Google Ads, SEO y GEO. Además, sitios desde cero, software de gestión a medida, RGPD y accesibilidad. En remoto, en italiano, inglés y español.">
+<meta property="og:description" content="Desarrollador web full stack. Diseño, desarrollo y mantengo sitios web, tiendas online y software de gestión: integraciones y API, seguimiento y análisis de datos, SEO y GEO, textos y contenidos. En remoto, como nómada digital, en italiano, inglés y español.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://gianlivioiemolo.com/es">
 <meta property="og:image" content="https://gianlivioiemolo.com/og.png">
@@ -83,13 +83,15 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .volanti span{position:absolute;width:calc(clamp(56px,8vw,120px) * var(--k,1));animation:vola var(--v,9s) ease-in-out infinite alternate}
 @keyframes vola{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(14deg)}}
 @media(max-width:760px){.cover .sotto{grid-template-columns:minmax(0,1fr)}.sticker{justify-self:start}}
+/* sul telefono la frase prende tutta la larghezza: i guanti e il tavolino scendono sotto, in una fascia loro */
+@media(max-width:700px){.cover .w{padding-bottom:92px}}
 </style>
 <section class="cover">
   <div class="volanti" id="volanti" aria-hidden="true"></div>
   <div class="w">
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
     <div class="sotto">
-      <p>Desarrollador full stack: e-commerce, integraciones, datos y seguimiento. En remoto, como nómada digital, en italiano, inglés y español.</p>
+      <p>Desarrollador web full stack. Diseño, desarrollo y mantengo sitios web, tiendas online y software de gestión: integraciones y API, seguimiento y análisis de datos, SEO y GEO, textos y contenidos. En remoto, como nómada digital, en italiano, inglés y español.</p>
     </div>
   </div>
 </section>
@@ -1679,11 +1681,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 
   // in copertina volano oggetti veri dei clienti: la lampadina, un aliante, i guanti monouso, il tavolino, il miele
   const volanti = [elettrico[0], `<img src="/manifesto/aerei/aereo-0.webp" alt="" draggable="false">`, foto("guanti-nitrile"), sedie[4], cli("ghigo-miele")];
-  // sul telefono il testo occupa quasi tutta la larghezza: gli oggetti stanno a destra del nome e accanto al cartellino
+  // sul telefono il testo occupa tutta la larghezza: lampadina, aliante e miele a destra del nome, guanti e tavolino nella fascia sotto la frase
   const stretto = matchMedia("(max-width:700px)").matches;
-  const posti = stretto ? [[innerWidth <= 360 ? 77 : 66, 2],[55,31],[79,69],[88,86],[86,19]] : [[72,8],[80,38],[60,62],[92,72],[86,9]];
+  const posti = stretto ? [[innerWidth <= 360 ? 77 : 66, 2],[55,24],[14,"calc(100% - 84px)"],[66,"calc(100% - 78px)"],[86,19]] : [[72,8],[80,38],[60,62],[92,72],[86,9]];
   const scala = stretto ? [1, 1.9, 1, .9, .75] : [1, 2.1, 1.2, 1, .8];
-  document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${posti[i][1]}%;--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
+  document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${typeof posti[i][1] === "number" ? posti[i][1] + "%" : posti[i][1]};--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
 
   // l'esplosione delle sedie
   const palco = document.getElementById("palco-sedie");
