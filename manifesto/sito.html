@@ -38,6 +38,22 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .top .stanza .pc{white-space:pre}
 @media(max-width:360px){.top .w{padding-inline:10px!important}.top nav a{white-space:nowrap}.top b{font-size:15px}.top nav{gap:7px!important;font-size:12px!important}.top .lingue{font-size:11px!important}.top .w{gap:7px!important}}
 @media(max-width:700px){.top nav .via,.top .stanza .pc{display:none}.top .lingue{font-size:12px;opacity:.85;white-space:nowrap}.top .w{flex-wrap:nowrap;gap:10px}.top b{font-size:17px;white-space:nowrap}.top nav{gap:10px;flex-wrap:nowrap;font-size:13px}.stanza{padding:6px 8px}}
+/* La cornice: una riga che scorre sotto la testata e la firma sui fianchi, solo sui computer; ferma per chi chiede meno movimento */
+.cornice{display:none}
+@media(min-width:1024px){
+  .cornice{display:block}
+  .c-alto{background:var(--giallo);color:var(--ink);font:700 15px/1 var(--m);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;white-space:nowrap;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .c-alto span{display:inline-block;padding:8px 0;animation:cornice-x 38s linear infinite}
+  .c-lato{position:fixed;top:0;bottom:0;width:26px;z-index:9;background:var(--giallo);color:var(--ink);font:700 14px/26px var(--m);text-transform:uppercase;letter-spacing:.06em;overflow:hidden;white-space:nowrap;writing-mode:vertical-rl}
+  .c-lato.sx{left:0;border-right:2px solid var(--ink);transform:rotate(180deg)}
+  .c-lato.dx{right:0;border-left:2px solid var(--ink)}
+  .c-lato span{display:inline-block;animation:cornice-y 46s linear infinite}
+  body:has(.cornice){padding-left:26px;padding-right:26px}
+  .top{margin-left:-26px;margin-right:-26px;padding-left:26px;padding-right:26px}
+}
+@keyframes cornice-x{to{transform:translateX(-50%)}}
+@keyframes cornice-y{to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.c-alto span,.c-lato span{animation:none}}
 </style>
 <header class="top"><div class="w">
   <b>Gianlivio Iemolo</b>
@@ -47,7 +63,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
     <span class="lingue">IT · EN · ES</span>
     <a class="stanza" href="https://gianlivioiemolo.com/it"><span class="pc">Entra nella </span>stanza ↗</a>
   </nav>
-</div></header>
+</div><div class="cornice c-alto" aria-hidden="true"><span>Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte · Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte · Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte · Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte · Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte · Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte · </span></div></header>
+<div class="cornice" aria-hidden="true"><div class="c-lato sx"><span>Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · </span></div><div class="c-lato dx"><span>Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · Gianlivio Iemolo · Sviluppatore web full stack · </span></div></div>
 
 <style>
 .cover{background:var(--red);position:relative;overflow:hidden}
