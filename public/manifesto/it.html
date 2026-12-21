@@ -847,6 +847,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .porta p{max-width:52ch;font-size:18px}
 .porta canvas{position:absolute;inset:0;width:100%;height:100%}
 .porta:hover h2 span{color:var(--red)}
+/* i crediti delle foto: un filo minuscolo che scorre in fondo */
+.crediti{background:var(--ink);color:#5c5c5c;font:400 9px/1 var(--m);overflow:hidden;white-space:nowrap;padding:5px 0}
+.crediti .fila{display:inline-flex;gap:3em;animation:crediti 140s linear infinite}
+.crediti .fila span{padding-right:3em}
+@keyframes crediti{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.crediti{white-space:normal;padding:6px clamp(16px,4vw,40px)}.crediti .fila{display:block;animation:none}.crediti .fila span+span{display:none}}
 </style>
 <section class="scrivi" id="scrivimi">
   <div class="w">
@@ -873,6 +879,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>La versione 3D dello stesso portfolio. Più lenta da caricare.</p>
   </div>
 </a>
+<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · prodotti: siti dei clienti ·</span></div></div>
 
 <script>
 {
