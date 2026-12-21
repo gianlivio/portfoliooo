@@ -25,7 +25,7 @@
         "New theme built from scratch on Open2B/Scriggo: home, product lists and pages, cart, customer area; mobile-first, dark mode, dynamic filters.",
         "Three-step checkout and a one-page version, with conditional rules between payment and shipping methods: free-shipping threshold, non-EU countries, private and business invoicing; postcode autocomplete across 8,000 municipalities.",
         "15+ PHP applications on the Open2B API: product feeds for Trovaprezzi and Kelkoo (Italy and France), automatic assignment of 50,000 customers to tax groups, cron-based receipt archiving, duplicate supplier-code check across 25,000 products, export of 60,000 orders, product descriptions generated with the OpenAI API.",
-        "20+ REST and webhook integrations: Brevo (58,000 contacts and 23,550 products in sync, real-time webhooks), Feedaty with Schema.org rich snippets, Doofinder, DocFinance, Facebook Graph API, sign-in with Google Identity Services.",
+        "20+ REST and webhook integrations: Brevo (tens of thousands of contacts and 23,550 products in sync, real-time webhooks), Feedaty with Schema.org rich snippets, Doofinder, DocFinance, Facebook Graph API, sign-in with Google Identity Services.",
         "Tracking via Google Tag Manager: GA4 e-commerce, Meta Pixel, Microsoft UET with enhanced conversions, Clarity; Cookiebot and Consent Mode v2 for GDPR compliance.",
         "VAT number validation (Cerved and VIES) across 28 EU countries.",
         "Performance and accessibility: LCP from 12 to 4 seconds, TBT down 40%, CSS cut from 15,000 to 10,000 lines; accessibility audit with WAVE and axe."
