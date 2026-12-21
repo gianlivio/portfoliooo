@@ -27,7 +27,6 @@ export default async function Pagina({
         url: `${urlSito}/${lingua}`,
         image: `${urlSito}/og.png`,
         email: recapiti.email.valore,
-        address: { "@type": "PostalAddress", addressRegion: "Sicilia", addressCountry: "IT" },
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: "Università di Bologna",
