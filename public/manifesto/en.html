@@ -1073,7 +1073,38 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @keyframes crediti{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.crediti{white-space:normal;padding:6px clamp(16px,4vw,40px)}.crediti .fila{display:block;animation:none}.crediti .fila span+span{display:none}}
 </style>
-<div class="giunto g-zig" style="--prima:var(--night)" aria-hidden="true"><img src="/manifesto/foto/adesivo-penna.webp" alt="" style="--x:70%;--r:-14deg;--w:clamp(160px,18vw,260px)" loading="lazy" draggable="false"></div>
+<style>
+/* Umberto Eco in fila, su un labirinto: la fila scorre di lato mentre la pagina scende */
+.eco-fila{position:relative;z-index:3;height:clamp(260px,52vh,480px);background:#FFD23F url("/manifesto/foto/labirinto.svg") 0 0/240px 240px;overflow-x:clip;overflow-y:visible}
+.eco-scorre{position:absolute;left:0;bottom:0;height:105%;display:flex;will-change:transform}
+.eco-scorre img{height:100%;width:auto;flex:none;margin-right:clamp(-84px,-9vh,-44px);filter:drop-shadow(-10px 0 0 rgba(0,0,0,.25))}
+</style>
+<div class="eco-fila" id="eco-fila" aria-hidden="true"><div class="eco-scorre" id="eco-scorre"></div></div>
+<script>
+{
+  const fila = document.getElementById("eco-fila"), riga = document.getElementById("eco-scorre");
+  riga.innerHTML = '<img src="/manifesto/foto/eco.webp" alt="" width="480" height="596" loading="lazy" draggable="false">'.repeat(12);
+  const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let passo = 0, attesa = false;
+  const misura = () => { const a = riga.children[0], b = riga.children[1]; passo = b.getBoundingClientRect().left - a.getBoundingClientRect().left; };
+  const muovi = () => {
+    attesa = false;
+    if (!passo) misura();
+    if (!passo) return;
+    const r = fila.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const x = ((innerHeight - r.top) * 0.9) % passo;
+    riga.style.transform = `translateX(${-passo - x}px)`;
+  };
+  if (!fermo) {
+    addEventListener("scroll", () => { if (!attesa) { attesa = true; requestAnimationFrame(muovi); } }, { passive: true });
+    addEventListener("resize", () => { passo = 0; muovi(); });
+    riga.children[0].addEventListener("load", () => { passo = 0; muovi(); });
+    muovi();
+  }
+}
+</script>
+<div class="giunto g-zig" style="--prima:#FFD23F" aria-hidden="true"><img src="/manifesto/foto/adesivo-penna.webp" alt="" style="--x:70%;--r:-14deg;--w:clamp(160px,18vw,260px)" loading="lazy" draggable="false"></div>
 <section class="scrivi" id="scrivimi">
   <div class="w">
     <h2><span data-scivola="1"><span class="timbro-t" data-t="Write to me">Write to me</span></span></h2>
@@ -1102,7 +1133,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>The 3D version of the same portfolio. Slower to load.</p>
   </div>
 </a>
-<div class="crediti"><div class="fila"><span>Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span><span aria-hidden="true">Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span><span aria-hidden="true">Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span></div></div>
 
 <script>
 {
