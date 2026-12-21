@@ -50,7 +50,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .top nav a:hover{color:var(--ice)}
 .stanza{background:var(--ice);color:var(--ink);padding:6px 12px}
 .lingue{opacity:.7}
-@media(max-width:700px){.top nav .via,.top .lingue{display:none}.top .w{flex-wrap:nowrap;gap:10px}.top b{font-size:17px;white-space:nowrap}.top nav{gap:10px;flex-wrap:nowrap;font-size:13px}.stanza{padding:6px 8px}}
+.top .stanza .pc{white-space:pre}
+@media(max-width:360px){.top .w{padding-inline:10px!important}.top nav a{white-space:nowrap}.top b{font-size:15px}.top nav{gap:7px!important;font-size:12px!important}.top .lingue{font-size:11px!important}.top .w{gap:7px!important}}
+@media(max-width:700px){.top nav .via,.top .stanza .pc{display:none}.top .lingue{font-size:12px;opacity:.85;white-space:nowrap}.top .w{flex-wrap:nowrap;gap:10px}.top b{font-size:17px;white-space:nowrap}.top nav{gap:10px;flex-wrap:nowrap;font-size:13px}.stanza{padding:6px 8px}}
 </style>
 <header class="top"><div class="w">
   <b>Gianlivio Iemolo</b>
@@ -58,7 +60,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
     <a class="via" href="#voci">Lavori</a><a class="via" href="#visite">Visite 3D</a><a class="via" href="#scrivimi">Scrivimi</a>
     <a href="/cv/GianlivioIemolo_CV_IT.pdf">CV ↓</a>
     <span class="lingue">IT · <a href="/en" hreflang="en" lang="en">EN</a> · <a href="/es" hreflang="es" lang="es">ES</a></span>
-    <a class="stanza" href="/it/stanza">Entra nella stanza ↗</a>
+    <a class="stanza" href="/it/stanza"><span class="pc">Entra nella </span>stanza ↗</a>
   </nav>
 </div></header>
 
@@ -94,13 +96,22 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </section>
 
 <style>
-.ticker{background:var(--ink);color:var(--ice);font:500 15px/1 var(--m);padding:14px 0}
-.ticker span{margin-right:2.5em}
-.incrocio{position:relative;height:clamp(120px,15vw,180px);overflow:hidden;background:var(--paper)}
+/* i nastri: una tastiera di sigle, un nastro da cantiere, una fascia a retino cucita */
+.ticker{background:var(--ink);font:500 14px/1 var(--m);padding:12px 0}
+.ticker span{margin-right:12px;padding:7px 11px 6px;border:1px solid #3a3a3a;border-bottom-width:4px;border-radius:7px;background:#1c1c1c;color:var(--ice)}
+.ticker span:nth-child(4n+2){color:var(--giallo)}
+.ticker span:nth-child(4n+3){color:var(--rosa)}
+.ticker span:nth-child(4n){color:var(--paper)}
+.ticker:hover .giro,.incrocio:hover .giro{animation-play-state:paused}
+.incrocio{position:relative;height:clamp(130px,16vw,190px);overflow:hidden;background:var(--paper) radial-gradient(circle,rgba(18,18,18,.09) 1px,transparent 1.2px) 0 0/14px 14px}
 .fascia{position:absolute;left:-10%;width:120%;font:400 clamp(26px,4vw,46px)/1 var(--d);text-transform:uppercase;padding:12px 0}
 .fascia span{margin-right:1.1em}
-.fascia.fa{top:16%;transform:rotate(-4deg);background:var(--ink);color:var(--paper)}
-.fascia.fb{top:40%;transform:rotate(3deg);background:var(--ice);color:var(--ink)}
+.fascia.fa{top:14%;transform:rotate(-4deg);color:var(--ink);background:repeating-linear-gradient(-45deg,var(--giallo) 0 26px,var(--ink) 0 52px);border-block:5px solid var(--ink);box-shadow:0 10px 0 rgba(18,18,18,.18)}
+.fascia.fa span:not(.ingr){background:var(--giallo);padding:.08em .3em 0;box-shadow:4px 4px 0 var(--ink)}
+.fascia.fa .ingr{color:var(--ink);background:var(--giallo);border-radius:50%;box-shadow:0 0 0 5px var(--giallo)}
+.fascia.fb{top:44%;transform:rotate(3deg);color:var(--ink);background:var(--ice) radial-gradient(circle,rgba(18,18,18,.22) 1.6px,transparent 1.8px) 0 0/9px 9px;outline:2px dashed var(--ink);outline-offset:-8px;box-shadow:0 10px 0 rgba(18,18,18,.18)}
+.fascia.fb span:not(.ingr){text-shadow:3px 3px 0 var(--paper)}
+.fascia.fb .ingr{color:var(--red)}
 </style>
 <div class="ticker" aria-hidden="true"><div class="giro" style="--t:70s" data-testo="PHP|JavaScript|TypeScript|Next.js|React|Python|API REST e webhook|Google Tag Manager|GA4|Meta Pixel|Google Ads|Consent Mode v2|Schema.org|Brevo|Doofinder|WordPress|Vercel|GitHub Actions"></div></div>
 <div class="incrocio" aria-hidden="true">
@@ -127,6 +138,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .voci a:hover,.voci a:focus-visible{color:var(--red)}
 .voci .sbarra{color:#bbb;font-weight:400}
 .voci .ed{color:#8a8a8a}
+@media(max-width:700px){.voci{font-size:clamp(19px,5.6vw,24px);line-height:1.18}.voci .ed{font-size:.78em}}
 #segue{position:fixed;left:0;top:0;width:280px;height:190px;object-fit:cover;object-position:top;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);pointer-events:none;z-index:30;opacity:0;transition:opacity .15s;transform:translate(-999px,-999px) rotate(-4deg)}
 @media(hover:none){#segue{display:none}}
 </style>
@@ -333,7 +345,7 @@ img.mul{filter:none!important}
   <div class="w sotto">
     <div>
       <p class="riga">E-commerce di sedie, sgabelli, tavoli e poltrone di design, in italiano, francese e tedesco. Interventi sul tema del negozio e sui dati dei prodotti per Google, preventivati uno per uno.</p>
-      <button class="rimonta" id="rimonta">Di nuovo</button>
+      <button class="rimonta" id="rimonta">Rifai esplodere</button>
     </div>
     <div>
       <p class="ruolo">Sviluppatore freelance</p>
@@ -1374,7 +1386,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     const rot = [-3, 2, -1.5, 3.5, -2.5, 1];
     const disegna = () => {
       const testo = campo.value.trim();
-      const parole = testo ? testo.split(/\s+/) : "Di cosa hai bisogno?".split(" ");
+      const parole = testo ? testo.split(/\s+/) : "Il carrello si pianta al pagamento".split(" ");
       mont.classList.toggle("vuoto", !testo);
       mont.innerHTML = parole.map((w, k) => `<span class="c${k % 4}${testo && w !== prima[k] && !fermo ? " nuova" : ""}" style="--r:${rot[k % rot.length]}deg">${esc(w)}</span>`).join("");
       prima = testo ? parole : [];
@@ -1428,8 +1440,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 
   // in copertina volano oggetti veri dei clienti: la lampadina, un aliante, i guanti monouso, il tavolino, il miele
   const volanti = [elettrico[0], `<img src="/manifesto/aerei/aereo-0.webp" alt="" draggable="false">`, foto("guanti-nitrile"), sedie[4], cli("ghigo-miele")];
-  const posti = [[72,8],[80,38],[60,62],[92,72],[86,9]];
-  const scala = [1, 2.1, 1.2, 1, .8];
+  // sul telefono il testo occupa quasi tutta la larghezza: gli oggetti stanno a destra del nome e accanto al cartellino
+  const stretto = matchMedia("(max-width:700px)").matches;
+  const posti = stretto ? [[innerWidth <= 360 ? 77 : 66, 2],[55,31],[79,69],[88,86],[86,19]] : [[72,8],[80,38],[60,62],[92,72],[86,9]];
+  const scala = stretto ? [1, 1.9, 1, .9, .75] : [1, 2.1, 1.2, 1, .8];
   document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${posti[i][1]}%;--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
 
   // l'esplosione delle sedie
