@@ -304,6 +304,8 @@ function Carte({
   const cambio = useRef(-1e9);
   const inizio = useRef<number | null>(null);
   const gl = useThree((s) => s.gl);
+  const scena3d = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
   const p = PALETTE[tema];
 
   useEffect(() => {
@@ -351,7 +353,23 @@ function Carte({
         lampada: disegnaLampada(), apri: disegnaApri(APRI[lingua] ?? APRI.it, f.mono), alone: disegnaAlone(),
         conSchermo: immagini.map((i) => !!i), famiglie: f, tema,
       });
+      // Prima di aprire la stanza: si aspetta che React monti le carte, poi si compilano in anticipo
+      // gli shader di tutto ciò che è nella scena (anche quello fuori inquadratura) e si caricano
+      // le immagini sulla scheda video. Così il primo giro di camera non si inceppa a compilare.
+      // Se la compilazione tarda oltre i quattro secondi, la stanza si apre comunque.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (annullato) return;
+      await Promise.race([precompila(gl, scena3d, camera), new Promise((r) => setTimeout(r, 4000))]);
+      if (annullato) return;
+      [...pannelli, ...frammenti, ...pagine, ...nastri].forEach((t) => {
+        if (t) gl.initTexture(t);
+      });
       onPronta();
+      // gli ospiti che arrivano dopo (modelli scaricati con calma): altri passaggi nei primi venti secondi
+      for (let i = 0; i < 8 && !annullato; i++) {
+        await new Promise((r) => setTimeout(r, 2500));
+        if (!annullato) await precompila(gl, scena3d, camera);
+      }
     })();
     return () => {
       annullato = true;
@@ -877,6 +895,29 @@ function Transizione({ tema, ridotto }: { tema: Tema; ridotto: boolean }) {
       <shaderMaterial ref={mat} vertexShader={ALBA_VERT} fragmentShader={ALBA_FRAG} uniforms={uniformi} side={THREE.BackSide} transparent depthWrite={false} fog={false} visible={false} />
     </mesh>
   );
+}
+
+/**
+ * Compila in anticipo gli shader di tutta la scena. three salta gli oggetti nascosti,
+ * che poi si inceppano quando compaiono: per la durata della chiamata (sincrona, nessun
+ * fotogramma in mezzo) si rendono visibili e subito dopo si rimettono come erano.
+ */
+function precompila(gl: THREE.WebGLRenderer, scena: THREE.Scene, camera: THREE.Camera) {
+  const nascosti: THREE.Object3D[] = [];
+  scena.traverse((o) => {
+    if (!o.visible) {
+      nascosti.push(o);
+      o.visible = true;
+    }
+  });
+  let attesa: Promise<unknown>;
+  try {
+    attesa = gl.compileAsync(scena, camera);
+  } catch {
+    attesa = Promise.resolve();
+  }
+  nascosti.forEach((o) => (o.visible = false));
+  return attesa.catch(() => undefined);
 }
 
 /* --------------------------------------------------------- tempo e ritmo */
