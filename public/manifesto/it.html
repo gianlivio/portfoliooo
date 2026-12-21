@@ -769,11 +769,23 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .s-copy h3{font:italic 400 clamp(56px,7.6vw,112px)/.9 var(--se);text-transform:none}
 .s-copy .riga{background:linear-gradient(#FF3B1F,#FF3B1F) left bottom/0 3px no-repeat;transition:background-size .9s ease;padding-bottom:2px;display:inline}
 .s-copy:hover .riga{background-size:100% 3px}
-.macchinascrive{height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px}
-.gigante{font:400 clamp(90px,15vw,220px)/.8 var(--d);text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #1A1A1A;background:linear-gradient(90deg,#FF3B1F 0 50%,#0000 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position .9s cubic-bezier(.6,0,.2,1)}
-.s-copy:hover .gigante{background-position:0 0}
-.battuta-m{font:400 clamp(26px,3vw,40px)/1.2 var(--m);min-height:1.3em}
-.battuta-m::after{content:"";display:inline-block;width:.55em;height:1em;background:#1A1A1A;vertical-align:-.12em;margin-left:2px;animation:batte .9s steps(1) infinite}
+/* Copystudio: una bozza che si corregge da sola, con i segni di correzione delle bozze */
+.bozza-c{position:relative;height:100%;display:grid;place-items:center}
+.foglio-c{position:relative;width:min(100%,560px);background:#fff;padding:30px 140px 26px 30px;box-shadow:10px 12px 0 rgba(26,26,26,.12),0 0 0 1px #e3dccb;transform:rotate(1.2deg);font:400 clamp(19px,1.9vw,24px)/2.2 var(--gi);color:#1A1A1A}
+.foglio-c .tit{display:block;font:500 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:#8a8170;margin-bottom:6px;line-height:1}
+.testo-c{margin:0}
+.testo-c .del{background:linear-gradient(#D7261E,#D7261E) left 58%/0 2px no-repeat;transition:background-size .6s ease}
+.testo-c .ins{position:relative;display:inline-block;width:0;height:1em;vertical-align:baseline;color:#D7261E;opacity:0;transition:opacity .3s}
+.testo-c .ins::before{content:"⁁";position:absolute;left:-.22em;bottom:-.5em;font:700 .9em/1 var(--s)}
+.testo-c .ins::after{content:attr(data-t);position:absolute;left:-1.2em;bottom:.95em;white-space:nowrap;font:italic 400 .8em/1 var(--se)}
+.margine-c{position:absolute;right:16px;top:44px;bottom:60px;width:112px;border-left:1px solid #e3dccb;padding-left:10px;display:flex;flex-direction:column;justify-content:space-around;font:italic 400 17px/1.1 var(--se);color:#D7261E}
+.margine-c span{opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .4s}
+.pulita{margin:14px 0 0;padding-top:12px;border-top:1px dashed #cfc6b2;font:600 clamp(17px,1.6vw,21px)/1.35 var(--s);opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+.bozza-c.p1 .s1.del,.bozza-c.p2 .s2.del,.bozza-c.p3 .s3.del{background-size:100% 2px}
+.bozza-c.p1 .m1,.bozza-c.p2 .m2,.bozza-c.p3 .m3{opacity:1;transform:none}
+.bozza-c.p2 .s2.ins,.bozza-c.p3 .s3.ins{opacity:1}
+.bozza-c.p4 .pulita{opacity:1;transform:none}
+@media(max-width:820px){.bozza-c{min-height:320px}.foglio-c{padding:26px 22px 22px;transform:none}.margine-c{position:static;width:auto;border:0;padding:8px 0 0;flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:15px}}
 
 /* 14. Hetaweb: la lente sulle bozze, l'evidenziatore */
 .s-heta{background:repeating-linear-gradient(-45deg,#FF3B1F 0 26px,#F23417 26px 52px);color:#151515;--fg:#151515;--sf:#FF3B1F;background-size:200% 200%;transition:background-position 1.4s}
@@ -793,7 +805,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .fx-serp,.fx-istruzioni,.fx-lente,.tabellone,.finestra,.fx-alveare{top:auto;transform:none;translate:none}
   .finestra{transform:rotate(var(--rot,1.5deg))}
   .prima-dopo{top:auto;transform:none}
-  .macchinascrive{min-height:300px}
   .s-jty .scena{height:300px}
   .s-violenza .scena{height:auto;padding:10px 6px 24px}
   .registro{transform:none}
@@ -1147,7 +1158,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       sfondo: "",
       scena: `<div class="fx-istruzioni" aria-hidden="true"><div class="foglio-t"><span>Come fare</span><span>Tav. 1</span></div><svg viewBox="0 0 90 120"><path d="M45 8a30 30 0 0 0-18 54c5 4 7 9 7 15h22c0-6 2-11 7-15A30 30 0 0 0 45 8Z"/><path d="M34 84h22M35 92h20M38 100h14M45 100v14"/><path d="M38 77V56l7-8 7 8v21"/></svg><ol>${P(["flathead_screwdriver", "pliers", "drill_01", "measuring_tape_01"]).map((x, k) => `<li style="--i:${k}"><b>${k + 1}</b>${x}</li>`).join("")}</ol><div class="metro"><span></span></div></div>`,
     }),
-    copystudio: l => ({ sfondo: "", scena: `<div class="macchinascrive" aria-hidden="true"><div class="gigante">Copy</div><div class="battuta-m" id="battuta-m"></div></div>` }),
+    copystudio: l => ({ sfondo: "", scena: `<div class="bozza-c" id="bozza-c"><div class="foglio-c"><span class="tit">Bozza · seconda lettura</span>
+        <p class="testo-c">Siamo un'azienda <span class="del s1">leader nel settore</span> che offre <span class="del s2">soluzioni innovative a 360 gradi</span><span class="ins s2" data-t="impianti elettrici"></span> per <span class="del s3">ogni esigenza</span><span class="ins s3" data-t="case e uffici"></span>.</p>
+        <div class="margine-c" aria-hidden="true"><span class="m1">δ chi lo dice?</span><span class="m2">⁁ cosa, di preciso?</span><span class="m3">⁁ per chi?</span></div>
+        <p class="pulita">Installiamo impianti elettrici per case e uffici.</p></div></div>` }),
     hetaweb: l => {
       const t = l.compiti.map(c => `<p>${evidenzia(c)}</p>`).join("");
       return { sfondo: "", scena: `<div class="fx-lente" aria-hidden="true"><div class="bozza">${t}</div><div class="vetro"><div class="bozza">${t}</div></div></div>` };
@@ -1288,25 +1302,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     prossima++; filaDaCambiare = (filaDaCambiare + 1) % FILE;
   }, 1900);
 
-  // Copystudio: scrive, cancella, riscrive
-  const battuta = document.getElementById("battuta-m");
-  const FRASI = ["Testi.", "Identità di marca.", "Per i siti dei clienti."];
-  if (battuta) {
-    if (fermo) battuta.textContent = FRASI[0];
+  // Copystudio: la bozza si corregge da sola, segno dopo segno, e si ricomincia
+  const bozza = document.getElementById("bozza-c");
+  if (bozza) {
+    const passi = t => ["p1", "p2", "p3", "p4"].forEach((c, k) => bozza.classList.toggle(c, t >= [1200, 3000, 4800, 6800][k]));
+    if (fermo) passi(99999);
     else {
-      let f = 0, c = 0, giu = false;
-      const batti = () => {
-        const attiva = slides[attuale]?.id === "copystudio" && giostra.classList.contains("in-vista");
-        let attesa = 80;
-        if (attiva) {
-          const frase = FRASI[f];
-          if (!giu) { c++; if (c >= frase.length) { giu = true; attesa = 1500; } }
-          else { c--; attesa = 35; if (c <= 0) { giu = false; f = (f + 1) % FRASI.length; attesa = 400; } }
-          battuta.textContent = frase.slice(0, c);
-        } else attesa = 400;
-        setTimeout(batti, attesa);
+      let tt = 0, prima = 0;
+      const giro = t => {
+        const dt = prima ? Math.min(t - prima, 100) : 0; prima = t;
+        if (slides[attuale]?.id === "copystudio" && giostra.classList.contains("in-vista")) { tt = (tt + dt) % 12000; passi(tt); }
+        requestAnimationFrame(giro);
       };
-      batti();
+      requestAnimationFrame(giro);
     }
   }
 
