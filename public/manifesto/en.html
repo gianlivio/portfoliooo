@@ -532,9 +532,21 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* 3. Ghigo Miranda: l'alveare, il miele che cola */
 .s-ghigo{background:radial-gradient(circle at var(--mx) var(--my),#FFE08A,#F6B21B 45%,#D98A06);color:#2B1700;--fg:#2B1700;--sf:#FFD23F;transition:background .2s}
 .s-ghigo h3{font:italic 400 clamp(54px,7.4vw,110px)/.9 var(--se);text-transform:none;background:linear-gradient(180deg,#5A2E00,#2B1700 55%,#8A4B00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.colate{position:absolute;left:0;right:0;top:0;height:140px;z-index:1;pointer-events:none;background:linear-gradient(#B86A00 0 18px,#0000 0)}
-.colate i{position:absolute;top:0;left:var(--x);width:var(--w);height:var(--h);background:#B86A00;border-radius:0 0 999px 999px;transform-origin:top;animation:cola var(--d) ease-in-out var(--rit) infinite}
-@keyframes cola{0%,100%{transform:scaleY(.35)}60%{transform:scaleY(1)}}
+/* il miele cola davvero: un velo in alto, fili che si allungano, la goccia che si gonfia, si stacca e cade; il filtro «goo» li fa fondere come un liquido */
+.colate{position:absolute;left:0;right:0;top:0;height:100%;z-index:1;pointer-events:none;filter:url(#miele-goo)}
+.colate::before{content:"";position:absolute;left:-2%;right:-2%;top:-6px;height:30px;border-radius:0 0 40% 40%/0 0 100% 100%;background:linear-gradient(180deg,#8A4600,#C46D00 55%,#E58E0A)}
+.colate i{position:absolute;top:14px;left:var(--x);width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);border-radius:0 0 999px 999px;background:linear-gradient(90deg,#A85A00,#F0A21E 40%,#FFD27A 50%,#E08A06 62%,#A85A00);transform-origin:top;animation:filo var(--d) cubic-bezier(.5,0,.5,1) var(--rit) infinite}
+.colate i::after{content:"";position:absolute;left:50%;bottom:calc(var(--w) * -.55);width:calc(var(--w) * 1.7);aspect-ratio:1;margin-left:calc(var(--w) * -.85);border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 35% 30%,#FFE3A1,#F0A21E 35%,#B86200 80%);animation:goccia var(--d) cubic-bezier(.5,0,.5,1) var(--rit) infinite}
+@keyframes filo{0%{transform:scaleY(.25)}62%{transform:scaleY(1)}70%{transform:scaleY(.82)}100%{transform:scaleY(.25)}}
+@keyframes goccia{0%{transform:translateY(0) scale(.55)}58%{transform:translateY(0) scale(1)}66%{transform:translateY(8px) scale(1.05,1.15);opacity:1}100%{transform:translateY(calc(100vh)) scale(.8,1.3);opacity:0}}
+/* l'ape vera, con le ali disegnate che battono: segue il mouse, e quando il mouse è fermo gira per il favo da sola */
+.ape{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:clamp(58px,6vw,84px);margin:-30px 0 0 -40px;z-index:6;pointer-events:none;transition:left .9s cubic-bezier(.3,.7,.4,1),top .9s cubic-bezier(.3,.7,.4,1);transform:rotate(calc(var(--ry,0deg) * .6))}
+.ape img{display:block;width:100%;height:auto;animation:ronza .18s ease-in-out infinite alternate}
+.ape::before,.ape::after{content:"";position:absolute;top:-14%;width:46%;height:52%;border-radius:50%;background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.85),rgba(220,235,255,.35) 60%,transparent 72%);transform-origin:50% 100%;animation:ala .07s linear infinite alternate;mix-blend-mode:screen}
+.ape::before{left:30%;transform:rotate(-18deg)}.ape::after{left:44%;transform:rotate(12deg);animation-delay:.035s}
+@keyframes ala{to{transform:rotate(14deg) scaleY(.35)}}
+@keyframes ronza{to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.colate i,.colate i::after,.ape img,.ape::before,.ape::after{animation:none}.ape{transition:none}}
 .fx-alveare{position:relative;width:100%;aspect-ratio:1.559;top:50%;transform:translateY(-50%)}
 .cella{position:absolute;width:22.2%;height:40%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#2B1700;transition:transform .25s,filter .25s}
 .cella i{position:absolute;inset:5px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#E89A0C;overflow:hidden}
@@ -859,7 +871,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .registro .timbro{right:-4px}
 }
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="miele-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
 <section class="giostra" id="giostra" aria-label="More work">
   <div class="w giostra-testa">
     <h2><span data-scivola="-1" style="display:inline-block;color:inherit">More</span> <span data-scivola="1" style="display:inline-block">work</span></h2>
@@ -1142,7 +1154,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         celle += `<span class="cella" style="left:${((c + (r % 2) * .5) / 4.5 * 100).toFixed(2)}%;top:${(r * 30).toFixed(2)}%;--i:${ordine[k]}">${dentro}</span>`;
       }
       return {
-        sfondo: `<div class="colate" aria-hidden="true">${Array.from({ length: 11 }, () => `<i style="--x:${rnd(0, 97).toFixed(0)}%;--w:${rnd(14, 34).toFixed(0)}px;--h:${rnd(50, 130).toFixed(0)}px;--d:${rnd(4, 9).toFixed(1)}s;--rit:-${rnd(0, 9).toFixed(1)}s"></i>`).join("")}</div>`,
+        sfondo: `<div class="colate" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<i style="--x:${(4 + k * 11.5 + rnd(-3, 3)).toFixed(0)}%;--w:${rnd(9, 18).toFixed(0)}px;--h:${rnd(60, 190).toFixed(0)}px;--d:${rnd(6, 11).toFixed(1)}s;--rit:-${rnd(0, 11).toFixed(1)}s"></i>`).join("")}</div><span class="ape" aria-hidden="true"><img src="/manifesto/foto/ape.webp" alt=""></span>`,
         scena: `<div class="fx-alveare" aria-hidden="true">${celle}</div>`,
       };
     },
