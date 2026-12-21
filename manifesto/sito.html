@@ -162,6 +162,34 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .finestra-pl .barra-pl span{margin-left:8px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .finestra-pl.notte .barra-pl{background:#1a1c1e;color:#f1f3f5}
 .finestra-pl.notte .barra-pl i{background:#f1f3f5}
+/* l'interruttore vero (placca BTicino Living Now): spegne il negozio e accende le lampadine */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.int-riga{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.interruttore{all:unset;position:relative;cursor:pointer;width:clamp(150px,14vw,200px);display:block;box-shadow:6px 8px 0 var(--ink);transform:rotate(-2deg);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.interruttore img{display:block;width:100%;height:auto}
+.interruttore:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:9px 11px 0 var(--ink)}
+.interruttore:focus-visible{outline:4px solid var(--red);outline-offset:4px}
+.interruttore .tasto{position:absolute;left:77.6%;right:.4%;top:.6%;bottom:.6%;border-radius:2px;transition:box-shadow .12s,background .12s}
+.interruttore .tasto::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--red);animation:richiamo 1.8s ease-out infinite}
+@keyframes richiamo{from{transform:scale(.5);opacity:1}to{transform:scale(1.9);opacity:0}}
+.interruttore:active .tasto{background:rgba(0,0,0,.06);box-shadow:inset 3px 0 6px rgba(0,0,0,.25)}
+.invito-int{font:italic 400 clamp(20px,2vw,26px)/1.1 var(--se);max-width:12ch}
+.invito-int::before{content:"←";font-style:normal;margin-right:6px}
+.invito-int b{font-weight:400;background:var(--ink);color:var(--giallo);padding:0 .2em}
+#shop .duo,#shop .colonna-v,#shop .nastro{transition:background .5s,color .5s}
+#shop img{transition:filter .5s}
+#shop.buio .duo{background:#17140A;color:#F1ECE0}
+#shop.buio .colonna-v{background:#0F0D07}
+#shop.buio .nastro{background:#201B0B}
+#shop.buio img{filter:brightness(.42) saturate(.6)}
+#shop.buio img[src*="lightbulb"],#shop.buio img[src*="lamp"],#shop.buio img[src*="light_socket"]{filter:brightness(1.25) drop-shadow(0 0 10px #FFD23F) drop-shadow(0 0 28px rgba(255,210,63,.75))}
+#shop.buio .interruttore img,#shop.buio .finestra-pl img{filter:none}
+#shop.buio .invito-int b{background:var(--giallo);color:var(--ink)}
+#shop.buio .grande small{color:#F1ECE0}
+#shop.buio .schede-pl button{color:var(--ink)}
+#shop.buio .schede-pl button[aria-pressed=true]{color:var(--paper)}
+#shop.buio .interruttore .tasto::after{display:none}
+@media(prefers-reduced-motion:reduce){.interruttore .tasto::after{animation:none;opacity:.8}#shop .duo,#shop .colonna-v,#shop .nastro,#shop img{transition:none}}
 /* il visore del negozio: home, categoria, prodotto, e com'era nel 2022; giorno e notte con la modalità scura vera del tema */
 .tema-pl{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;border:2px solid currentColor;border-radius:99px;padding:1px 3px;font:600 13px/1 var(--m)}
 .tema-pl b{display:grid;place-items:center;width:22px;height:20px;border-radius:99px;transition:background .3s,color .3s}
@@ -253,6 +281,7 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
       <div class="grande"><span id="contatore">400+</span><small>consegne in due anni</small></div>
       <h2>shop.puntoluce.net</h2>
       <p class="ruolo">Full stack developer · Punto Luce / EDIF · dipendente</p>
+      <div class="int-riga"><button type="button" class="interruttore" id="interruttore" aria-pressed="false"><img src="foto/placca-livingnow.webp" alt="" width="480" height="334"><span class="tasto" aria-hidden="true"></span><span class="vh">Spegni o accendi la luce del negozio</span></button><span class="invito-int" aria-hidden="true">Premi il tasto: <b>si fa notte</b></span></div>
     </div>
     <div class="finestra-pl" id="finestra-pl">
       <div class="barra-pl"><i></i><i></i><i></i><span id="url-pl">shop.puntoluce.net</span><button type="button" class="tema-pl" id="tema-pl" aria-pressed="false" aria-label="Modalità notte" title="Giorno o notte: la modalità scura del tema"><b class="sole" aria-hidden="true">☀</b><b class="luna" aria-hidden="true">☾</b></button></div>
@@ -924,7 +953,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>La versione 3D dello stesso portfolio. Più lenta da caricare.</p>
   </div>
 </a>
-<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · prodotti: siti dei clienti ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · prodotti: siti dei clienti ·</span></div></div>
 
 <script>
 {
@@ -1654,6 +1683,16 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       onda.classList.remove("via"); void onda.offsetWidth; onda.classList.add("via");
     });
   }
+  // l'interruttore: spegne il negozio, accende le lampadine, e porta anche il visore alla notte
+  const interr = document.getElementById("interruttore");
+  if (interr) interr.addEventListener("click", () => {
+    const buio = !document.getElementById("shop").classList.contains("buio");
+    document.getElementById("shop").classList.toggle("buio", buio);
+    interr.setAttribute("aria-pressed", buio);
+    interr.querySelector(".invito-int, .vh").textContent = buio ? "Accendi la luce del negozio" : "Spegni la luce del negozio";
+    document.querySelector(".invito-int").innerHTML = buio ? "Premi ancora: <b>torna giorno</b>" : "Premi il tasto: <b>si fa notte</b>";
+    dispatchEvent(new CustomEvent("pl-buio", { detail: buio }));
+  });
   // il visore del negozio: home, categoria, prodotto e il 2022; a metà di ogni pagina scende la notte
   const fin = document.getElementById("finestra-pl");
   if (fin) {
@@ -1673,6 +1712,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       imposta(vecchia ? false : scelta ?? false);
     };
     tema.addEventListener("click", () => { scelta = !fin.classList.contains("notte"); imposta(scelta); });
+    addEventListener("pl-buio", e => { scelta = e.detail; if (!tema.disabled) imposta(scelta); });
     schede.forEach((b, j) => b.addEventListener("click", () => { auto = false; schede.forEach(x => x.style.setProperty("--k", 0)); mostra(j); }));
     if (fermo) fin.classList.add("fermo-pl");
     else {
