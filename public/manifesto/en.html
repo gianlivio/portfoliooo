@@ -78,7 +78,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .scia img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
 @keyframes scia{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.3)}15%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-30%) rotate(var(--r)) scale(.9)}}
 .volanti img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
-.volanti span{position:absolute;width:clamp(56px,8vw,120px);animation:vola var(--v,9s) ease-in-out infinite alternate}
+.volanti span{position:absolute;width:calc(clamp(56px,8vw,120px) * var(--k,1));animation:vola var(--v,9s) ease-in-out infinite alternate}
 @keyframes vola{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(14deg)}}
 @media(max-width:760px){.cover .sotto{grid-template-columns:minmax(0,1fr)}.sticker{justify-self:start}}
 </style>
@@ -226,7 +226,7 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
     <div class="colonna-v" aria-hidden="true"><div class="su" data-colonna="elettrico"></div></div>
     <div>
       <div class="num">Project 01 · E-commerce · 2024–2026</div>
-      <div class="grande"><span id="contatore">144</span><small>deliveries in two years</small></div>
+      <div class="grande"><span id="contatore">400+</span><small>deliveries in two years</small></div>
       <h2>shop.puntoluce.net</h2>
       <p class="ruolo">Full stack developer · Punto Luce / EDIF · employee</p>
     </div>
@@ -251,13 +251,13 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
     </div>
     <div>
       <details>
-        <summary>All deliveries</summary>
+        <summary>A selection of deliveries</summary>
         <ul id="tutte"></ul>
       </details>
     </div>
   </div>
   <div class="consegne" aria-hidden="true">
-    <div class="w"><p>Frontend 67 · backend 33 · cross-cutting 44</p></div>
+    <div class="w"><p>144 of more than 400: frontend 67 · backend 33 · cross-cutting 44</p></div>
     <div class="riga-c fe"><div class="giro" style="--t:240s" data-crono="Frontend"></div></div>
     <div class="riga-c be"><div class="giro indietro" style="--t:150s" data-crono="Backend"></div></div>
     <div class="riga-c tr"><div class="giro" style="--t:190s" data-crono="Cross-cutting"></div></div>
@@ -838,7 +838,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>The 3D version of the same portfolio. Slower to load.</p>
   </div>
 </a>
-<footer class="piede"><div class="w">Manifesto version of the portfolio. Product photos come from the clients' websites; the other objects are 3D scans of real objects (Poly Haven, CC0 licence). Osservatorio collage, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (public domain), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), public-domain photo of the Giudecca; the headlines are the original Italian ones, each linked to its article. Model aircraft in flight: photos by Pacific Aviation Museum (CC BY 2.0) and Oren Rozen (CC BY-SA 3.0), from Wikimedia Commons, cut out. Livello Zero consoles and controllers: photos by Evan-Amos (public domain), from Wikimedia Commons.</div></footer>
+<footer class="piede"><div class="w">Manifesto version of the portfolio. Product photos come from the clients' websites; the other objects are 3D scans of real objects (Poly Haven, CC0 licence). Osservatorio collage, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (public domain), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), public-domain photo of the Giudecca; the headlines are the original Italian ones, each linked to its article. Model aircraft in flight: photos by Pacific Aviation Museum (CC BY 2.0) and Oren Rozen (CC BY-SA 3.0), from Wikimedia Commons, cut out. Livello Zero consoles and controllers: photos by Evan-Amos (public domain), from Wikimedia Commons. Gloves on the cover: Auckland War Memorial Museum (CC BY 4.0), from Wikimedia Commons.</div></footer>
 
 <script>
 {
@@ -1376,7 +1376,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     cover.addEventListener("pointerdown", e => lascia(e.clientX, e.clientY));
   }
 
-  // il cronoregistro: le 144 consegne, nei nastri e nell'elenco completo
+  // il cronoregistro: 144 delle oltre 400 consegne, nei nastri e nell'elenco
   const crono = {"Frontend": ["Sign-up form — email/password section", "Responsive multilingual footer", "Brand slider — build, autoplay, arrows, infinite loop", "Manufacturer filters on the home page", "Brevo newsletter system (UI) — banner, popup, thank-you page", "Mini cart — product card restyling", "New SLIDE template — header, footer, global layout, pages, mobile, cart, checkout", "Product page — sticky bar, zoom, thumbnails, badges, manufacturer logo, social share", "Department and subcategory mega menu", "Smooth scrolling for the blog article index", "Trovaprezzi2 — HTM interface", "Home page department section (dynamic grid)", "Free-shipping badge (products + product)", "Full checkout — addresses, methods, confirmation, review, JS refactoring", "SEO H1/H2/H3 page structure", "Viewport scaling (user-scalable)", "Spanish translations for wiring devices and air conditioners", "Added-to-cart product popup", "Sidebar filters — complete system (show more, mobile, AJAX, CSS, mobile apply)", "Orders/Returns restyling", "Documents.html — clickable order list", "AICEL banner / customer support on the home page", "Landing page proposals (5 variants, GitHub Pages)", "Add to cart — icon, button, popup, sticky sync", "Cart subtotal without reload", "Checkout methods — 8 interdependent conditional rules", "CSS cleanup (15k → 10k lines, utility classes)", "Mobile-first CSS refactoring (header, home page, footer, products, product)", "Black Friday landing page — hero, FAQ, SEO, hreflang", "Brands page — alphabetical separators, auto-naming, producer logo in cards", "Products — not-for-sale, CSS cleanup, producer logo cards", "Postcode autocomplete — billing and shipping forms", "Sign-up-user — refactoring, Safari validation, foreign invoice recipients", "Sticky add-to-cart bar — layout, brand colours, IntersectionObserver", "Contact-us — split pages/template, 4 languages", "Attribute filter links (AttributeValue.URL)", "Utilities/root alignment (colours, spacing, CSS tokens)", "Dark mode — full build + launch", "Brand slider — desktop autoplay, loop, custom arrows fix", "Multilingual empty-cart button", "Zoom modal navigation arrows", "3% discount newsletter popup — floating button, popup, validation, tracking, refactor", "Quantity input fix (product page + cart, MinimumOrderQuantity)", "Quote total display fix + PayPal button", "Installatori PLUS page", "Full FAQ restyling", "Checkout prefill for logged-in users, automatic billing type", "Plus Button — coin flip, collapse, side tab", "Footer social hover (brand colours)", "Simplified cart prices for customer group 9", "checkout.css refactoring (3377 → 2367 lines, 29 sections)", "Air conditioner configurator — step by step, BTU, multilingual", "Father's Day promo — animated sticky note + CMS page in 4 languages", "Static page restyling (About us, Payments, Tax incentives, Promotions)", "Unified remember-password messages (security fix)", "Robots.txt fix (2.5M noindex pages)", "Home page slider, 500px desktop height", "YouTube iframes in product pages", "Home page LCP/performance optimisation (Lighthouse, defer, fetchpriority)", "Blog — Astra child theme (header, footer, articles, sidebar, TOC, CTA strip, dark mode)", "Blog — style.css refactoring (850 lines, 24 sections)", "Blog — article images 16:9 aspect ratio, object-fit, blurred background", "Blog — search results restyling", "Blog — Feedaty top header bar", "Blog — dark mode sync for iframes (postMessage)", "Blog — responsive and typography CSS tweaks", "Blog — Feedaty widget light/dark mode"], "Backend": ["Product print app", "Newsletter list print app", "Trovaprezzi2 app — price comparison feed", "Kelkoo FR app — product feed for France", "Kelkoo IT app — product feed for Italy", "Customer-mover app — automatic sorting into tax groups via webhook", "Receipt + invoice archiving app — automatic archiving with cron", "Product description generator app (GPT-4 + Open2B API)", "Order quantity check app — automatic correction of shipped quantities", "Order data export app — bulk CSV export for marketing", "Non-EU quotes app — automatic VAT calculation", "Reorder days app — bulk reorderDays management by manufacturer", "Switchboard directory app — Open2B ↔ MyCentralino contact sync", "Courier delivery estimate app — KPIs, median, P90, Chart.js", "Supplier code check app — duplicate SKU analysis", "Reorder countdown app — chunked processing, atomic lock", "Open2B → Brevo contact sync app — 56k contacts, segmentation", "Open2B → Brevo product sync app — batch + real-time webhook", "B2B/B2C customer segmentation app — automatic classification via webhook", "VenditeCondizionatori app — air conditioner sales ranking with SSE streaming", "Newsletter sync app (manual, two-way)", "AI agent that categorises the work log (Apps Script + Claude API)", "Logo in Open2B quotes/invoices/emails", "VAT number validation system — VIES, Cerved, OpenAPI (IT+EU), full refactoring", "Social login — Google + Facebook OAuth, 3 scenarios", "/punto_luce/ directory protection — .htaccess, centralised config.php", "Standardised transactional email layout (inline CSS)", "Cart recovery email — Scriggo template fix", "WordPress — PHP, plugin and theme updates, backup", "Customer group segmentation — study and implementation", "Blog — real-time Open2B counters (REST endpoint + transient caching)", "Blog — related articles (tag query)", "Blog — date archive fix (Yoast + permalinks)"], "Cross-cutting": ["GTM — full setup (snippet, dataLayer, base events)", "Brevo chat via GTM", "Cookiebot — GDPR setup, categories, multilingual", "Brevo newsletter sync — webhooks, lists, sign-up flow", "Trovaprezzi Trusted Program integration (support video call, tag sequencing)", "Google Analytics certification (Skillshop)", "Kelkoo — GTM tag, lead tag, sales tracking IT+FR, debugging", "Facebook Meta Pixel — pageview, purchase, AddToCart, ViewContent, match rate", "New plumbing/HVAC section (Brevo form + lists + PHP sync)", "Microsoft Clarity — GTM setup with consent", "Complete GA4 events — view_item, add_to_cart, purchase, begin_checkout", "Kelkoo UTM + feed fixes", "FB Pixel product ID optimisation (SKU vs numeric ID)", "Feedaty — full multilingual integration, Schema.org rich snippets", "Feedaty — email redesign, multilingual, GRAZIE3 coupon", "Microsoft UET — full tracking + Enhanced Conversions", "Doofinder — hybrid Open2B+Doofinder search API, filters, recommendations", "Cookiebot — complete classification, third-party cookies", "Brevo Products feed (500 products per newsletter)", "Postcode autocomplete — full system with an 8k-municipality database", "Ads GTM — advanced conversion tracking", "Google Login OAuth 2.0 — Google Identity Services", "Cerved — Entity Search API integration study for Italian VAT numbers", "Full GDPR compliance — Consent Mode v2, corrected triggers", "Editor upload blocked by Cloudflare RUM — Configuration Rule", "Usercentrics Google Consent Mode v2 course + certification", "Brevo tracker — SDK v2.0, GTM, Cookiebot timing", "GA4 checkout journey — add_shipping_info + add_payment_info", "Contact segmentation — study and strategy", "Ads/GA4 discrepancy analysis — tripled conversions fixed, Primary conversion promoted", "Tracking stability check (151 orders aligned across 3 systems)", "Blog GDPR — Consent Mode v2, Site Kit, gtag update polling", "Blog cookie policy — rewritten for GDPR 2016/679", "Blog on-page SEO — review of 480+ articles, Yoast green light", "Blog SEO for home page and categories", "Cookiebot — footer link replacing the floating widget", "FB Pixel catalogue match rate fix (ViewContent/AddToCart → real SKU)", "Enhanced Conversions GA4 + Google Ads", "Kelkoo Sales Tracking GTM — tag + lead tag rebuilt", "GA4 purchase — 7% gap analysis, polling solution", "Blog — SEO review of articles (200+ articles)", "Cookie compliance analysis (YouTube, Doofinder, Kelkoo)", "VenditeCondizionatori app — order detail by product", "Facebook feed — 524 timeout diagnosis, contact with Open2B"]};
   document.querySelectorAll(".giro[data-crono]").forEach(el => {
     const k = el.dataset.crono;
@@ -1385,10 +1385,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   });
   document.getElementById("tutte").innerHTML = Object.entries(crono).flatMap(([k, v]) => v.map(t => `<li>${esc(t)} <small>· ${esc(k.toLowerCase())}</small></li>`)).join("");
 
-  // in copertina volano lampadine e sedie
-  const volanti = [elettrico[0], cli("8fly-0", true), C("sanires")[0], sedie[4], cli("ghigo-4", true), C("futuraauthor")[3]];
-  const posti = [[72,8],[86,40],[60,62],[92,72],[52,14],[78,20]];
-  document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${posti[i][1]}%;--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
+  // in copertina volano oggetti veri dei clienti: la lampadina, un aliante, i guanti monouso, il tavolino, il miele
+  const volanti = [elettrico[0], `<img src="/manifesto/aerei/aereo-0.webp" alt="" draggable="false">`, foto("guanti-nitrile"), sedie[4], cli("ghigo-miele")];
+  const posti = [[72,8],[80,38],[60,62],[92,72],[86,9]];
+  const scala = [1, 2.1, 1.2, 1, .8];
+  document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${posti[i][1]}%;--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
 
   // l'esplosione delle sedie
   const palco = document.getElementById("palco-sedie");
@@ -1421,7 +1422,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const vede = new Map();
   const io = new IntersectionObserver(es => es.forEach(e => vede.set(e.target, e.isIntersecting)));
 
-  // i contatori: 144 consegne, 18 058 contratti, l'LCP da 12 a 4
+  // i contatori: oltre 400 consegne, 18 058 contratti, l'LCP da 12 a 4
   const conta = (el, fine, fmt) => {
     let fatto = false;
     new IntersectionObserver(es => es.forEach(e => {
@@ -1432,7 +1433,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       requestAnimationFrame(passo);
     })).observe(el);
   };
-  conta(document.getElementById("contatore"), 144, n => String(n));
+  conta(document.getElementById("contatore"), 400, n => n + "+");
   conta(document.getElementById("contratti"), 18058, n => n.toLocaleString("it-IT").replace(".", " "));
   const lcp = document.getElementById("lcp");
   io.observe(lcp);

@@ -78,7 +78,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .scia img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
 @keyframes scia{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.3)}15%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-30%) rotate(var(--r)) scale(.9)}}
 .volanti img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
-.volanti span{position:absolute;width:clamp(56px,8vw,120px);animation:vola var(--v,9s) ease-in-out infinite alternate}
+.volanti span{position:absolute;width:calc(clamp(56px,8vw,120px) * var(--k,1));animation:vola var(--v,9s) ease-in-out infinite alternate}
 @keyframes vola{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(14deg)}}
 @media(max-width:760px){.cover .sotto{grid-template-columns:minmax(0,1fr)}.sticker{justify-self:start}}
 </style>
@@ -226,7 +226,7 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
     <div class="colonna-v" aria-hidden="true"><div class="su" data-colonna="elettrico"></div></div>
     <div>
       <div class="num">Lavoro 01 · E-commerce · 2024–2026</div>
-      <div class="grande"><span id="contatore">144</span><small>consegne in due anni</small></div>
+      <div class="grande"><span id="contatore">400+</span><small>consegne in due anni</small></div>
       <h2>shop.puntoluce.net</h2>
       <p class="ruolo">Full stack developer · Punto Luce / EDIF · dipendente</p>
     </div>
@@ -251,13 +251,13 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
     </div>
     <div>
       <details>
-        <summary>Tutte le consegne</summary>
+        <summary>Una selezione delle consegne</summary>
         <ul id="tutte"></ul>
       </details>
     </div>
   </div>
   <div class="consegne" aria-hidden="true">
-    <div class="w"><p>Frontend 67 · backend 33 · trasversali 44</p></div>
+    <div class="w"><p>144 delle oltre 400: frontend 67 · backend 33 · trasversali 44</p></div>
     <div class="riga-c fe"><div class="giro" style="--t:240s" data-crono="Frontend"></div></div>
     <div class="riga-c be"><div class="giro indietro" style="--t:150s" data-crono="Backend"></div></div>
     <div class="riga-c tr"><div class="giro" style="--t:190s" data-crono="Trasversale"></div></div>
@@ -838,7 +838,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>La versione 3D dello stesso portfolio. Più lenta da caricare.</p>
   </div>
 </a>
-<footer class="piede"><div class="w">Versione manifesto del portfolio. Le foto dei prodotti vengono dai siti dei clienti; gli altri oggetti sono scansioni 3D di oggetti veri (Poly Haven, licenza CC0). Collage dell'Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (pubblico dominio), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), foto in pubblico dominio della Giudecca; i titoli sono quelli originali, ciascuno col link all'articolo. Aeromodelli in volo: foto di Pacific Aviation Museum (CC BY 2.0) e Oren Rozen (CC BY-SA 3.0), da Wikimedia Commons, scontornate. Console e controller di Livello Zero: foto di Evan-Amos (pubblico dominio), da Wikimedia Commons.</div></footer>
+<footer class="piede"><div class="w">Versione manifesto del portfolio. Le foto dei prodotti vengono dai siti dei clienti; gli altri oggetti sono scansioni 3D di oggetti veri (Poly Haven, licenza CC0). Collage dell'Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (pubblico dominio), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), foto in pubblico dominio della Giudecca; i titoli sono quelli originali, ciascuno col link all'articolo. Aeromodelli in volo: foto di Pacific Aviation Museum (CC BY 2.0) e Oren Rozen (CC BY-SA 3.0), da Wikimedia Commons, scontornate. Console e controller di Livello Zero: foto di Evan-Amos (pubblico dominio), da Wikimedia Commons. Guanti in copertina: Auckland War Memorial Museum (CC BY 4.0), da Wikimedia Commons.</div></footer>
 
 <script>
 {
@@ -1376,7 +1376,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     cover.addEventListener("pointerdown", e => lascia(e.clientX, e.clientY));
   }
 
-  // il cronoregistro: le 144 consegne, nei nastri e nell'elenco completo
+  // il cronoregistro: 144 delle oltre 400 consegne, nei nastri e nell'elenco
   const crono = {"Frontend": ["Form iscrizione — sezione email/password", "Footer responsive multilingua", "Slider marchi — implementazione, autoplay, frecce, loop infinito", "Filtri produttore homepage", "Sistema newsletter Brevo (UI) — banner, popup, thank-you page", "Mini-carrello — restyling card prodotti", "Nuovo template SLIDE — header, footer, layout globale, pagine, mobile, carrello, checkout", "Pagina prodotto — sticky bar, zoom, thumbnails, badges, logo produttore, social share", "Mega-menu reparti e sottocategorie", "Smooth scrolling indice articoli blog", "Trovaprezzi2 — interfaccia HTM", "Sezione reparti homepage (griglia dinamica)", "Badge spedizione gratuita (products + product)", "Checkout completo — addresses, methods, confirmation, review, refactoring JS", "SEO struttura H1/H2/H3 pagine", "Scalabilità viewport (user-scalable)", "Traduzioni spagnolo serie civili e climatizzatori", "Popup prodotto aggiunto al carrello", "Filtri sidebar — sistema completo (show more, mobile, AJAX, CSS, mobile apply)", "Ordini/Reso restyling", "Documents.html — lista ordini cliccabili", "Banner AICEL / assistenza clienti homepage", "Proposte landing page (5 varianti, GitHub Pages)", "Add to cart — icona, bottone, popup, sticky sync", "Subtotal carrello senza reload", "Checkout methods — 8 regole condizionali interdipendenti", "CSS cleanup (15k → 10k righe, utility classes)", "Refactoring mobile-first CSS (header, homepage, footer, products, product)", "BlackFriday Landing Page — hero, FAQ, SEO, hreflang", "Marchi page — separatori alfabetici, auto-naming, producer logo in cards", "Products — not-for-sale, CSS cleanup, producer logo cards", "CAP autocomplete — form fatturazione e spedizione", "Sign-up-user — refactoring, Safari validation, invoice recipient stranieri", "Sticky bar add-to-cart — layout, brand colors, IntersectionObserver", "Contact-us — pages/template scorporati, 4 lingue", "Link filtri attributo (AttributeValue.URL)", "Allineamento utilities/root (colori, spaziature, token CSS)", "Dark mode — implementazione completa + lancio", "Slider marchi — fix autoplay desktop, loop, frecce custom", "Pulsante svuota carrello multilingua", "Modal zoom frecce navigazione", "Newsletter popup 3% sconto — bottone floating, popup, validazione, tracking, refactor", "Fix input quantità (product page + carrello, MinimumOrderQuantity)", "Fix visualizzazione totale preventivo + PayPal button", "Pagina Installatori PLUS", "FAQ restyling completo", "Checkout prefill dati utente loggato, auto-selezione billing type", "Plus Button — coin flip, collapse, tab laterale", "Hover footer social (colori brand)", "Semplificazione prezzi carrello gruppo clienti 9", "Refactoring checkout.css (3377 → 2367 righe, 29 sezioni)", "Configuratore Climatizzatore — step-by-step, BTU, multilingua", "Promo Festa del Papà — post-it animato + pagina CMS 4 lingue", "Restyling pagine statiche (Chi Siamo, Pagamenti, Agevolazioni, Promotions)", "Unificazione messaggi remember-password (security fix)", "Robots.txt fix (2.5M pagine noindex)", "Homepage slider altezza desktop 500px", "Iframe YouTube in pagine prodotto", "Ottimizzazione homepage LCP/performance (Lighthouse, defer, fetchpriority)", "Blog — Tema child Astra (header, footer, articoli, sidebar, TOC, CTA strip, dark mode)", "Blog — Refactoring style.css (850 righe, 24 sezioni)", "Blog — img articoli aspect-ratio 16:9, object-fit, blur background", "Blog — search results restyling", "Blog — top header bar Feedaty", "Blog — dark mode sync iframe (postMessage)", "Blog — CSS tweaks responsive e tipografia", "Blog — Feedaty widget light/dark mode"], "Backend": ["App stampa-prodotti", "App stampa-newsletter-lists", "App Trovaprezzi2 — feed per comparatore", "App Kelkoo FR — feed prodotti Francia", "App Kelkoo IT — feed prodotti Italia", "App sposta-clienti — smistamento automatico gruppi fiscali via webhook", "App archivia-ricevute + fatture — archiviazione automatica con cron", "App genera-descrizione prodotto (GPT-4 + Open2B API)", "App verifica-quantità-ordini — sistema automatico correzione quantità spedite", "App estrazione dati ordini — export massivo CSV per marketing", "App preventivi Extra-UE — calcolo IVA automatico", "App giorni riordino — gestione massiva reorderDays per produttori", "App rubrica centralino — sync contatti Open2B ↔ MyCentralino", "App stima-consegne corrieri — KPI, mediana, P90, Chart.js", "App controllo codici fornitore — analisi duplicati SKU", "App giorni riordino countdown — chunked processing, lock atomico", "App sincronizzazione contatti Open2B → Brevo — 56k contatti, segmentazione", "App sincronizzazione prodotti Open2B → Brevo — batch + webhook real-time", "App segmentazione clienti B2B/B2C — classificazione automatica via webhook", "App VenditeCondizionatori — classifica vendite SSE streaming", "App sincronizzazione newsletter (bidirezionale manuale)", "Agente IA categorizzazione cronoregistro (Apps Script + Claude API)", "Inserimento logo in preventivi/fatture/email Open2B", "Sistema validazione P.IVA — VIES, Cerved, OpenAPI (IT+EU), refactoring completo", "Sistema login social — Google + Facebook OAuth, 3 scenari", "Protezione directory /punto_luce/ — .htaccess, config.php centralizzato", "Standardizzazione layout email transazionali (inline CSS)", "Email recupero carrello — fix template Scriggo", "Wordpress — aggiornamento PHP, plugin, tema, backup", "Segmentazione gruppi clienti — studio e implementazione", "Blog — contatori real-time Open2B (endpoint REST + transient caching)", "Blog — articoli correlati (query per tag)", "Blog — fix archivi per data (Yoast + permalink)"], "Trasversale": ["GTM — setup completo (snippet, dataLayer, eventi base)", "Integrazione chat Brevo via GTM", "Cookiebot — configurazione GDPR, categorie, multilingua", "Sincronizzazione newsletter Brevo — webhook, liste, flusso iscrizione", "Integrazione Trovaprezzi Trusted Program (videocall supporto, sequencing tag)", "Certificazione Google Analytics (Skillshop)", "Kelkoo — tag GTM, lead tag, sales tracking IT+FR, debug", "Facebook Meta Pixel — pageview, purchase, AddToCart, ViewContent, match rate", "Nuova sezione termoidraulica (form Brevo + liste + sync PHP)", "Microsoft Clarity — implementazione GTM con consenso", "GA4 Events completi — view_item, add_to_cart, purchase, begin_checkout", "Kelkoo UTM + correzioni feed", "FB Pixel ottimizzazione ID prodotto (SKU vs ID numerico)", "Feedaty — integrazione completa multilingua, rich snippets Schema.org", "Feedaty — mail redesign, multilingua, coupon GRAZIE3", "Microsoft UET — tracking completo + Enhanced Conversions", "Doofinder — ricerca API ibrida Open2B+Doofinder, filtri, recommendations", "Cookiebot — classificazioni complete, cookie terze parti", "Feed Brevo Products (500 prodotti per newsletter)", "CAP Autocomplete — sistema completo con database 8k comuni", "ADS GTM — tracking conversioni avanzate", "Google Login OAuth 2.0 — Google Identity Services", "Cerved — analisi integrazione API Entity Search P.IVA italiana", "GDPR Compliance completa — Consent Mode v2, trigger corretti", "Upload editor bloccato da RUM Cloudflare — Configuration Rule", "Corso + Certificazione Usercentrics Google Consent Mode v2", "Brevo tracker — SDK v2.0, GTM, timing Cookiebot", "GA4 Checkout Journey — add_shipping_info + add_payment_info", "Segmentazione contatti — studio e strategia", "Analisi discrepanza ADS/GA4 — fix triplicazione, promozione Primary conversion", "Verifica stabilità tracking (151 ordini allineati su 3 sistemi)", "Blog GDPR — Consent Mode v2, Site Kit, polling gtag update", "Blog Cookie Policy — riscrittura GDPR 2016/679", "Blog SEO on-page — review 480+ articoli, semaforo verde Yoast", "Blog SEO homepage e categorie", "Cookiebot — link footer in sostituzione widget floating", "Fix FB Pixel catalog match rate (ViewContent/AddToCart → SKU reale)", "Enhanced Conversions GA4 + Google Ads", "Kelkoo Sales Tracking GTM — ricreazione tag + lead tag", "GA4 purchase — analisi gap 7%, soluzione polling", "Blog — revisione articoli SEO (200+ articoli)", "Analisi compliance cookie (YouTube, Doofinder, Kelkoo)", "App VenditeCondizionatori — dettaglio ordini per prodotto", "Feed Facebook — diagnosi timeout 524, contatto Open2B"]};
   document.querySelectorAll(".giro[data-crono]").forEach(el => {
     const k = el.dataset.crono;
@@ -1385,10 +1385,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   });
   document.getElementById("tutte").innerHTML = Object.entries(crono).flatMap(([k, v]) => v.map(t => `<li>${esc(t)} <small>· ${esc(k.toLowerCase())}</small></li>`)).join("");
 
-  // in copertina volano lampadine e sedie
-  const volanti = [elettrico[0], cli("8fly-0", true), C("sanires")[0], sedie[4], cli("ghigo-4", true), C("futuraauthor")[3]];
-  const posti = [[72,8],[86,40],[60,62],[92,72],[52,14],[78,20]];
-  document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${posti[i][1]}%;--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
+  // in copertina volano oggetti veri dei clienti: la lampadina, un aliante, i guanti monouso, il tavolino, il miele
+  const volanti = [elettrico[0], `<img src="/manifesto/aerei/aereo-0.webp" alt="" draggable="false">`, foto("guanti-nitrile"), sedie[4], cli("ghigo-miele")];
+  const posti = [[72,8],[80,38],[60,62],[92,72],[86,9]];
+  const scala = [1, 2.1, 1.2, 1, .8];
+  document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${posti[i][1]}%;--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
 
   // l'esplosione delle sedie
   const palco = document.getElementById("palco-sedie");
@@ -1421,7 +1422,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const vede = new Map();
   const io = new IntersectionObserver(es => es.forEach(e => vede.set(e.target, e.isIntersecting)));
 
-  // i contatori: 144 consegne, 18 058 contratti, l'LCP da 12 a 4
+  // i contatori: oltre 400 consegne, 18 058 contratti, l'LCP da 12 a 4
   const conta = (el, fine, fmt) => {
     let fatto = false;
     new IntersectionObserver(es => es.forEach(e => {
@@ -1432,7 +1433,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       requestAnimationFrame(passo);
     })).observe(el);
   };
-  conta(document.getElementById("contatore"), 144, n => String(n));
+  conta(document.getElementById("contatore"), 400, n => n + "+");
   conta(document.getElementById("contratti"), 18058, n => n.toLocaleString("it-IT").replace(".", " "));
   const lcp = document.getElementById("lcp");
   io.observe(lcp);
