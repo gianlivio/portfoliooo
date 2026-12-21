@@ -157,7 +157,7 @@ const elenco: Lavoro[] = [
     id: "beautybroker",
     sezione: "sviluppo",
     posto: { piano: 2, passo: 6.45 },
-    anno: "2026",
+    anno: "2025–2026",
     motivo: "app",
     tinta: "#DBCBD0",
     link: { href: "https://www.beautybrokerworld.com", etichetta: "beautybrokerworld.com" },
