@@ -528,6 +528,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .fx-scaffale .ogg img{width:auto;max-width:100%;max-height:100%;filter:drop-shadow(4px 6px 0 rgba(7,59,58,.18));transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .fx-scaffale .ogg:hover img{transform:translateY(-10px) scale(1.12) rotate(-4deg)}
 .giostra:not(.in-vista) .s-sanires .ogg,.s-sanires:not(.attiva) .ogg{opacity:0;transform:translateY(-340px) rotate(var(--r))}
+/* il tergivetro vero passa sugli scaffali e lascia il lucido; dalla scatola Sanires si sfila un guanto */
+.san-scena{position:relative;height:100%;overflow:hidden}
+.tergi{position:absolute;top:2%;height:96%;width:auto;left:0;z-index:4;pointer-events:none;filter:drop-shadow(6px 6px 6px rgba(7,59,58,.25));animation:tergi 8s cubic-bezier(.45,0,.4,1) infinite;transform:translateX(-120%)}
+@keyframes tergi{0%,10%{transform:translateX(-120%) rotate(-4deg)}62%,100%{transform:translateX(calc(var(--lw,600px) + 20%)) rotate(3deg)}}
+.lucido{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent 10%,rgba(255,255,255,.65) 30%,transparent 38%,transparent 55%,rgba(255,255,255,.5) 64%,transparent 70%);mix-blend-mode:soft-light;clip-path:inset(0 100% 0 0);animation:lucido 8s cubic-bezier(.45,0,.4,1) infinite}
+@keyframes lucido{0%,10%{clip-path:inset(0 100% 0 0);opacity:1}62%{clip-path:inset(0 0 0 0);opacity:1}85%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.scatola-s{position:absolute;left:2%;bottom:0;width:clamp(120px,13vw,170px);z-index:5;cursor:pointer}
+.scatola-s img.box{position:relative;z-index:2;display:block;width:100%;height:auto;filter:drop-shadow(4px 6px 0 rgba(7,59,58,.2))}
+.scatola-s img.guanto{position:absolute;left:26%;bottom:40%;width:50%;z-index:1;transform:translateY(40%) rotate(-8deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1);animation:sfila 6s ease-in-out infinite}
+@keyframes sfila{0%,55%,100%{transform:translateY(40%) rotate(-8deg)}68%,88%{transform:translateY(-55%) rotate(6deg)}}
+.scatola-s:hover img.guanto{animation:none;transform:translateY(-62%) rotate(8deg)}
+@media(max-width:820px){.scatola-s{width:110px}}
+@media(prefers-reduced-motion:reduce){.tergi,.lucido,.scatola-s img.guanto{animation:none}.tergi{display:none}}
 
 /* 3. Ghigo Miranda: l'alveare, il miele che cola */
 .s-ghigo{background:radial-gradient(circle at var(--mx) var(--my),#FFE08A,#F6B21B 45%,#D98A06);color:#2B1700;--fg:#2B1700;--sf:#FFD23F;transition:background .2s}
@@ -999,7 +1012,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>The 3D version of the same portfolio. Slower to load.</p>
   </div>
 </a>
-<div class="crediti"><div class="fila"><span>Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · products: clients' websites ·</span><span aria-hidden="true">Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · products: clients' websites ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · products: clients' websites ·</span><span aria-hidden="true">Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · products: clients' websites ·</span></div></div>
 
 <script>
 {
@@ -1143,7 +1156,9 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     "8fly": l => ({ sfondo: cielo8(), scena: "" }),
     sanires: l => ({
       sfondo: `<div class="bolle" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i style="--x:${rnd(2, 96).toFixed(0)}%;--s:${rnd(18, 64).toFixed(0)}px;--d:${rnd(9, 18).toFixed(1)}s;--rit:-${rnd(0, 18).toFixed(1)}s"></i>`).join("")}</div>`,
-      scena: `<div class="fx-scaffale" aria-hidden="true">${C("sanires").slice(0, 12).map((x, k) => `<span class="ogg" style="--i:${k};--r:${[-18, 12, -8, 22, -14, 9][k % 6]}deg">${x}</span>`).join("")}</div>`,
+      scena: `<div class="san-scena" id="san-scena"><div class="fx-scaffale" aria-hidden="true">${C("sanires").slice(1, 13).map((x, k) => `<span class="ogg" style="--i:${k};--r:${[-18, 12, -8, 22, -14, 9][k % 6]}deg">${x}</span>`).join("")}</div>
+        <span class="lucido" aria-hidden="true"></span><img class="tergi" src="/manifesto/foto/tergivetro.webp" alt="" aria-hidden="true">
+        <span class="scatola-s" aria-hidden="true"><img class="guanto" src="/manifesto/foto/guanto.webp" alt=""><img class="box" src="/manifesto/clienti/sanires-0.webp" alt=""></span></div>`,
     }),
     ghigomiranda: l => {
       const cols = 4, rows = 3, miele = [2, 5, 11], ordine = [4, 0, 9, 6, 1, 10, 3, 7, 2, 8, 5, 11];
@@ -1742,6 +1757,9 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     document.querySelector(".invito-int").innerHTML = buio ? "Press again: <b>back to day</b>" : "Press the switch: <b>night falls</b>";
     dispatchEvent(new CustomEvent("pl-buio", { detail: buio }));
   });
+  // Sanires: il tergivetro attraversa tutta la larghezza degli scaffali
+  const sanS = document.getElementById("san-scena");
+  if (sanS) { const lw = () => sanS.style.setProperty("--lw", sanS.clientWidth + "px"); lw(); addEventListener("resize", lw); }
   // il visore del negozio: home, categoria, prodotto e il 2022; a metà di ogni pagina scende la notte
   const fin = document.getElementById("finestra-pl");
   if (fin) {
