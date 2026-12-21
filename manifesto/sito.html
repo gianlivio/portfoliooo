@@ -675,10 +675,24 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 
 /* 10. Violenza contro gli uomini: quello che si vede solo se ci si fa luce */
 .s-violenza{background:#0B0B0B;color:#EDEDED;--fg:#EDEDED;--sf:#0B0B0B}
-.buio{position:absolute;inset:0;z-index:0;padding:clamp(20px,4vw,48px);font:700 clamp(28px,4vw,58px)/1.05 var(--gi);color:#EDEDED;text-transform:none;overflow:hidden;-webkit-mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,#0000 100%);mask:radial-gradient(circle 190px at var(--mx) var(--my),#000 30%,#0000 100%);opacity:.9}
+/* il registro: i dati che esistono e quelli che mancano; sulle celle vuote, barre di censura che si alzano su «n.d.» */
+.registro{position:relative;width:min(100%,560px);background:#F4F1EA;color:#141414;padding:22px 24px 18px;box-shadow:12px 12px 0 #000,0 0 0 1px #333;transform:rotate(-1.2deg);font:500 14px var(--m)}
+.registro .reg-t{font:700 clamp(20px,2vw,26px)/1.15 var(--gi);margin:0 0 14px;max-width:24ch}
+.registro table{width:100%;border-collapse:collapse}
+.registro th,.registro td{padding:9px 8px;border-bottom:1px solid #c9c3b6;text-align:left;font-weight:500}
+.registro thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6a655b;border-bottom:2px solid #141414}
+.registro thead th+th{text-align:right}
+.registro tbody th{font:400 15px/1.25 var(--s)}
+.registro td{width:22%;font:700 22px var(--gi);text-align:right;position:relative}
+.registro td sup{font:500 11px var(--m)}
+.registro td.nd span{font:500 13px var(--m);color:#C8102E}
+.registro td.nd::after{content:"";position:absolute;inset:6px 2px;background:#0B0B0B;transform-origin:0 0;animation:censura 8s var(--rit,0s) infinite cubic-bezier(.6,0,.3,1)}
+@keyframes censura{0%,30%{transform:none}42%,82%{transform:translateY(-115%) rotate(-7deg);opacity:.0}94%,100%{transform:none;opacity:1}}
+.registro td.nd:hover::after{animation-play-state:paused;transform:translateY(-115%) rotate(-7deg);opacity:0;transition:transform .3s,opacity .3s}
+.registro .reg-f{font:500 11px/1.4 var(--m);color:#6a655b;margin:12px 0 0}
+.registro .timbro{position:absolute;right:-14px;top:-18px;font:700 14px var(--m);letter-spacing:.08em;color:#C8102E;border:3px solid #C8102E;padding:6px 10px;transform:rotate(8deg);background:rgba(244,241,234,.85);text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.registro td.nd::after{animation:none;display:none}}
 .s-violenza .scena{display:grid;place-items:center}
-.s-violenza .scena img{max-width:88%;max-height:88%;object-fit:contain;filter:grayscale(1) brightness(.35);transition:filter .6s;border:1px solid #333}
-.s-violenza:hover .scena img{filter:grayscale(.2) brightness(1)}
 .s-violenza h3{font:700 clamp(40px,5vw,72px)/1 var(--gi);text-transform:none}
 
 /* 11. jointoyou.it: il bancone di un headshop, al neon, nel fumo. Prodotti veri del negozio; bong, cartine e grinder da Wikimedia Commons */
@@ -753,9 +767,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .finestra{transform:rotate(var(--rot,1.5deg))}
   .prima-dopo{top:auto;transform:none}
   .anelli,.macchinascrive{min-height:300px}
-  .s-violenza .scena,.s-jty .scena{height:300px}
+  .s-jty .scena{height:300px}
+  .s-violenza .scena{height:auto;padding:10px 6px 24px}
+  .registro{transform:none}
+  .registro .timbro{right:-4px}
 }
-@media(hover:none){.s-violenza .scena img{filter:grayscale(.3) brightness(.85)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
 <section class="giostra" id="giostra" aria-label="Altri lavori">
@@ -1080,7 +1096,14 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       sfondo: `<div class="luce" aria-hidden="true"></div><div class="bande" aria-hidden="true"></div>`,
       scena: `<div class="finestra" style="--rot:1.5deg"><div class="barra"><i></i><i></i><i></i><span>allstudia.com</span></div><div class="vista"><div class="pellicola">${schermata("allstudios", "La home di ALLSTUDIA")}</div><span class="mirino"></span><span class="otturatore"></span><span class="lampo"></span></div></div><span class="macchina" aria-hidden="true">${P(["camera_01"])[0]}</span>`,
     }),
-    violenza: l => ({ sfondo: `<div class="buio" aria-hidden="true">${esc(l.riga)}</div>`, scena: schermata("violenza", "La home di Violenza contro gli uomini") }),
+    violenza: l => ({ sfondo: "", scena: `<div class="registro"><span class="timbro" aria-hidden="true">Dati mancanti</span><p class="reg-t">I dati che esistono e quelli che mancano</p>
+        <table><thead><tr><th scope="col">Italia, 2024</th><th scope="col">Donne</th><th scope="col">Uomini</th></tr></thead><tbody>
+        <tr><th scope="row">Centri antiviolenza e servizi</th><td>409</td><td>6<sup>*</sup></td></tr>
+        <tr><th scope="row">Case rifugio</th><td>503</td><td class="nd" style="--rit:0s"><span>n.d.</span></td></tr>
+        <tr><th scope="row">Indagine ISTAT sulla violenza in famiglia</th><td>sì</td><td class="nd" style="--rit:.6s"><span>n.d.</span></td></tr>
+        <tr><th scope="row">Relazione tra vittima e autore</th><td class="nd" style="--rit:1.2s"><span>n.d.</span></td><td class="nd" style="--rit:1.5s"><span>n.d.</span></td></tr>
+        <tr><th scope="row">Esiti dei processi per sesso della vittima</th><td class="nd" style="--rit:1.9s"><span>n.d.</span></td><td class="nd" style="--rit:2.2s"><span>n.d.</span></td></tr>
+        </tbody></table><p class="reg-f">Fonte: ISTAT e Dipartimento per le Pari Opportunità. * Servizi verificati dall'Osservatorio: nessuna fonte ufficiale li censisce. n.d.: nessuna rilevazione.</p></div>` }),
     jointoyou: l => ({
       sfondo: `<div class="fumo" aria-hidden="true">${[[8,11,0,40],[34,14,-4,-30],[58,12,-8,50],[80,15,-2,-60]].map(([x, d, r, dx]) => `<i style="--x:${x}%;--d:${d}s;--rit:${r}s;--dx:${dx}px"></i>`).join("")}</div>`,
       scena: `<div class="insegna" aria-hidden="true">Canapa delivery</div><div class="bancone" aria-hidden="true"><span class="ripiano r1"></span><span class="ripiano r2"></span>`
@@ -1198,7 +1221,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     s.style.setProperty("--mx", x.toFixed(1) + "%"); s.style.setProperty("--my", y.toFixed(1) + "%");
     s.style.setProperty("--ry", ((x - 50) * .22).toFixed(1) + "deg"); s.style.setProperty("--rx", ((50 - y) * .18).toFixed(1) + "deg");
   });
-  const SENZA_MOUSE = ["violenza", "ndnluxury", "futuraauthor", "beautybroker", "ghigomiranda"];
+  const SENZA_MOUSE = ["ndnluxury", "futuraauthor", "beautybroker", "ghigomiranda"];
   const deriva = t => {
     const s = slides[attuale];
     if (s && giostra.classList.contains("in-vista") && t - ultimoMouse > 2000 && SENZA_MOUSE.includes(s.id)) {
