@@ -817,8 +817,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @media(max-width:820px){.bozza-c{min-height:320px}.foglio-c{padding:26px 22px 22px;transform:none}.margine-c{position:static;width:auto;border:0;padding:8px 0 0;flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:15px}}
 
 /* 14. Hetaweb: la lente sulle bozze, l'evidenziatore */
-.s-heta{background:repeating-linear-gradient(-45deg,#FF3B1F 0 26px,#F23417 26px 52px);color:#151515;--fg:#151515;--sf:#FF3B1F;background-size:200% 200%;transition:background-position 1.4s}
-.s-heta:hover{background-position:100% 100%}
+.s-heta{background:#111 radial-gradient(ellipse at 80% 20%,rgba(57,161,255,.18),transparent 60%);color:#F1F1F1;--fg:#39A1FF;--sf:#111}
+.s-heta h3{color:#fff}
+.s-heta .tipo{color:#39A1FF}
+.s-heta .visita{color:#111}
 .fx-lente{position:relative;top:50%;transform:translateY(-50%);background:#FBFAF6;color:#151515;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden;cursor:none;touch-action:pan-y}
 .bozza{padding:22px 24px;font:400 16px/1.6 var(--gi)}
 .bozza p{margin:0 0 10px}
@@ -827,6 +829,23 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .vetro{position:absolute;left:0;top:0;width:170px;height:170px;border-radius:50%;border:7px solid var(--ink);background:#FBFAF6;overflow:hidden;box-shadow:6px 8px 0 rgba(18,18,18,.3);pointer-events:none}
 .vetro .bozza{position:absolute;left:0;top:0;transform-origin:0 0}
 @media(hover:none){.fx-lente{cursor:auto}}
+/* Hetaweb: la lente sulle bozze, il grafico di Search Console che si disegna, il pallone da rugby che rimbalza storto */
+.heta-scena{position:relative;height:100%}
+.heta-scena .fx-lente{position:absolute;left:0;top:4%;width:74%;transform:none}
+.gsc{position:absolute;right:0;bottom:4%;width:58%;background:#fff;color:#202124;border-radius:10px;padding:12px 14px 10px;box-shadow:0 18px 40px rgba(0,0,0,.45);font:500 11px var(--s);z-index:3}
+.gsc .gsc-t{font:600 13px var(--s);margin-bottom:6px}
+.gsc .legenda{display:flex;gap:10px;margin-bottom:6px}
+.gsc .legenda span{padding:4px 8px;border-radius:4px;color:#fff}
+.gsc .legenda .clic{background:#4285F4}.gsc .legenda .imp{background:#5E35B1}
+.gsc svg{display:block;width:100%;height:auto}
+.gsc path{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1) .4s}
+.gsc path.p-clic{stroke:#4285F4}.gsc path.p-imp{stroke:#5E35B1;transition-delay:.9s}
+.gsc line{stroke:#e3e3e3;stroke-width:1}
+.giostra.in-vista .s-heta.attiva .gsc path{stroke-dashoffset:0}
+.pallone{position:absolute;left:4%;bottom:2%;width:clamp(90px,10vw,140px);z-index:4;filter:drop-shadow(0 10px 6px rgba(0,0,0,.5));animation:rimbalzo-r 3.4s cubic-bezier(.3,0,.6,1) infinite;transform-origin:50% 60%}
+@keyframes rimbalzo-r{0%,100%{transform:translate(0,0) rotate(-12deg)}18%{transform:translate(18px,-70px) rotate(40deg)}34%{transform:translate(30px,0) rotate(95deg)}46%{transform:translate(12px,-34px) rotate(150deg)}58%{transform:translate(-6px,0) rotate(120deg)}70%{transform:translate(4px,-14px) rotate(70deg)}82%{transform:translate(0,0) rotate(10deg)}}
+@media(max-width:820px){.heta-scena{min-height:420px}.heta-scena .fx-lente{position:relative;width:100%;top:0}.gsc{position:relative;width:86%;margin:-30px 0 0 auto;bottom:auto}.pallone{width:64px;left:0;bottom:0;top:auto}}
+@media(prefers-reduced-motion:reduce){.pallone{animation:none}}
 /* telefono: alla fine, perché vinca sulle regole delle scene */
 @media(max-width:860px){
   .slide{grid-template-columns:minmax(0,1fr);min-height:0;align-items:start}
@@ -968,7 +987,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p>La versión 3D del mismo portfolio. Más lenta de cargar.</p>
   </div>
 </a>
-<div class="crediti"><div class="fila"><span>Créditos de las fotos: objetos 3D Poly Haven (CC0) · Observatorio, de Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (DP), Sara Prestianni (CC BY 2.0), Presidencia de la República Italiana, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (DP) · aeromodelos: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consolas: Evan-Amos (DP) · guantes: Auckland War Memorial Museum (CC BY 4.0) · headshop, de Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (DP), Mykyta333 (CC BY-SA 4.0) · placa BTicino: Carnby (CC BY-SA 4.0) · productos: webs de los clientes ·</span><span aria-hidden="true">Créditos de las fotos: objetos 3D Poly Haven (CC0) · Observatorio, de Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (DP), Sara Prestianni (CC BY 2.0), Presidencia de la República Italiana, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (DP) · aeromodelos: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consolas: Evan-Amos (DP) · guantes: Auckland War Memorial Museum (CC BY 4.0) · headshop, de Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (DP), Mykyta333 (CC BY-SA 4.0) · placa BTicino: Carnby (CC BY-SA 4.0) · productos: webs de los clientes ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Créditos de las fotos: objetos 3D Poly Haven (CC0) · Observatorio, de Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (DP), Sara Prestianni (CC BY 2.0), Presidencia de la República Italiana, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (DP) · aeromodelos: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consolas: Evan-Amos (DP) · guantes: Auckland War Memorial Museum (CC BY 4.0) · headshop, de Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (DP), Mykyta333 (CC BY-SA 4.0) · placa BTicino: Carnby (CC BY-SA 4.0) · balón de rugby: SpesBona (CC BY-SA 4.0) · abeja: Devcore (CC0) · productos: webs de los clientes ·</span><span aria-hidden="true">Créditos de las fotos: objetos 3D Poly Haven (CC0) · Observatorio, de Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (DP), Sara Prestianni (CC BY 2.0), Presidencia de la República Italiana, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (DP) · aeromodelos: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consolas: Evan-Amos (DP) · guantes: Auckland War Memorial Museum (CC BY 4.0) · headshop, de Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (DP), Mykyta333 (CC BY-SA 4.0) · placa BTicino: Carnby (CC BY-SA 4.0) · balón de rugby: SpesBona (CC BY-SA 4.0) · abeja: Devcore (CC0) · productos: webs de los clientes ·</span></div></div>
 
 <script>
 {
@@ -1193,7 +1212,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         <p class="pulita">Instalamos sistemas eléctricos en casas y oficinas.</p></div></div>` }),
     hetaweb: l => {
       const t = l.compiti.map(c => `<p>${evidenzia(c)}</p>`).join("");
-      return { sfondo: "", scena: `<div class="fx-lente" aria-hidden="true"><div class="bozza">${t}</div><div class="vetro"><div class="bozza">${t}</div></div></div>` };
+      return { sfondo: "", scena: `<div class="heta-scena"><div class="fx-lente" aria-hidden="true"><div class="bozza">${t}</div><div class="vetro"><div class="bozza">${t}</div></div></div>
+        <div class="gsc" aria-hidden="true"><div class="gsc-t">Rendimiento · Search Console</div><div class="legenda"><span class="clic">Clics totales</span><span class="imp">Impresiones totales</span></div>
+        <svg viewBox="0 0 300 110"><line x1="0" y1="27" x2="300" y2="27"/><line x1="0" y1="55" x2="300" y2="55"/><line x1="0" y1="83" x2="300" y2="83"/><path class="p-imp" d="M0,96 C20,92 30,94 45,88 S70,84 85,80 S110,82 125,72 S150,66 165,60 S190,62 205,50 S232,40 248,36 S275,28 300,18"/><path class="p-clic" d="M0,104 C18,103 32,101 45,100 S72,98 85,96 S110,97 125,90 S150,86 165,82 S190,84 205,72 S232,62 248,58 S275,48 300,40"/></svg></div>
+        <img class="pallone" src="/manifesto/foto/pallone.webp" alt="" aria-hidden="true"></div>` };
     },
   };
   const CLASSE = { "8fly": "s-8fly", sanires: "s-sanires", ghigomiranda: "s-ghigo", livellozero: "s-livello", futuraauthor: "s-auctorank", ndnluxury: "s-ndn", esh: "s-esh", beautybroker: "s-beauty", allstudios: "s-allstudia", violenza: "s-violenza", jointoyou: "s-jty", blog: "s-blog", copystudio: "s-copy", hetaweb: "s-heta" };
