@@ -89,7 +89,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   <div class="w">
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
     <div class="sotto">
-      <p>Desarrollador full stack: e-commerce, integraciones, datos y seguimiento. En remoto, desde Sicilia, en italiano, inglés y español.</p>
+      <p>Desarrollador full stack: e-commerce, integraciones, datos y seguimiento. En remoto, como nómada digital, en italiano, inglés y español.</p>
       <a class="sticker" href="#visite">Visitas 3D para empresas →<small>agrícolas y de todo tipo</small></a>
     </div>
   </div>
@@ -680,11 +680,15 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @media(prefers-reduced-motion:reduce){.getto{display:none}.pozza{animation:none;width:135%;height:62%;border-radius:42%;opacity:.9}}
 
 /* 7. ESH: il tabellone delle partenze */
-.s-esh{background:#0F1B3D;color:#F2F0E6;--fg:#FFC83D;--sf:#0F1B3D}
-.s-esh::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 80% 20%,rgba(255,200,61,.18),#0000 45%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,#0000 2px 80px)}
-.s-esh h3{color:#FFC83D}
-.tabellone{position:relative;top:50%;transform:translateY(-50%);background:#111;border:6px solid #2A2A2A;border-radius:8px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #000}
-.tabellone .intestazione{display:flex;justify-content:space-between;font:500 13px var(--m);color:#FFC83D;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+/* ESH nei colori del loro sito: fondo chiaro, blu notte, «Erasmus» arancio e «casa» fucsia, i pallini gialli; il tabellone, la loro barra di ricerca, le chiavi */
+.s-esh{background:#F2F4FC;color:#000929;--fg:#FF006E;--sf:#fff}
+.s-esh::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 46% 9%,#FFBE0B 0 7px,transparent 8px),radial-gradient(circle at 44% 92%,#FFBE0B 0 6px,transparent 7px),radial-gradient(circle at 94% 10%,#FF006E 0 5px,transparent 6px)}
+.s-esh h3{color:#000929;font-family:var(--s);font-weight:800;letter-spacing:-.03em;text-transform:none}
+.s-esh h3 .ar{color:#F06A26}.s-esh h3 .ro{color:#FF006E}
+.s-esh .tipo{color:#000929}
+.esh-scena{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tabellone{position:relative;background:#000929;border:6px solid #1E2547;border-radius:8px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #000}
+.tabellone .intestazione{display:flex;justify-content:space-between;font:500 13px var(--m);color:#FFBE0B;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
 .tabellone .intestazione i{width:10px;height:10px;border-radius:50%;background:#3BFF7A;box-shadow:0 0 10px #3BFF7A;animation:batte 1.2s steps(1) infinite;display:inline-block;margin-right:8px}
 .fila{display:flex;gap:3px;margin-bottom:6px;align-items:center}
 .fila .ora{font:500 13px var(--m);color:#9a9a9a;width:52px;flex:none}
@@ -693,7 +697,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .lettera span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
 .lettera.gira span{animation:paletta .14s ease-in}
 @keyframes paletta{from{transform:rotateX(-90deg);filter:brightness(1.8)}}
-.s-esh:hover .lettera span{color:#FFC83D;text-shadow:0 0 10px rgba(255,200,61,.7)}
+.s-esh:hover .lettera span{color:#FFBE0B;text-shadow:0 0 10px rgba(255,190,11,.7)}
+.cerca-esh{display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(0,9,41,.14);padding:10px 10px 10px 20px;font:500 12px var(--s);color:#474F6D}
+.cerca-esh div{flex:1;padding-right:14px;margin-right:14px;border-right:2px solid #FFBE0B}
+.cerca-esh div:nth-child(3){border-right:0}
+.cerca-esh b{display:block;margin-top:3px;font:700 15px var(--s);color:#000929;min-height:1.3em}
+.cerca-esh #dest-esh::after{content:"";display:inline-block;width:2px;height:1em;background:#FF006E;vertical-align:-2px;margin-left:2px;animation:lampeggia 1s steps(1) infinite}
+.cerca-esh .lente-esh{flex:none;width:44px;height:44px;border-radius:10px;background:#FF006E;display:grid;place-items:center}
+.cerca-esh .lente-esh svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.chiavi-esh{position:absolute;right:3%;top:calc(50% - 150px);width:clamp(80px,8vw,110px);z-index:3;transform-origin:62% 18%;animation:penzola 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(0,9,41,.3));-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);pointer-events:auto;cursor:pointer}
+@keyframes penzola{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.chiavi-esh:hover{animation-duration:.35s}
+@media(max-width:860px){.cerca-esh div:nth-child(2),.cerca-esh div:nth-child(3){display:none}.cerca-esh div{border:0}.chiavi-esh{top:-10px;width:70px}}
+@media(prefers-reduced-motion:reduce){.chiavi-esh{animation:none}}
 @media(max-width:860px){.lettera{width:17px;height:26px;font-size:15px;line-height:26px}.fila .ora{width:42px;font-size:11px}}
 
 /* 8. Beauty Broker World: prima e dopo i test, come nei siti di medicina estetica; brillantini, specchio, conchiglia */
@@ -1207,7 +1223,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       sfondo: "",
       scena: `<div class="pavimento" id="pavimento"><img src="/manifesto/clienti/ndn-pavimento.webp" alt="Un suelo de resina instalado por NDN Luxury" loading="lazy"><span class="getto" aria-hidden="true"></span><span class="pozza" aria-hidden="true"></span><span class="onda" id="onda" aria-hidden="true"></span><div class="punteggi"><div><b style="--da:96"></b><span>Accesibilidad · Lighthouse</span></div><div><b style="--da:92"></b><span>SEO · Lighthouse</span></div></div></div>`,
     }),
-    esh: l => ({ sfondo: "", scena: tabellone() }),
+    esh: l => ({ sfondo: "", scena: `<div class="esh-scena">${tabellone()}<div class="cerca-esh" aria-hidden="true"><div>Destino<b id="dest-esh">Madrid</b></div><div>Check-in<b>Selecciona fecha</b></div><div>Check-out<b>Selecciona fecha</b></div><span class="lente-esh"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span></div><img class="chiavi-esh" src="/manifesto/foto/chiavi.webp" alt="" aria-hidden="true"></div>` }),
     beautybroker: l => ({
       sfondo: `<span class="galleggia specchio" aria-hidden="true">${P(["ornate_mirror_01"])[0]}</span><span class="galleggia conchiglia" aria-hidden="true">${P(["lambis_shell"])[0]}</span>`
         + `<div class="pillole" aria-hidden="true">${[["OTP", 46, 8], ["Invitaciones", 58, 86], ["IBAN", 88, 14], ["Referral", 40, 90], ["Checkout", 92, 72], ["Account", 6, 92]].map(([t, x, y], k) => `<span class="pillola" style="--x:${x}%;--y:${y}%;--rit:-${(k * .7).toFixed(1)}s">${t}</span>`).join("")}</div>`,
@@ -1774,6 +1790,24 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   // Sanires: il tergivetro attraversa tutta la larghezza degli scaffali
   const sanS = document.getElementById("san-scena");
   if (sanS) { const lw = () => sanS.style.setProperty("--lw", sanS.clientWidth + "px"); lw(); addEventListener("resize", lw); }
+  // ESH: il titolo nei colori del loro sito, e la loro barra di ricerca che scrive le città del tabellone
+  const titoloEsh = document.querySelector("#esh h3");
+  if (titoloEsh) titoloEsh.innerHTML = titoloEsh.innerHTML.replace("Erasmus", '<span class="ar">Erasmus</span>').replace("Housing", '<span class="ro">Housing</span>');
+  const dest = document.getElementById("dest-esh");
+  if (dest && !fermo) {
+    let n = 0, c = 0, giu = false;
+    const scrivi = () => {
+      let attesa = 90;
+      if (slides[attuale]?.id === "esh" && giostra.classList.contains("in-vista")) {
+        const citta = CITTA[n % CITTA.length][0];
+        if (!giu) { c++; if (c >= citta.length) { giu = true; attesa = 1800; } }
+        else { c--; attesa = 45; if (c <= 0) { giu = false; n++; attesa = 300; } }
+        dest.textContent = citta.slice(0, c);
+      } else attesa = 500;
+      setTimeout(scrivi, attesa);
+    };
+    scrivi();
+  }
   // il visore del negozio: home, categoria, prodotto e il 2022; a metà di ogni pagina scende la notte
   const fin = document.getElementById("finestra-pl");
   if (fin) {
