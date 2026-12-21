@@ -499,6 +499,45 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <p class="occhiello">No nos molestan los inmigrantes: nos molestan los pobres. Para quien llega pobre está el sistema de acogida, pagado con dinero público. Osservatorio Accoglienza muestra cómo se gasta, de 2015 a 2025.</p>
     <div class="cifra-g"><b id="contratti">18 058</b><span>contratos públicos, de 2015 a 2025, de tres datasets de ANAC</span></div>
     <span class="nota-a nota-gi">cada uno con su fuente</span>
+    <div class="sbarchi-g" id="sbarchi">
+      <div class="sb-testa"><span>Llegadas por mar a Italia, año por año</span><span>fuente: Departamento de Seguridad Pública de Italia</span></div>
+      <div class="sb-riga"><b id="sb-anno">2015</b><b id="sb-num">153 842</b><span>personas llegadas por mar</span></div>
+      <div class="sb-barre" aria-hidden="true"><i data-a="2015" data-n="153842" style="--v:0.848"></i><i data-a="2016" data-n="181436" style="--v:1.000"></i><i data-a="2017" data-n="119369" style="--v:0.658"></i><i data-a="2018" data-n="23370" style="--v:0.129"></i><i data-a="2019" data-n="11471" style="--v:0.063"></i><i data-a="2020" data-n="34154" style="--v:0.188"></i><i data-a="2021" data-n="67477" style="--v:0.372"></i><i data-a="2022" data-n="105131" style="--v:0.579"></i><i data-a="2023" data-n="157651" style="--v:0.869"></i><i data-a="2024" data-n="66617" style="--v:0.367"></i><i data-a="2025" data-n="66316" style="--v:0.366"></i></div>
+    </div>
+    <style>
+    /* gli sbarchi scorrono con la pagina: un anno alla volta, dal 2015 al 2025 */
+    .sbarchi-g{border-top:1px solid #151515;border-bottom:1px solid #151515;padding:10px 0 12px;margin:0 0 18px;max-width:640px}
+    .sb-testa{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px var(--m);text-transform:uppercase;letter-spacing:.04em}
+    .sb-riga{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 8px}
+    .sb-riga b{font:700 clamp(34px,4.6vw,60px)/1 var(--gi);font-variant-numeric:tabular-nums}
+    #sb-anno{color:#FF3B1F}
+    .sb-riga span{font:italic 400 17px var(--gi)}
+    .sb-barre{display:flex;align-items:flex-end;gap:5px;height:56px}
+    .sb-barre i{flex:1;height:calc(var(--v) * 100%);background:#151515;opacity:.22;transition:opacity .2s,background .2s}
+    .sb-barre i.qui{opacity:1;background:#FF3B1F}
+    .sb-barre i.fatto{opacity:.6}
+    </style>
+    <script>
+    {
+      const blocco = document.getElementById("sbarchi"), barre = [...document.querySelectorAll("#sbarchi .sb-barre i")];
+      const anno = document.getElementById("sb-anno"), num = document.getElementById("sb-num");
+      let ultimo = -1, attesa = false;
+      const aggiorna = () => {
+        attesa = false;
+        // l'anno avanza mentre il riquadro attraversa lo schermo, dal basso verso l'alto
+        const r = blocco.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.95 - r.bottom) / (innerHeight * 0.8 - r.height)));
+        const k = Math.min(barre.length - 1, Math.floor(p * barre.length));
+        if (k === ultimo) return;
+        ultimo = k;
+        barre.forEach((b, i) => { b.classList.toggle("qui", i === k); b.classList.toggle("fatto", i < k); });
+        anno.textContent = barre[k].dataset.a;
+        num.textContent = (+barre[k].dataset.n).toLocaleString("it-IT").replace(".", " ");
+      };
+      addEventListener("scroll", () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
+      aggiorna();
+    }
+    </script>
     <div class="colonne">
       <div class="testo">
         <p>Como educador de menores extranjeros no acompañados vi que la integración sale bien o mal sobre todo por cómo la gestionan los centros. Las causas están ahí; mirar solo los síntomas, pequeña delincuencia y marginación, alimenta el extremismo en lugar de mejorar la acogida.</p>
