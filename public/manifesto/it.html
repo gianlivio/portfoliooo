@@ -40,6 +40,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </style>
 </head>
 <body>
+<script>if (new URLSearchParams(location.search).has("vetrina")) document.documentElement.classList.add("in-vetrina");</script>
 
 <style>
 .top{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--paper);font:500 14px var(--m)}
@@ -55,6 +56,8 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 @media(max-width:700px){.top nav .via,.top .stanza .pc{display:none}.top .lingue{font-size:12px;opacity:.85;white-space:nowrap}.top .w{flex-wrap:nowrap;gap:10px}.top b{font-size:17px;white-space:nowrap}.top nav{gap:10px;flex-wrap:nowrap;font-size:13px}.stanza{padding:6px 8px}}
 /* La cornice: una riga che scorre sotto la testata e la firma sui fianchi, solo sui computer; ferma per chi chiede meno movimento */
 .cornice{display:none}
+html.in-vetrina .top,html.in-vetrina .cornice{display:none!important}
+html.in-vetrina body{padding:0!important;overflow:hidden}
 @media(min-width:1024px){
   .cornice{display:block}
   .c-alto{background:var(--giallo);color:var(--ink);font:700 15px/1 var(--m);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;white-space:nowrap;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
@@ -198,6 +201,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   .vetrina-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .2s}
   .vetrina.con-img .vetrina-img{opacity:1}
   .vetrina.con-img .giostra{visibility:hidden}
+  .vetrina-f{position:absolute;left:0;top:0;width:1280px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .25s;background:var(--paper)}
+  .vetrina.con-f .vetrina-f{opacity:1}
+  .vetrina.con-f .giostra,.vetrina.con-f .vetrina-img{visibility:hidden}
   .vetrina:not(.piena) .giostra{visibility:hidden}
   #segue{display:none}
 }
@@ -217,7 +223,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   </div>
   <div class="carta">
     <ol class="fasce" id="voci"></ol>
-    <div class="vetrina" id="vetrina" aria-hidden="true"><img class="vetrina-img" id="vetrina-img" alt=""></div>
+    <div class="vetrina" id="vetrina" aria-hidden="true"><img class="vetrina-img" id="vetrina-img" alt=""><iframe class="vetrina-f" id="vetrina-f" title="" tabindex="-1"></iframe></div>
   </div>
 </section>
 <img id="segue" alt="" aria-hidden="true">
@@ -1857,12 +1863,29 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     const G = 960, k = Math.min(W / G, H / h);
     giostra.style.transform = `translate(${(W - G * k) / 2}px,${Math.max(0, (H - h * k) / 2)}px) scale(${k})`;
   }
+  // i lavori in evidenza: nella vetrina c'è la pagina stessa, in piccolo, ferma sulla loro sezione
+  const finestra = document.getElementById("vetrina-f");
+  let finPronta = false, finVuole = "";
+  const misuraFin = () => { const k = vetrina.clientWidth / 1280; finestra.style.height = (vetrina.clientHeight / k) + "px"; finestra.style.transform = `scale(${k})`; };
+  const vaiFin = () => {
+    const w = finestra.contentWindow, el = w && w.document.getElementById(finVuole);
+    if (!el) return;
+    w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY);
+    const a = voci.find(v => v.classList.contains("qui"));
+    if (a && a.dataset.id === finVuole) vetrina.classList.add("con-f");
+  };
+  const inFinestra = id => {
+    finVuole = id; misuraFin();
+    if (!finestra.src) { finestra.addEventListener("load", () => { finPronta = true; setTimeout(vaiFin, 300); }, { once: true }); finestra.src = `/manifesto/${document.documentElement.lang || "it"}.html?vetrina=1`; return; }
+    if (finPronta) vaiFin();
+  };
+  addEventListener("resize", () => { if (finestra.src) misuraFin(); });
   const segnaVoce = a => voci.forEach(v => v.classList.toggle("qui", v === a));
   const inVetrina = a => {
     const id = a.dataset.id, i = indiceDi(id);
     segnaVoce(a); vetrina.classList.add("piena");
-    if (i >= 0) { vetrina.classList.remove("con-img"); attiva(i); dopoAttiva(); }
-    else if (CON_SCHERMATA.includes(id)) { vImg.src = `/manifesto/lavori/${id}.webp`; vetrina.classList.add("con-img"); }
+    if (i >= 0) { vetrina.classList.remove("con-img", "con-f"); attiva(i); dopoAttiva(); }
+    else { vetrina.classList.remove("con-f"); if (CON_SCHERMATA.includes(id)) { vImg.src = `/manifesto/lavori/${id}.webp`; vetrina.classList.add("con-img"); } inFinestra(id); }
   };
   const apriSala = i => {
     if (i < 0) return;
