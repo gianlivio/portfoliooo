@@ -43,6 +43,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .cornice{display:none}
 html.in-vetrina .top,html.in-vetrina .cornice{display:none!important}
 html.in-vetrina body{padding:0!important;overflow:hidden}
+html.in-vetrina .giunto{display:none!important}
 @media(min-width:1024px){
   .cornice{display:block}
   .c-alto{background:var(--giallo);color:var(--ink);font:700 15px/1 var(--m);text-transform:uppercase;letter-spacing:.04em;overflow:hidden;white-space:nowrap;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
@@ -137,7 +138,11 @@ html.in-vetrina body{padding:0!important;overflow:hidden}
 .ingr svg{display:block;width:100%;height:100%;animation:ruota 6s linear infinite}
 .ingr.inv svg{animation-direction:reverse;animation-duration:4s}
 @keyframes ruota{to{transform:rotate(360deg)}}
-.indice{background:#fff;color:var(--ink);padding:clamp(40px,6vw,80px) 0}
+.indice{--ib:#FFD23F;--if:#121212;background:var(--ib);color:var(--ink);padding:clamp(40px,6vw,80px) 0;position:relative;isolation:isolate;transition:background .35s}
+.indice::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--if);opacity:.72;-webkit-mask:url("foto/ghirigori.webp") 0 0/555px auto repeat;mask:url("foto/ghirigori.webp") 0 0/555px auto repeat;transition:background .35s;animation:ghiri 40s linear infinite}
+@keyframes ghiri{to{-webkit-mask-position:555px 0;mask-position:555px 0}}
+.indice .nota-a{display:inline-block;animation:ballonzola 2.2s ease-in-out infinite}
+@keyframes ballonzola{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(2deg) translateY(-6px)}}
 .indice .num{font:500 14px var(--m);margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* l'indice a fasce, come le insegne di una via: ogni lavoro nel suo colore; passandoci sopra la fascia scivola e lascia vedere il motivo */
 .indice{padding-bottom:0}
@@ -154,7 +159,7 @@ html.in-vetrina body{padding:0!important;overflow:hidden}
 .fasce a:hover .t,.fasce a:focus-visible .t{background:var(--fg);color:var(--bg)}
 .fasce a:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
 @media(max-width:700px){.fasce .t{display:none}.fasce .n{font-size:clamp(24px,7vw,34px)}}
-@media(prefers-reduced-motion:reduce){.fasce a::before,.fasce .n{transition:none}}
+@media(prefers-reduced-motion:reduce){.fasce a::before,.fasce .n{transition:none}.vetrina::before,.indice .nota-a{animation:none!important}}
 /* i titoli timbrati: etichetta nera inclinata, sotto la stessa parola su un cartellino rosso sfalsato */
 .timbro-t{position:relative;display:inline-block;background:var(--ink);color:var(--giallo);padding:.04em .16em .02em;transform:rotate(-3deg);isolation:isolate;line-height:.92}
 .timbro-t::before{content:attr(data-t);position:absolute;inset:0;padding:inherit;z-index:-1;background:var(--red);color:var(--ink);transform:translate(.09em,.13em) rotate(2.5deg)}
@@ -179,10 +184,12 @@ html.in-vetrina body{padding:0!important;overflow:hidden}
   .fasce a.qui::before{opacity:.22;transform:none}
   .fasce a.qui .n{transform:translateX(clamp(10px,2vw,28px))}
   .fasce a.qui .t{background:var(--fg);color:var(--bg)}
-  .vetrina{display:block;position:sticky;top:96px;height:calc(100vh - 112px);overflow:hidden;background:var(--ink) url("foto/motivo-stanza.svg") 0 0/140px}
+  .vetrina{display:block;position:sticky;top:96px;height:calc(100vh - 112px);overflow:hidden;background:var(--ink);isolation:isolate}
+  .vetrina::before{content:"";position:absolute;inset:-4%;z-index:-1;background:url("foto/alhambra-owen-jones.webp") center/cover;animation:oro 14s linear infinite}
+  @keyframes oro{0%{filter:hue-rotate(0deg) saturate(1.5)}50%{filter:hue-rotate(180deg) saturate(2.1) brightness(1.1)}100%{filter:hue-rotate(360deg) saturate(1.5)}}
   .vetrina::after{content:"←";position:absolute;left:24px;top:50%;transform:translateY(-50%);font:400 clamp(60px,7vw,110px)/1 var(--d);color:var(--giallo);transition:opacity .2s}
   .vetrina.piena::after{opacity:0}
-  .vetrina .giostra{position:absolute;left:0;top:0;width:960px;transform-origin:0 0}
+  .vetrina .giostra{position:absolute;left:0;top:0;width:840px;transform-origin:0 0;box-shadow:0 0 0 3px var(--ink),14px 14px 0 var(--ink)}
   /* dentro la vetrina gli effetti al passaggio del mouse restano vivi; per la scheda intera c'è il pulsante */
   .apri-v{position:absolute;right:12px;top:12px;z-index:10;font:500 13px var(--m);background:var(--giallo);color:var(--ink);border:3px solid var(--ink);padding:8px 12px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
   .vetrina.piena .apri-v{opacity:1;pointer-events:auto}
@@ -1300,7 +1307,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   } else file.forEach(x => { misura(x); x.riga.style.transform = `translateX(${-x.passo}px)`; });
 }
 </script>
-<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India CDC (PD), teste di moro And92guit (CC BY-SA 4.0), melograno Rhododendrites (CC BY-SA 4.0), chitarra di Santos Hernández, Metropolitan Museum (CC0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), mascheroni del balcone di Palazzo Caruso a Palazzolo Acreide Effems (CC0), tortellini Angelo.Muratore (CC BY-SA 4.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India CDC (PD), teste di moro And92guit (CC BY-SA 4.0), melograno Rhododendrites (CC BY-SA 4.0), chitarra di Santos Hernández, Metropolitan Museum (CC0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), mascheroni del balcone di Palazzo Caruso a Palazzolo Acreide Effems (CC0), tortellini Angelo.Muratore (CC BY-SA 4.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India CDC (PD), teste di moro And92guit (CC BY-SA 4.0), melograno Rhododendrites (CC BY-SA 4.0), chitarra di Santos Hernández, Metropolitan Museum (CC0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), mascheroni del balcone di Palazzo Caruso a Palazzolo Acreide Effems (CC0), ornamenti dell'indice: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Angelo.Muratore (CC BY-SA 4.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India CDC (PD), teste di moro And92guit (CC BY-SA 4.0), melograno Rhododendrites (CC BY-SA 4.0), chitarra di Santos Hernández, Metropolitan Museum (CC0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), mascheroni del balcone di Palazzo Caruso a Palazzolo Acreide Effems (CC0), ornamenti dell'indice: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Angelo.Muratore (CC BY-SA 4.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span></div></div>
 
 <script>
 {
@@ -1849,16 +1856,25 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     salaT.textContent = slides[attuale].getAttribute("aria-label");
     if (dove !== "vetrina") { giostra.style.transform = ""; return; }
     const W = vetrina.clientWidth, H = vetrina.clientHeight, h = slides[attuale].offsetHeight || 600;
-    const G = 960, k = Math.min(W / G, H / h);
+    const G = 840, k = Math.min(W / G, H / h);
     giostra.style.transform = `translate(${(W - G * k) / 2}px,${Math.max(0, (H - h * k) / 2)}px) scale(${k})`;
   }
   // i lavori in evidenza: nella vetrina c'è la pagina stessa, in piccolo, ferma sulla loro sezione
   const finestra = document.getElementById("vetrina-f");
   let finPronta = false, finVuole = "";
-  const misuraFin = () => { const k = vetrina.clientWidth / 1280; finestra.style.height = (vetrina.clientHeight / k) + "px"; finestra.style.transform = `scale(${k})`; };
+  // una sezione bassa (Bellelli) ci sta intera; le alte (Punto Luce, Osservatorio) si scorrono con la rotellina dentro la vetrina
+  let altSez = 0;
+  const misuraFin = () => {
+    const W = vetrina.clientWidth, H = vetrina.clientHeight;
+    let k = W / 1280;
+    if (altSez && altSez * k > H && altSez * (H / altSez) >= H && H / altSez >= k * .7) k = H / altSez;
+    finestra.style.height = (H / k) + "px";
+    finestra.style.transform = `translate(${Math.max(0, (W - 1280 * k) / 2)}px,0) scale(${k})`;
+  };
   const vaiFin = () => {
     const w = finestra.contentWindow, el = w && w.document.getElementById(finVuole);
     if (!el) return;
+    altSez = el.offsetHeight; misuraFin();
     w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY);
     const a = voci.find(v => v.classList.contains("qui"));
     if (a && a.dataset.id === finVuole) vetrina.classList.add("con-f");
@@ -1869,9 +1885,24 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     if (finPronta) vaiFin();
   };
   addEventListener("resize", () => { if (finestra.src) misuraFin(); });
+  // la rotellina sopra la vetrina arriva alla pagina interna: lì scorre la sezione, ai bordi passa la mano alla pagina
+  const rotella = e => {
+    if (!vetrina.classList.contains("con-f")) return;
+    const w = finestra.contentWindow, el = w && w.document.getElementById(finVuole);
+    if (!el) return;
+    const su = el.getBoundingClientRect().top + w.scrollY, giu = su + el.offsetHeight - w.innerHeight;
+    const prima = w.scrollY, dopo = Math.max(su, Math.min(giu, prima + e.deltaY));
+    if (dopo === prima) return; // in cima o in fondo alla sezione: scorre la pagina
+    e.preventDefault(); w.scrollTo(0, dopo);
+  };
+  finestra.addEventListener("load", () => finestra.contentWindow.addEventListener("wheel", rotella, { passive: false }));
   const segnaVoce = a => voci.forEach(v => v.classList.toggle("qui", v === a));
+  const sezIndice = document.querySelector(".indice"), notaIndice = sezIndice.querySelector(".nota-a"), notaTesto = notaIndice.textContent;
   const inVetrina = a => {
     const id = a.dataset.id, i = indiceDi(id);
+    const [cb, cf] = COLORI[id] || ["#FFD23F", "#121212"];
+    sezIndice.style.setProperty("--ib", cb); sezIndice.style.setProperty("--if", cf);
+    notaIndice.textContent = a.querySelector(".n").textContent.toLowerCase();
     segnaVoce(a); vetrina.classList.add("piena");
     if (i >= 0) { vetrina.classList.remove("con-img", "con-f"); attiva(i); dopoAttiva(); }
     else { vetrina.classList.remove("con-f"); if (CON_SCHERMATA.includes(id)) { vImg.src = `lavori/${id}.webp`; vetrina.classList.add("con-img"); } inFinestra(id); }
