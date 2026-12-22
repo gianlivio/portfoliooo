@@ -1099,6 +1099,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .montaggio .c2{background:var(--giallo);color:var(--ink)}
 .montaggio .c3{background:var(--paper);color:var(--ink)}
 .montaggio.vuoto span{opacity:.28;box-shadow:none}
+/* se il visitatore non ha un programma di posta, il mailto non apre niente: dopo l'invio compare un'alternativa */
+.dopo-invio{margin:14px 0 0;font:500 15px var(--m)}
+.dopo-invio a,.dopo-invio button{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:4px 10px;margin:4px 6px 0 0;cursor:pointer;text-decoration:none;display:inline-block}
+.dopo-invio a:hover,.dopo-invio button:hover{background:var(--giallo)}
 .porta{display:block;background:var(--night);color:var(--paper);text-decoration:none;overflow:hidden;position:relative}
 .porta .w{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px);position:relative}
 .porta h2{font:400 clamp(64px,12vw,170px)/.88 var(--d);text-transform:uppercase}
@@ -1190,6 +1194,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <input id="oggetto" name="oggetto" maxlength="70" autocomplete="off" placeholder="Di cosa hai bisogno?">
       <button type="submit">Montala e mandala</button>
     </form>
+    <p class="dopo-invio" id="dopo-invio" hidden>Non si è aperto niente? <a id="via-gmail" href="https://mail.google.com/mail/?view=cm&amp;to=gianlivioiemolo@gmail.com" target="_blank" rel="noopener">Scrivimi da Gmail ↗</a> <button type="button" id="copia-ind" data-ok="Copiato">Copia l'indirizzo</button></p>
     <div class="montaggio vuoto" id="montaggio" aria-hidden="true"></div>
     <div class="recapiti">
       <a href="mailto:gianlivioiemolo@gmail.com">gianlivioiemolo@gmail.com</a>
@@ -1851,6 +1856,14 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       e.preventDefault();
       const oggetto = campo.value.trim() || "Dal tuo portfolio";
       location.href = "mailto:gianlivioiemolo@gmail.com?subject=" + encodeURIComponent(oggetto);
+      // alternativa per chi non ha un programma di posta: Gmail nel browser, o l'indirizzo da copiare
+      const dopo = document.getElementById("dopo-invio");
+      document.getElementById("via-gmail").href = "https://mail.google.com/mail/?view=cm&to=gianlivioiemolo@gmail.com&su=" + encodeURIComponent(oggetto);
+      dopo.hidden = false;
+    });
+    const copia = document.getElementById("copia-ind");
+    copia.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("gianlivioiemolo@gmail.com"); copia.textContent = copia.dataset.ok; } catch (e) { copia.textContent = "gianlivioiemolo@gmail.com"; }
     });
   }
 
