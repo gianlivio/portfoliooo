@@ -177,6 +177,37 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .nota-gi{margin:6px 0 14px}
 #segue{position:fixed;left:0;top:0;width:280px;height:190px;object-fit:cover;object-position:top;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);pointer-events:none;z-index:30;opacity:0;transition:opacity .15s;transform:translate(-999px,-999px) rotate(-4deg)}
 @media(hover:none){#segue{display:none}}
+/* l'indice come la carta di StreetXO: i titoli a sinistra, a destra la vetrina che mostra il lavoro sotto il mouse */
+.vetrina,.sala[hidden],.riposo[hidden]{display:none}
+.giostra .binario{display:block;overflow:visible;height:auto!important;scroll-snap-type:none}
+.giostra .slide{display:none}
+.giostra .slide.attiva{display:grid}
+@media(min-width:1024px) and (hover:hover){
+  .carta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;border-top:3px solid var(--ink)}
+  .carta .fasce{border-top:0;border-right:3px solid var(--ink)}
+  .carta .fasce a{padding:clamp(8px,.9vw,12px) clamp(16px,2.4vw,32px)}
+  .carta .fasce .n{font-size:clamp(26px,2.9vw,44px)}
+  .carta .fasce .t{display:none}
+  .fasce a.qui::before{opacity:.22;transform:none}
+  .fasce a.qui .n{transform:translateX(clamp(10px,2vw,28px))}
+  .fasce a.qui .t{background:var(--fg);color:var(--bg)}
+  .vetrina{display:block;position:sticky;top:96px;height:calc(100vh - 112px);overflow:hidden;cursor:pointer;background:var(--ink) url("/manifesto/foto/motivo-stanza.svg") 0 0/140px}
+  .vetrina::after{content:"←";position:absolute;left:24px;top:50%;transform:translateY(-50%);font:400 clamp(60px,7vw,110px)/1 var(--d);color:var(--giallo);transition:opacity .2s}
+  .vetrina.piena::after{opacity:0}
+  .vetrina .giostra{position:absolute;left:0;top:0;width:960px;transform-origin:0 0;pointer-events:none}
+  .vetrina-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .2s}
+  .vetrina.con-img .vetrina-img{opacity:1}
+  .vetrina.con-img .giostra{visibility:hidden}
+  .vetrina:not(.piena) .giostra{visibility:hidden}
+  #segue{display:none}
+}
+.sala{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--paper);overflow-y:auto;overscroll-behavior:contain}
+.sala-barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(16px,3vw,32px);background:var(--ink);border-bottom:3px solid var(--paper)}
+.sala-t{font:400 clamp(22px,2.4vw,34px)/1 var(--d);text-transform:uppercase;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chiudi{font:500 14px var(--m);background:var(--paper);color:var(--ink);border:3px solid var(--paper);padding:12px 16px;cursor:pointer}
+.chiudi:hover{background:var(--red);border-color:var(--red)}
+.aperto-sala{overflow:hidden}
+.fasce li > .giostra{border-top:3px solid var(--ink)}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
 <div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
@@ -184,9 +215,19 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
   <div class="w">
     <div class="testa-i"><h2 id="indice-t"><span class="timbro-t" data-t="Lavori">Lavori</span></h2><span class="nota-a">passaci sopra</span></div>
   </div>
-  <ol class="fasce" id="voci"></ol>
+  <div class="carta">
+    <ol class="fasce" id="voci"></ol>
+    <div class="vetrina" id="vetrina" aria-hidden="true"><img class="vetrina-img" id="vetrina-img" alt=""></div>
+  </div>
 </section>
 <img id="segue" alt="" aria-hidden="true">
+<div class="riposo" id="riposo" hidden>
+  <div class="giostra" id="giostra"><div class="binario" id="binario" tabindex="0" aria-label="Lavori: usa le frecce per scorrere"></div></div>
+</div>
+<div class="sala" id="sala" role="dialog" aria-modal="true" aria-labelledby="sala-t" hidden>
+  <div class="sala-barra"><span class="sala-t" id="sala-t"></span><div class="frecce"><button class="freccia" id="indietro" type="button" aria-label="Lavoro precedente">←</button><button class="freccia" id="avanti" type="button" aria-label="Lavoro successivo">→</button></div><button class="chiudi" id="chiudi" type="button">Chiudi ✕</button></div>
+  <div class="sala-posto" id="sala-posto"></div>
+</div>
 
 <main id="lavori">
 
@@ -489,6 +530,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .titolo-collage h2 em{font-style:normal;background:linear-gradient(transparent 55%,#FF3B1F 55% 90%,transparent 90%)}
 @media(max-width:820px){.decoupage{height:640px}}
 </style>
+<div class="fascia-v f-granada" data-verso="1" data-oggetti="melograno,paco,nacchere,alhambra,chitarra" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-perfo" style="--dopo:#FBFAF6" aria-hidden="true"><img src="/manifesto/foto/adesivo-timbro.webp" alt="" style="--x:80%;--yd:-34px;--r:9deg;--w:clamp(64px,7vw,104px)" loading="lazy" draggable="false"></div>
 <section class="gi" id="osservatorio">
   <div class="w">
@@ -1016,15 +1058,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="miele-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
-<section class="giostra" id="giostra" aria-label="Altri lavori">
-  <div class="w giostra-testa">
-    <h2><span data-scivola="-1" style="display:inline-block;color:inherit">Altri</span> <span data-scivola="1" style="display:inline-block"><span class="timbro-t" data-t="lavori">lavori</span></span></h2>
-    <div class="frecce"><button class="freccia" id="indietro" type="button" aria-label="Lavoro precedente">←</button><button class="freccia" id="avanti" type="button" aria-label="Lavoro successivo">→</button></div>
-  </div>
-  <div class="titoli" id="titoli" role="tablist" aria-label="Scegli un lavoro"></div>
-  <div class="binario" id="binario" tabindex="0" aria-label="Lavori: usa le frecce per scorrere"></div>
-  <div class="avanza" aria-hidden="true"><i id="avanza"></i></div>
-</section>
 </main>
 
 <style>
@@ -1064,7 +1097,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .per span.cambia{animation:cambia .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes cambia{from{transform:translateY(70%) rotate(4deg);opacity:0}}
 </style>
-<div class="fascia-v f-granada" data-verso="1" data-oggetti="melograno,paco,nacchere,alhambra,chitarra" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-pellicola" style="" aria-hidden="true"><img src="/manifesto/foto/adesivo-occhiali.webp" alt="" style="--x:18%;--r:-10deg;--w:clamp(130px,15vw,220px)" loading="lazy" draggable="false"></div>
 <section class="visite" id="visite">
   <div class="w">
@@ -1514,21 +1546,13 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 
   const giostra = document.getElementById("giostra");
   const binario = document.getElementById("binario");
-  const titoli = document.getElementById("titoli");
   const ALTRI = LAVORI.filter(l => !IN_EVIDENZA.includes(l.id));
   let gruppo = "";
   binario.innerHTML = ALTRI.map(l => {
     const s = SCENE[l.id](l);
     return `<article class="slide ${CLASSE[l.id]}" id="${l.id}" role="group" aria-roledescription="scheda" aria-label="${esc(l.titolo)}">${s.sfondo}${testo(l)}<div class="scena">${s.scena}</div></article>`;
   }).join("");
-  titoli.innerHTML = ALTRI.map((l, i) => {
-    let g = "";
-    if (l.sezione !== gruppo) { gruppo = l.sezione; g = `<span class="gruppo" aria-hidden="true">${gruppo === "editoria" ? "Editoria" : "Sviluppo"}</span>`; }
-    return `${g}<button type="button" role="tab" aria-selected="false" data-i="${i}">${esc(l.titolo)}</button>`;
-  }).join("");
   const slides = [...binario.children];
-  const bottoni = [...titoli.querySelectorAll("button")];
-  const avanza = document.getElementById("avanza");
   const btnPrima = document.getElementById("indietro"), btnDopo = document.getElementById("avanti");
 
   // le rotte degli aerei si ricalcolano sulla misura della scheda
@@ -1560,26 +1584,22 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     if (attuale >= 0) ro.unobserve(slides[attuale]);
     attuale = i;
     slides.forEach((s, k) => s.classList.toggle("attiva", k === i));
-    bottoni.forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    titoli.scrollTo({ left: bottoni[i].offsetLeft - titoli.clientWidth / 2 + bottoni[i].offsetWidth / 2, behavior: fermo ? "auto" : "smooth" });
-    avanza.style.setProperty("--p", ((i + 1) / slides.length * 100).toFixed(1) + "%");
     btnPrima.disabled = i === 0; btnDopo.disabled = i === slides.length - 1;
     ro.observe(slides[i]); misura();
     if (giostra.classList.contains("in-vista")) ingresso[slides[i].id]?.(slides[i]);
   };
-  const vai = i => { i = Math.max(0, Math.min(slides.length - 1, i)); binario.scrollTo({ left: i * binario.clientWidth, behavior: fermo ? "auto" : "smooth" }); attiva(i); };
+  const vai = i => { i = Math.max(0, Math.min(slides.length - 1, i)); attiva(i); dopoAttiva(); };
   let inCorsa = false;
   binario.addEventListener("scroll", () => { if (inCorsa) return; inCorsa = true; requestAnimationFrame(() => { inCorsa = false; attiva(Math.round(binario.scrollLeft / binario.clientWidth)); }); }, { passive: true });
   btnPrima.addEventListener("click", () => vai(attuale - 1));
   btnDopo.addEventListener("click", () => vai(attuale + 1));
-  bottoni.forEach(b => b.addEventListener("click", () => vai(+b.dataset.i)));
   binario.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); vai(attuale + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); vai(attuale - 1); } });
   new IntersectionObserver(es => es.forEach(e => {
     const prima = giostra.classList.contains("in-vista");
     giostra.classList.toggle("in-vista", e.isIntersecting);
     if (e.isIntersecting && !prima && attuale >= 0) ingresso[slides[attuale].id]?.(slides[attuale]);
   }), { threshold: .3 }).observe(giostra);
-  addEventListener("resize", () => { traccia(); binario.scrollLeft = attuale * binario.clientWidth; misura(); });
+  addEventListener("resize", () => { traccia(); dopoAttiva(); });
 
   // trascinare col mouse, come si sfoglia
   let presa = null;
@@ -1820,10 +1840,75 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     if (!fermo) requestAnimationFrame(passo);
   });
 
-  // dall'indice o da un link: si apre la scheda giusta
-  const daIndirizzo = () => { const i = slides.findIndex(s => "#" + s.id === location.hash); if (i >= 0) { vai(i); giostra.scrollIntoView({ behavior: fermo ? "auto" : "smooth" }); } };
-  addEventListener("hashchange", daIndirizzo);
+  // la giostra non è più una sezione: sta nella vetrina accanto all'indice (computer),
+  // si apre a tutto schermo nella sala (clic), o sotto il titolo toccato (telefono)
+  const desk = matchMedia("(min-width:1024px) and (hover:hover)");
+  const vetrina = document.getElementById("vetrina"), vImg = document.getElementById("vetrina-img");
+  const riposo = document.getElementById("riposo"), sala = document.getElementById("sala"), salaPosto = document.getElementById("sala-posto"), salaT = document.getElementById("sala-t");
+  const voci = [...document.querySelectorAll("#voci a")];
+  const indiceDi = id => slides.findIndex(s => s.id === id);
+  let dove = "", aperta = null;
+  const sposta = (luogo, classe) => { luogo.appendChild(giostra); dove = classe; traccia(); dopoAttiva(); };
+  function dopoAttiva() {
+    if (attuale < 0) return;
+    salaT.textContent = slides[attuale].getAttribute("aria-label");
+    if (dove !== "vetrina") { giostra.style.transform = ""; return; }
+    const W = vetrina.clientWidth, H = vetrina.clientHeight, h = slides[attuale].offsetHeight || 600;
+    const G = 960, k = Math.min(W / G, H / h);
+    giostra.style.transform = `translate(${(W - G * k) / 2}px,${Math.max(0, (H - h * k) / 2)}px) scale(${k})`;
+  }
+  const segnaVoce = a => voci.forEach(v => v.classList.toggle("qui", v === a));
+  const inVetrina = a => {
+    const id = a.dataset.id, i = indiceDi(id);
+    segnaVoce(a); vetrina.classList.add("piena");
+    if (i >= 0) { vetrina.classList.remove("con-img"); attiva(i); dopoAttiva(); }
+    else if (CON_SCHERMATA.includes(id)) { vImg.src = `/manifesto/lavori/${id}.webp`; vetrina.classList.add("con-img"); }
+  };
+  const apriSala = i => {
+    if (i < 0) return;
+    sposta(salaPosto, "sala"); attiva(i); dopoAttiva();
+    sala.hidden = false; document.documentElement.classList.add("aperto-sala");
+    document.getElementById("chiudi").focus();
+    sala.scrollTop = 0;
+  };
+  const chiudiSala = () => {
+    if (sala.hidden) return;
+    sala.hidden = true; document.documentElement.classList.remove("aperto-sala");
+    sposta(desk.matches ? vetrina : riposo, desk.matches ? "vetrina" : "riposo");
+    const a = voci.find(v => v.dataset.id === slides[attuale].id); if (a) a.focus({ preventScroll: true });
+  };
+  const apriSotto = a => {
+    const li = a.parentElement, i = indiceDi(a.dataset.id);
+    if (aperta === li) { sposta(riposo, "riposo"); aperta = null; a.setAttribute("aria-expanded", "false"); return; }
+    voci.forEach(v => v.setAttribute("aria-expanded", "false"));
+    sposta(li, "sotto"); attiva(i); aperta = li; a.setAttribute("aria-expanded", "true");
+    li.scrollIntoView({ behavior: fermo ? "auto" : "smooth", block: "start" });
+  };
+  voci.forEach(a => {
+    a.addEventListener("pointerenter", () => { if (desk.matches) inVetrina(a); });
+    a.addEventListener("focus", () => { if (desk.matches) inVetrina(a); });
+    a.addEventListener("click", e => {
+      const i = indiceDi(a.dataset.id);
+      if (i < 0) return; // i lavori in evidenza hanno la loro sezione più giù
+      e.preventDefault();
+      if (desk.matches) apriSala(i); else apriSotto(a);
+    });
+  });
+  vetrina.addEventListener("click", () => { if (dove === "vetrina" && !vetrina.classList.contains("con-img") && vetrina.classList.contains("piena")) apriSala(attuale); else { const a = voci.find(v => v.classList.contains("qui")); if (a) a.click(); } });
+  document.getElementById("chiudi").addEventListener("click", chiudiSala);
+  addEventListener("keydown", e => {
+    if (sala.hidden) return;
+    if (e.key === "Escape") chiudiSala();
+    if (e.key === "ArrowRight") vai(attuale + 1);
+    if (e.key === "ArrowLeft") vai(attuale - 1);
+  });
+  const sistema = () => { if (!sala.hidden) return; aperta = null; sposta(desk.matches ? vetrina : riposo, desk.matches ? "vetrina" : "riposo"); if (desk.matches) riposo.hidden = true; };
+  desk.addEventListener("change", sistema);
   attiva(0);
+  sistema();
+  // da un link con #lavoro: si apre la scheda giusta
+  const daIndirizzo = () => { const i = slides.findIndex(s => "#" + s.id === location.hash); if (i < 0) return; if (desk.matches) apriSala(i); else { const a = voci.find(v => v.dataset.id === slides[i].id); if (a) apriSotto(a); } };
+  addEventListener("hashchange", daIndirizzo);
   if (location.hash) daIndirizzo();
 
   // i titoli che scivolano: le parole si muovono in direzioni opposte mentre si scorre
