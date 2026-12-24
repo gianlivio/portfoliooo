@@ -440,6 +440,23 @@ img.mul{filter:none!important}
 .g-pellicola::before{top:-13px;height:26px;background:repeating-linear-gradient(90deg,var(--paper) 0 11px,#0000 11px 24px) 0 50%/100% 9px no-repeat,#050505}
 @media(max-width:700px){.giunto img{width:calc(var(--w) * .8);--y:var(--ym,var(--yd,0px))}}
 @media(prefers-reduced-motion:reduce){.giunto img{transition:none}}
+/* gli occhialoni da aviatore, con le lenti psichedeliche che girano; ogni tanto urlano */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.giunto .occhialoni{position:absolute;left:var(--x);top:0;width:var(--w);aspect-ratio:640/392;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:auto;filter:drop-shadow(5px 7px 0 rgba(0,0,0,.25));animation:urlo 3.2s cubic-bezier(.3,1.6,.5,1) infinite}
+.giunto .occhialoni img{all:unset;position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.giunto .occhialoni .vortice{position:absolute;inset:0;-webkit-mask:url("/manifesto/foto/occhialoni-lenti.webp") 0 0/100% 100% no-repeat;mask:url("/manifesto/foto/occhialoni-lenti.webp") 0 0/100% 100% no-repeat;
+  background:repeating-radial-gradient(circle at 57.4% 72.1%,transparent 0 9px,rgba(0,0,0,.45) 9px 13px) 0 0/50% 100% no-repeat,
+  repeating-radial-gradient(circle at 42.6% 69.5%,transparent 0 9px,rgba(0,0,0,.45) 9px 13px) 100% 0/50% 100% no-repeat,
+  repeating-conic-gradient(from var(--a) at 57.4% 72.1%,#ff2bd6 0 20deg,#ffe600 0 40deg,#00e5ff 0 60deg,#7cff00 0 80deg) 0 0/50% 100% no-repeat,
+  repeating-conic-gradient(from calc(var(--a) * -1) at 42.6% 69.5%,#ff2bd6 0 20deg,#ffe600 0 40deg,#00e5ff 0 60deg,#7cff00 0 80deg) 100% 0/50% 100% no-repeat;
+  animation:gira 1.4s linear infinite,colori 4s linear infinite}
+.giunto .occhialoni::after{content:"WOOOOH!";position:absolute;right:-18%;top:-34%;z-index:2;font:400 clamp(22px,2.4vw,38px)/1 var(--d);color:var(--giallo);-webkit-text-stroke:2px var(--ink);paint-order:stroke;text-shadow:3px 3px 0 var(--red);transform:rotate(12deg) scale(0);transform-origin:0 100%;animation:grido 3.2s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes gira{to{--a:360deg}}
+@keyframes colori{to{filter:hue-rotate(360deg)}}
+@keyframes urlo{0%,60%,100%{scale:1;translate:0 0}64%{scale:1.38;translate:0 -8px}67%{translate:-6px -8px}70%{translate:6px -8px}73%{translate:-6px -6px}76%{scale:1.34;translate:5px -6px}80%{translate:-3px -4px}88%{scale:1;translate:0 0}}
+@keyframes grido{0%,60%,90%,100%{transform:rotate(12deg) scale(0)}65%,84%{transform:rotate(12deg) scale(1)}70%{transform:rotate(4deg) scale(1.15)}76%{transform:rotate(16deg) scale(1.05)}}
+@media(max-width:700px){.giunto .occhialoni{width:calc(var(--w) * .8)}}
+@media(prefers-reduced-motion:reduce){.giunto .occhialoni,.giunto .occhialoni .vortice,.giunto .occhialoni::after{animation:none}}
 </style>
 <div class="giunto g-nastro" aria-hidden="true"></div>
 <section class="pl" id="shop">
@@ -489,6 +506,7 @@ img.mul{filter:none!important}
       </details>
     </div>
   </div>
+  <div class="comparsa dx" data-effetto="scia" data-corsa=".3" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-dimebag.webp" alt="" style="--w:clamp(150px,17vw,290px);--r:6deg;--ty:-100%"></div>
   <div class="consegne" aria-hidden="true">
     <div class="w"><p>144 of more than 400: frontend 67 · backend 33 · cross-cutting 44</p></div>
     <div class="riga-c fe"><div class="giro" style="--t:240s" data-crono="Frontend"></div></div>
@@ -499,7 +517,6 @@ img.mul{filter:none!important}
 
 <style>
 </style>
-<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:6deg;--ty:-102%"></div>
 <div class="giunto g-zig" style="--prima:var(--paper)" aria-hidden="true"></div>
 
 <style>
@@ -1133,12 +1150,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .per span.cambia{animation:cambia .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes cambia{from{transform:translateY(70%) rotate(4deg);opacity:0}}
 </style>
-<div class="giunto g-pellicola" style="" aria-hidden="true"><img src="/manifesto/foto/adesivo-occhiali.webp" alt="" style="--x:18%;--r:-10deg;--w:clamp(130px,15vw,220px)" loading="lazy" draggable="false"></div>
+<div class="giunto g-pellicola" style="" aria-hidden="true"><span class="occhialoni" style="--x:18%;--r:-10deg;--w:clamp(180px,20vw,300px)"><i class="vortice"></i><img src="/manifesto/foto/adesivo-occhialoni.webp" alt="" loading="lazy" draggable="false"></span></div>
 <section class="visite" id="visite">
   <div class="w">
     <div>
       <h2><span data-scivola="-1">3D</span> <span data-scivola="1"><span class="timbro-t" data-t="tours">tours</span></span></h2>
-      <span class="nota-a">yes, you can walk in</span>
+      <span class="nota-a">slippers welcome</span>
       <figure class="inc-olio" aria-hidden="true"><img src="/manifesto/foto/incisione-olio.webp" alt="" width="680" height="469" loading="lazy" draggable="false"></figure>
     </div>
     <div>
@@ -1286,6 +1303,9 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .f-stanza .scorre img{margin-right:clamp(-76px,-8vh,-40px)}
 .f-sicilia .scorre img{margin-right:clamp(-96px,-9vh,-44px)}
 .f-granada .scorre img{margin-right:clamp(-150px,-15vh,-70px)}
+/* l'Alhambra fa da sfondo: gli altri oggetti le vanno davanti, accavallati */
+.f-granada .scorre img{position:relative;z-index:2}
+.f-granada .scorre img[src$="fila-alhambra.webp"]{z-index:1;margin-left:clamp(-260px,-26vh,-110px);margin-right:clamp(-300px,-30vh,-130px)}
 /* sul telefono le fasce si abbassano e corrono più svelte: in una discesa passano tutti */
 @media(max-width:700px){
   .f-sicilia{--alt:clamp(160px,24vh,210px)}
@@ -1295,7 +1315,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .fascia-v .scorre img{margin-right:-22px}
   .f-sicilia .scorre img{margin-right:-30px}
   .f-granada .scorre img{margin-right:-46px}
-  .f-granada .scorre img[src$="fila-alhambra.webp"]{height:78%!important}
+  .f-granada .scorre img[src$="fila-alhambra.webp"]{height:78%!important;margin-left:-60px;margin-right:-80px}
 }
 @media(prefers-reduced-motion:reduce){.f-granada::before{animation:none}}
 </style>
@@ -1329,7 +1349,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   } else file.forEach(x => { misura(x); x.riga.style.transform = `translateX(${-x.passo}px)`; });
 }
 </script>
-<div class="crediti"><div class="fila"><span>Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · bands, from Wikimedia Commons: orange Joe Ravi (CC BY-SA 3.0), olive oil margenauer (CC0), prickly pear Zeynel Cebeci (CC BY-SA 4.0), Moor's heads And92guit (CC BY-SA 4.0), Sicilian cart Toni Pecoraro (PD), pomegranate Rhododendrites (CC BY-SA 4.0), castanets TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), index ornaments: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Two Towers Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span><span aria-hidden="true">Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · bands, from Wikimedia Commons: orange Joe Ravi (CC BY-SA 3.0), olive oil margenauer (CC0), prickly pear Zeynel Cebeci (CC BY-SA 4.0), Moor's heads And92guit (CC BY-SA 4.0), Sicilian cart Toni Pecoraro (PD), pomegranate Rhododendrites (CC BY-SA 4.0), castanets TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), index ornaments: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Two Towers Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · bands, from Wikimedia Commons: orange Joe Ravi (CC BY-SA 3.0), olive oil margenauer (CC0), prickly pear Zeynel Cebeci (CC BY-SA 4.0), Moor's heads And92guit (CC BY-SA 4.0), Sicilian cart Toni Pecoraro (PD), flying goggles San Diego Air & Space Museum (PD), pomegranate Rhododendrites (CC BY-SA 4.0), castanets TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), index ornaments: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Two Towers Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span><span aria-hidden="true">Photo credits: 3D objects Poly Haven (CC0) · Observatory, from Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidency of the Italian Republic, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · model aircraft: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · consoles: Evan-Amos (PD) · gloves: Auckland War Memorial Museum (CC BY 4.0) · headshop, from Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · BTicino plate: Carnby (CC BY-SA 4.0) · rugby ball: SpesBona (CC BY-SA 4.0) · bee: Devcore (CC0) · squeegee: -stk (CC BY-SA 4.0) · keys: Pittigrilli (CC BY-SA 4.0) · stickers between sections, from Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · bands, from Wikimedia Commons: orange Joe Ravi (CC BY-SA 3.0), olive oil margenauer (CC0), prickly pear Zeynel Cebeci (CC BY-SA 4.0), Moor's heads And92guit (CC BY-SA 4.0), Sicilian cart Toni Pecoraro (PD), flying goggles San Diego Air & Space Museum (PD), pomegranate Rhododendrites (CC BY-SA 4.0), castanets TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), index ornaments: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Two Towers Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · engravings: Stradanus, Oleum olivarum (Metropolitan Museum, CC0), anonymous, in Flammarion 1888 (PD) · products: clients' websites ·</span></div></div>
 
 <script>
 {
@@ -2369,7 +2389,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     for (const t of tutte) {
       const top = t.c.getBoundingClientRect().top;
       if (top > vh * 1.2 || top < -vh * 1.2) continue;
-      const p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.6)));
+      const p = Math.max(0, Math.min(1, (vh - top) / (vh * (+t.c.dataset.corsa || 0.6))));
       const { testa, eff, dir, copie } = t;
       if (eff === "scia") {
         copie.forEach((q, k) => { const qk = (k + 1) / (N + 1); q.style.opacity = p >= qk && p < 1 ? 1 : 0; metti(q, qk, dir); });
