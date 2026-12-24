@@ -186,10 +186,16 @@ html.in-vetrina .giunto{display:none!important}
 #segue{position:fixed;left:0;top:0;width:280px;height:190px;object-fit:cover;object-position:top;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);pointer-events:none;z-index:30;opacity:0;transition:opacity .15s;transform:translate(-999px,-999px) rotate(-4deg)}
 @media(hover:none){#segue{display:none}}
 /* l'indice come la carta di StreetXO: i titoli a sinistra, a destra la vetrina che mostra il lavoro sotto il mouse */
-.vetrina,.sala[hidden],.riposo[hidden]{display:none}
+.vetrina,.sala[hidden],.altri[hidden]{display:none}
 .giostra .binario{display:block;overflow:visible;height:auto!important;scroll-snap-type:none}
 .giostra .slide{display:none}
 .giostra .slide.attiva{display:grid}
+/* telefono: «Altri lavori» è di nuovo una sezione, si scorre col dito o con le frecce */
+.altri{background:var(--ink);color:var(--paper);position:relative}
+.altri .giostra .binario{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:var(--hb,auto)!important}
+.altri .giostra .slide{display:grid}
+.avanza-g{height:6px;background:#2b2b2b}
+.avanza-g i{display:block;height:100%;width:var(--p,10%);background:linear-gradient(90deg,var(--ice),var(--red));transition:width .35s ease}
 @media(min-width:1024px) and (hover:hover){
   .carta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;border-top:3px solid var(--ink)}
   .carta .fasce{border-top:0;border-right:3px solid var(--ink)}
@@ -224,7 +230,6 @@ html.in-vetrina .giunto{display:none!important}
 .chiudi{font:500 14px var(--m);background:var(--paper);color:var(--ink);border:3px solid var(--paper);padding:12px 16px;cursor:pointer}
 .chiudi:hover{background:var(--red);border-color:var(--red)}
 .aperto-sala{overflow:hidden}
-.fasce li > .giostra{border-top:3px solid var(--ink)}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
 <div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
@@ -238,9 +243,6 @@ html.in-vetrina .giunto{display:none!important}
   </div>
 </section>
 <img id="segue" alt="" aria-hidden="true">
-<div class="riposo" id="riposo" hidden>
-  <div class="giostra" id="giostra"><div class="binario" id="binario" tabindex="0" aria-label="Lavori: usa le frecce per scorrere"></div></div>
-</div>
 <div class="sala" id="sala" role="dialog" aria-modal="true" aria-labelledby="sala-t" hidden>
   <div class="sala-barra"><span class="sala-t" id="sala-t"></span><div class="frecce"><button class="freccia" id="indietro" type="button" aria-label="Lavoro precedente">←</button><button class="freccia" id="avanti" type="button" aria-label="Lavoro successivo">→</button></div><button class="chiudi" id="chiudi" type="button">Chiudi ✕</button></div>
   <div class="sala-posto" id="sala-posto"></div>
@@ -1075,6 +1077,15 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="miele-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
+<section class="altri" id="altri" aria-label="Altri lavori">
+  <div class="w giostra-testa">
+    <h2><span data-scivola="-1" style="display:inline-block;color:inherit">Altri</span> <span data-scivola="1" style="display:inline-block"><span class="timbro-t" data-t="lavori">lavori</span></span></h2>
+    <div class="frecce"><button class="freccia" id="indietro-m" type="button" aria-label="Lavoro precedente">←</button><button class="freccia" id="avanti-m" type="button" aria-label="Lavoro successivo">→</button></div>
+  </div>
+  <div class="titoli" id="titoli" role="tablist" aria-label="Scegli un lavoro"></div>
+  <div id="riposo"><div class="giostra" id="giostra"><div class="binario" id="binario" tabindex="0" aria-label="Lavori: usa le frecce per scorrere"></div></div></div>
+  <div class="avanza-g" aria-hidden="true"><i id="avanza-g"></i></div>
+</section>
 </main>
 
 <style>
@@ -1571,6 +1582,14 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   }).join("");
   const slides = [...binario.children];
   const btnPrima = document.getElementById("indietro"), btnDopo = document.getElementById("avanti");
+  const btnPrimaM = document.getElementById("indietro-m"), btnDopoM = document.getElementById("avanti-m");
+  const titoli = document.getElementById("titoli"), avanzaG = document.getElementById("avanza-g");
+  titoli.innerHTML = ALTRI.map((l, i) => {
+    let g = "";
+    if (l.sezione !== gruppo) { gruppo = l.sezione; g = `<span class="gruppo" aria-hidden="true">${gruppo === "editoria" ? "Editoria" : "Sviluppo"}</span>`; }
+    return `${g}<button type="button" role="tab" aria-selected="false" data-i="${i}">${esc(l.titolo)}</button>`;
+  }).join("");
+  const bottoni = [...titoli.querySelectorAll("button")];
 
   // le rotte degli aerei si ricalcolano sulla misura della scheda
   const s8 = document.getElementById("8fly");
@@ -1594,29 +1613,35 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   };
 
   let attuale = -1;
-  const misura = () => { if (attuale >= 0) binario.style.height = slides[attuale].offsetHeight + "px"; };
+  const misura = () => { if (attuale >= 0) binario.style.setProperty("--hb", slides[attuale].offsetHeight + "px"); };
   const ro = new ResizeObserver(misura);
   const attiva = i => {
     if (i === attuale) return;
     if (attuale >= 0) ro.unobserve(slides[attuale]);
     attuale = i;
     slides.forEach((s, k) => s.classList.toggle("attiva", k === i));
-    btnPrima.disabled = i === 0; btnDopo.disabled = i === slides.length - 1;
+    btnPrima.disabled = btnPrimaM.disabled = i === 0; btnDopo.disabled = btnDopoM.disabled = i === slides.length - 1;
+    bottoni.forEach((b, k) => b.setAttribute("aria-selected", k === i));
+    if (dove === "altri") titoli.scrollTo({ left: bottoni[i].offsetLeft - titoli.clientWidth / 2 + bottoni[i].offsetWidth / 2, behavior: fermo ? "auto" : "smooth" });
+    avanzaG.style.setProperty("--p", ((i + 1) / slides.length * 100).toFixed(1) + "%");
     ro.observe(slides[i]); misura();
     if (giostra.classList.contains("in-vista")) ingresso[slides[i].id]?.(slides[i]);
   };
-  const vai = i => { i = Math.max(0, Math.min(slides.length - 1, i)); attiva(i); dopoAttiva(); };
+  const vai = i => { i = Math.max(0, Math.min(slides.length - 1, i)); attiva(i); if (dove === "altri") binario.scrollTo({ left: i * binario.clientWidth, behavior: fermo ? "auto" : "smooth" }); dopoAttiva(); };
   let inCorsa = false;
   binario.addEventListener("scroll", () => { if (inCorsa) return; inCorsa = true; requestAnimationFrame(() => { inCorsa = false; attiva(Math.round(binario.scrollLeft / binario.clientWidth)); }); }, { passive: true });
   btnPrima.addEventListener("click", () => vai(attuale - 1));
   btnDopo.addEventListener("click", () => vai(attuale + 1));
+  btnPrimaM.addEventListener("click", () => vai(attuale - 1));
+  btnDopoM.addEventListener("click", () => vai(attuale + 1));
+  bottoni.forEach(b => b.addEventListener("click", () => vai(+b.dataset.i)));
   binario.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); vai(attuale + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); vai(attuale - 1); } });
   new IntersectionObserver(es => es.forEach(e => {
     const prima = giostra.classList.contains("in-vista");
     giostra.classList.toggle("in-vista", e.isIntersecting);
     if (e.isIntersecting && !prima && attuale >= 0) ingresso[slides[attuale].id]?.(slides[attuale]);
   }), { threshold: .3 }).observe(giostra);
-  addEventListener("resize", () => { traccia(); dopoAttiva(); });
+  addEventListener("resize", () => { traccia(); if (dove === "altri") binario.scrollLeft = attuale * binario.clientWidth; dopoAttiva(); });
 
   // trascinare col mouse, come si sfoglia
   let presa = null;
@@ -1857,15 +1882,15 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     if (!fermo) requestAnimationFrame(passo);
   });
 
-  // la giostra non è più una sezione: sta nella vetrina accanto all'indice (computer),
-  // si apre a tutto schermo nella sala (clic), o sotto il titolo toccato (telefono)
+  // computer: la giostra sta nella vetrina accanto all'indice e si apre a tutto schermo nella sala (clic);
+  // telefono: torna la sezione «Altri lavori», e il titolo toccato porta lì, alla sua scheda
   const desk = matchMedia("(min-width:1024px) and (hover:hover)");
   const vetrina = document.getElementById("vetrina"), vImg = document.getElementById("vetrina-img");
-  const riposo = document.getElementById("riposo"), sala = document.getElementById("sala"), salaPosto = document.getElementById("sala-posto"), salaT = document.getElementById("sala-t");
+  const riposo = document.getElementById("riposo"), altri = document.getElementById("altri"), sala = document.getElementById("sala"), salaPosto = document.getElementById("sala-posto"), salaT = document.getElementById("sala-t");
   const voci = [...document.querySelectorAll("#voci a")];
   const indiceDi = id => slides.findIndex(s => s.id === id);
-  let dove = "", aperta = null;
-  const sposta = (luogo, classe) => { luogo.appendChild(giostra); dove = classe; traccia(); dopoAttiva(); };
+  let dove = "";
+  const sposta = (luogo, classe) => { luogo.appendChild(giostra); dove = classe; traccia(); if (classe === "altri") binario.scrollLeft = attuale * binario.clientWidth; dopoAttiva(); };
   function dopoAttiva() {
     if (attuale < 0) return;
     salaT.textContent = slides[attuale].getAttribute("aria-label");
@@ -1932,15 +1957,14 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const chiudiSala = () => {
     if (sala.hidden) return;
     sala.hidden = true; document.documentElement.classList.remove("aperto-sala");
-    sposta(desk.matches ? vetrina : riposo, desk.matches ? "vetrina" : "riposo");
+    sposta(desk.matches ? vetrina : riposo, desk.matches ? "vetrina" : "altri");
     const a = voci.find(v => v.dataset.id === slides[attuale].id); if (a) a.focus({ preventScroll: true });
   };
-  const apriSotto = a => {
-    const li = a.parentElement, i = indiceDi(a.dataset.id);
-    if (aperta === li) { sposta(riposo, "riposo"); aperta = null; a.setAttribute("aria-expanded", "false"); return; }
-    voci.forEach(v => v.setAttribute("aria-expanded", "false"));
-    sposta(li, "sotto"); attiva(i); aperta = li; a.setAttribute("aria-expanded", "true");
-    li.scrollIntoView({ behavior: fermo ? "auto" : "smooth", block: "start" });
+  const inAltri = i => {
+    if (i < 0) return;
+    vai(i);
+    const top = document.querySelector(".top");
+    scrollTo({ top: altri.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0), behavior: fermo ? "auto" : "smooth" });
   };
   voci.forEach(a => {
     // si cambia lavoro solo se il mouse si ferma sul titolo: passando in diagonale verso la vetrina non si cambia
@@ -1951,7 +1975,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       const i = indiceDi(a.dataset.id);
       if (i < 0) return; // i lavori in evidenza hanno la loro sezione più giù
       e.preventDefault();
-      if (desk.matches) apriSala(i); else apriSotto(a);
+      if (desk.matches) apriSala(i); else inAltri(i);
     });
   });
   document.getElementById("apri-v").addEventListener("click", () => { const a = voci.find(v => v.classList.contains("qui")); if (a) a.click(); });
@@ -1962,17 +1986,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     if (e.key === "ArrowRight") vai(attuale + 1);
     if (e.key === "ArrowLeft") vai(attuale - 1);
   });
-  const sistema = () => { if (!sala.hidden) return; aperta = null; sposta(desk.matches ? vetrina : riposo, desk.matches ? "vetrina" : "riposo"); if (desk.matches) riposo.hidden = true; };
+  const sistema = () => { if (!sala.hidden) return; altri.hidden = desk.matches; sposta(desk.matches ? vetrina : riposo, desk.matches ? "vetrina" : "altri"); };
   desk.addEventListener("change", sistema);
   attiva(0);
   sistema();
   // da un link con #lavoro: si apre la scheda giusta
-  const daIndirizzo = () => { const i = slides.findIndex(s => "#" + s.id === location.hash); if (i < 0) return; if (desk.matches) apriSala(i); else { const a = voci.find(v => v.dataset.id === slides[i].id); if (a) apriSotto(a); } };
+  const daIndirizzo = () => { const i = slides.findIndex(s => "#" + s.id === location.hash); if (i < 0) return; if (desk.matches) apriSala(i); else inAltri(i); };
   addEventListener("hashchange", daIndirizzo);
   if (location.hash) daIndirizzo();
 
   // i titoli che scivolano: le parole si muovono in direzioni opposte mentre si scorre
-  const scivolano = [...document.querySelectorAll(".giostra [data-scivola], .visite [data-scivola], .scrivi [data-scivola]")];
+  const scivolano = [...document.querySelectorAll(".giostra [data-scivola], .altri [data-scivola], .visite [data-scivola], .scrivi [data-scivola]")];
   const scivolaTitoli = () => scivolano.forEach(el => {
     const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = (r.top + r.height / 2) / innerHeight - .5;
