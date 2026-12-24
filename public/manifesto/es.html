@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://gianlivioiemolo.com/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=VT323&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Stencil+Display:wght@700;900&family=Instrument+Serif:ital@0;1&family=Mea+Culpa&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=VT323&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Stencil+Display:wght@700;900&family=Instrument+Serif:ital@0;1&family=Homemade+Apple&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--ice:#9FEAFF;--red:#FF3B1F;--night:#0B0E2A;--paper:#F1ECE0;--ink:#121212;--olive:#6E7A1E;--giallo:#FFD23F;--rosa:#FFC9D6;--d:'Anton',Impact,'Arial Narrow',sans-serif;--s:'Archivo',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;--st:'Big Shoulders Stencil Display','Anton',sans-serif;--se:'Instrument Serif',Georgia,serif;--gi:'Newsreader',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -220,6 +220,15 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
   /* dentro la vetrina gli effetti al passaggio del mouse restano vivi; per la scheda intera c'è il pulsante */
   .apri-v{position:absolute;right:12px;top:12px;z-index:10;font:500 13px var(--m);background:var(--giallo);color:var(--ink);border:3px solid var(--ink);padding:8px 12px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
   .vetrina.piena .apri-v{opacity:1;pointer-events:auto}
+  /* i comandi della vetrina: frecce, quale lavoro su quanti, e la barra del tempo che manca al prossimo */
+  .v-comandi{position:absolute;left:12px;top:12px;z-index:10;display:flex;align-items:stretch;background:var(--giallo);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+  .vetrina.piena .v-comandi{opacity:1;pointer-events:auto}
+  .v-fr{all:unset;cursor:pointer;font:400 28px/1 var(--d);padding:8px 16px 10px;transition:background .15s,color .15s}
+  .v-fr:hover{background:var(--ink);color:var(--giallo)}
+  .v-fr:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+  .v-conta{display:flex;align-items:center;padding:0 12px;border-inline:3px solid var(--ink);font:500 15px var(--m);font-variant-numeric:tabular-nums}
+  .v-tempo{position:absolute;left:0;right:0;bottom:-3px;height:5px;background:rgba(18,18,18,.25)}
+  .v-tempo i{display:block;height:100%;width:0;background:var(--red)}
   .apri-v:hover{background:var(--red)}
   .vetrina-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .2s}
   .vetrina.con-img .vetrina-img{opacity:1}
@@ -246,7 +255,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
   </div>
   <div class="carta">
     <ol class="fasce" id="voci"></ol>
-    <div class="vetrina" id="vetrina"><button class="apri-v" id="apri-v" type="button">Abrir a pantalla completa ↗</button><img class="vetrina-img" id="vetrina-img" alt="" aria-hidden="true"><iframe class="vetrina-f" id="vetrina-f" title="" tabindex="-1"></iframe></div>
+    <div class="vetrina" id="vetrina"><button class="apri-v" id="apri-v" type="button">Abrir a pantalla completa ↗</button><div class="v-comandi"><button class="v-fr" id="v-prima" type="button" aria-label="Proyecto anterior">←</button><span class="v-conta" id="v-conta">01 / 10</span><button class="v-fr" id="v-dopo" type="button" aria-label="Proyecto siguiente">→</button><span class="v-tempo" aria-hidden="true"><i id="v-tempo"></i></span></div><img class="vetrina-img" id="vetrina-img" alt="" aria-hidden="true"><iframe class="vetrina-f" id="vetrina-f" title="" tabindex="-1"></iframe></div>
   </div>
 </section>
 <img id="segue" alt="" aria-hidden="true">
@@ -405,8 +414,8 @@ img.mul{filter:none!important}
 .comparsa.dx .cmp{right:clamp(-24px,-1vw,0px)}
 .comparsa figure.cmp{margin:0}
 .comparsa figure.cmp img{width:100%;height:auto;display:block}
-.comparsa figcaption{position:absolute;left:0;bottom:-6%;font:400 clamp(40px,5.2vw,84px)/1.2 'Mea Culpa',cursive;padding:0 .3em .15em;transform:rotate(-9deg);background:linear-gradient(100deg,#FFF1C8 0%,#E4B653 32%,#FFF6D8 50%,#C8902F 74%,#F6D88A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 3px 0 #121212) drop-shadow(0 0 12px rgba(0,0,0,.7));white-space:nowrap;clip-path:inset(-30% 100% -40% -10%);transition:clip-path 1.6s cubic-bezier(.5,0,.3,1) .2s}
-.comparsa .arrivato figcaption{clip-path:inset(-30% -10% -40% -10%)}
+.comparsa figcaption{position:absolute;right:-8%;bottom:7%;background:#161412;color:#F4EFE4;font:400 clamp(20px,2.1vw,32px)/1.5 'Homemade Apple',cursive;padding:.15em .75em .35em;transform:rotate(-4deg);box-shadow:4px 5px 0 rgba(18,18,18,.3);white-space:nowrap;clip-path:inset(-20% 100% -30% -10%);transition:clip-path 1.4s cubic-bezier(.5,0,.3,1) .2s}
+.comparsa .arrivato figcaption{clip-path:inset(-20% -10% -30% -10%)}
 @media(prefers-reduced-motion:reduce){.comparsa figcaption{clip-path:none}}
 .comparsa .cmp:not(.testa) figcaption{display:none}
 .comparsa .testa{pointer-events:auto;transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
@@ -1969,21 +1978,36 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (desk.matches) apriSala(i); else inAltri(i);
     });
   });
-  // se nessuno ci passa sopra, i lavori si mostrano da soli: uno alla volta, scendendo nell'elenco
+  // i lavori si mostrano da soli appena l'indice è in vista, uno alla volta; col mouse sopra si fermano;
+  // nella vetrina le frecce e il conto (3 / 10), e la barra rossa del tempo che manca al prossimo
   {
-    const carta = document.querySelector(".carta");
-    let toccato = 0, inVista = false;
-    ["pointermove", "pointerenter", "focusin"].forEach(ev => carta.addEventListener(ev, () => toccato = Date.now()));
-    new IntersectionObserver(es => { inVista = es[0].isIntersecting; }, { threshold: .3 }).observe(carta);
-    const avanti = () => {
-      if (!fermo && desk.matches && inVista && sala.hidden && !document.hidden && Date.now() - toccato > 5000) {
-        const k = voci.findIndex(v => v.classList.contains("qui"));
-        inVetrina(voci[(k + 1) % voci.length]);
-      }
-      const qui = voci.find(v => v.classList.contains("qui"));
-      setTimeout(avanti, qui && IN_EVIDENZA.includes(qui.dataset.id) ? 5200 : 3400);
+    const carta = document.querySelector(".carta"), tempo = document.getElementById("v-tempo"), conta = document.getElementById("v-conta");
+    const n = voci.length, due = k => String(k).padStart(2, "0");
+    let inVista = false, sopra = false, t = 0;
+    const qui = () => voci.findIndex(v => v.classList.contains("qui"));
+    const contaQui = () => { conta.textContent = `${due(qui() + 1)} / ${due(n)}`; };
+    const barra = (d) => {
+      tempo.style.transition = "none"; tempo.style.width = "0%"; void tempo.offsetWidth;
+      if (d) { tempo.style.transition = `width ${d}ms linear`; tempo.style.width = "100%"; }
     };
-    setTimeout(avanti, 2500);
+    const pianifica = () => {
+      clearTimeout(t);
+      if (fermo || sopra || !inVista || !sala.hidden || !desk.matches) { barra(0); return; }
+      const a = voci[qui()], d = a && IN_EVIDENZA.includes(a.dataset.id) ? 6500 : 4200;
+      barra(d); t = setTimeout(() => { if (document.hidden) return pianifica(); vai(1); }, d);
+    };
+    const vai = passo => { inVetrina(voci[((qui() < 0 ? 0 : qui()) + passo + n) % n]); contaQui(); pianifica(); };
+    voci.forEach(a => { a.addEventListener("pointerenter", () => setTimeout(contaQui, 200)); a.addEventListener("focus", contaQui); });
+    document.getElementById("v-prima").addEventListener("click", () => vai(-1));
+    document.getElementById("v-dopo").addEventListener("click", () => vai(1));
+    carta.addEventListener("pointerenter", () => { sopra = true; pianifica(); });
+    carta.addEventListener("pointerleave", () => { sopra = false; pianifica(); });
+    new IntersectionObserver(es => {
+      inVista = es[0].isIntersecting;
+      if (inVista && desk.matches && qui() < 0) { inVetrina(voci[0]); contaQui(); }
+      pianifica();
+    }, { threshold: .3 }).observe(carta);
+    document.getElementById("chiudi").addEventListener("click", () => setTimeout(pianifica, 50));
   }
   document.getElementById("apri-v").addEventListener("click", () => { const a = voci.find(v => v.classList.contains("qui")); if (a) a.click(); });
   document.getElementById("chiudi").addEventListener("click", chiudiSala);
