@@ -525,7 +525,7 @@ img.mul{filter:none!important}
         <summary>Una selezione delle consegne</summary>
         <ul id="tutte"></ul>
       </details>
-      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".3" data-inizio=".2" aria-hidden="true"><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><svg class="saette" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><img src="/manifesto/foto/comparsa-dimebag.webp" alt=""></figure></div>
+      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><svg class="saette" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><img src="/manifesto/foto/comparsa-dimebag.webp" alt=""></figure></div>
     </div>
   </div>
   <div class="consegne" aria-hidden="true">
@@ -2550,9 +2550,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         testa.querySelector("img").style.opacity = Math.max(0, Math.min(1, (p - 0.55) / 0.45)).toFixed(3);
       } else if (eff === "sbuca") {
         testa.style.opacity = p > 0.02 ? 1 : 0;
-        testa.style.setProperty("--x", (dir * (1 - p) * 100).toFixed(2) + "%");
-        testa.style.setProperty("--y", "0%");
-        testa.style.setProperty("--rr", "var(--r)");
+        // da quanto lontano parte (in % della sua larghezza) e quanto ondeggia mentre entra
+        const da = +t.c.dataset.da || 100, giro = +t.c.dataset.giro || 0, u = 1 - p;
+        testa.style.setProperty("--x", (dir * u * da).toFixed(2) + "%");
+        testa.style.setProperty("--y", giro ? (Math.sin(u * Math.PI * 3) * giro).toFixed(2) + "%" : "0%");
+        testa.style.setProperty("--rr", giro ? `calc(var(--r) + ${(Math.sin(u * Math.PI * 2) * giro * 3).toFixed(2)}deg)` : "var(--r)");
       } else {
         // il disturbo: entra di lato tremando, con i canali rosso e azzurro staccati; a posto, pulito
         const u = 1 - p, j = u > 0 ? (Math.random() - 0.5) * u * 24 : 0;
