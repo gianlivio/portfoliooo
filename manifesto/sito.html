@@ -78,22 +78,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .cover h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .cover .sotto{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:28px}
 .cover .sotto p{font:600 clamp(19px,2vw,24px)/1.35 var(--s);margin:0;max-width:36ch}
-.cover .sotto .eco-b{position:relative;padding-top:clamp(70px,5.8vw,82px);max-width:38ch}
-/* la riga su Eco: battuta a macchina su un cartellino nero, poi l'evidenziatore sulla battuta del cliente e il timbro */
-.cover .sotto .eco-r{font:500 clamp(14px,1.3vw,17px)/1.65 var(--m);max-width:none;background:var(--ink);color:var(--paper);padding:16px 18px 18px;transform:rotate(-1.4deg);box-shadow:7px 7px 0 rgba(18,18,18,.28)}
-.eco-r mark{color:inherit;background:linear-gradient(#FFD23F,#FFD23F) 0 50%/0% 100% no-repeat;transition:background-size .7s cubic-bezier(.6,0,.2,1),color .3s .25s;padding:0 .15em;margin:0 -.15em}
-.eco-r.scritto mark{background-size:100% 100%;color:var(--ink)}
-.eco-r.batte .t{opacity:0}
-.eco-r.batte .t.su{opacity:1}
-.eco-r .t.ult::after{content:"";display:inline-block;width:.55em;height:1.1em;background:#FFD23F;vertical-align:-.2em;margin-left:2px;animation:cursore .8s steps(1) infinite}
-@keyframes cursore{50%{opacity:0}}
 /* il timbro dell'opera aperta: battuto sopra la frase, un attimo dopo */
-.timbro-oa{position:absolute;right:-8px;top:0;border:3px solid var(--ink);padding:4px 10px 3px;color:var(--ink);text-align:center;transform:rotate(-9deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none;opacity:0;--batti:batti .45s cubic-bezier(.3,1.6,.5,1) both}
-.eco-b.battuto .timbro-oa{animation:var(--batti)}
-.timbro-oa b{display:block;font:400 clamp(22px,2.3vw,30px)/1 var(--d);letter-spacing:.04em;text-transform:uppercase}
-.timbro-oa small{display:block;font:500 10px/1.3 var(--m);letter-spacing:.02em;margin-top:2px}
-@keyframes batti{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}100%{opacity:.85;transform:rotate(-9deg) scale(1)}}
-@media(prefers-reduced-motion:reduce){.timbro-oa{animation:none;opacity:.85}.eco-r mark{transition:none}}
 .sticker{text-decoration:none;color:var(--ink);justify-self:end;background:var(--ice);font:400 clamp(24px,3.2vw,40px)/.95 var(--d);text-transform:uppercase;padding:14px 18px;transform:rotate(-5deg);box-shadow:6px 6px 0 var(--ink);max-width:360px;animation:dondola 3.4s ease-in-out infinite}
 .sticker small{display:block;font:500 12px var(--m);text-transform:none;margin-top:8px}
 @keyframes dondola{50%{transform:rotate(-2deg) scale(1.04)}}
@@ -114,8 +99,6 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
     <div class="sotto">
       <p>Sviluppatore web full stack e semiologo. Progetto, sviluppo e mantengo siti, e‑commerce e gestionali: integrazioni e API, tracciamento e analisi dei dati, SEO e GEO, testi e contenuti. Da remoto, da nomade digitale, in italiano, inglese e spagnolo.</p>
-      <div class="eco-b"><span class="timbro-oa" aria-hidden="true"><b>Opera aperta</b><small>dal 1962 · in revisione</small></span>
-      <p class="eco-r">Mi sono formato nella scuola di Eco, sull'opera aperta. Ora faccio siti, che sono opere apertissime: i clienti le chiamano <mark>«ancora una modifica»</mark>.</p></div>
     </div>
   </div>
 </section>
@@ -2370,32 +2353,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   aggiorna();
 })();
 
-// la riga su Eco si batte a macchina, una lettera alla volta; finita, l'evidenziatore e il timbro
-(() => {
-  const p = document.querySelector(".cover .eco-r"), box = p && p.closest(".eco-b");
-  if (!p) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { p.classList.add("scritto"); box.classList.add("battuto"); return; }
-  p.setAttribute("aria-label", p.textContent.trim());
-  const lettere = [];
-  const spezza = n => [...n.childNodes].forEach(c => {
-    if (c.nodeType === 3) {
-      const f = document.createDocumentFragment();
-      for (const ch of c.textContent) { const t = document.createElement("span"); t.className = "t"; t.setAttribute("aria-hidden", "true"); t.textContent = ch; f.appendChild(t); lettere.push(t); }
-      c.replaceWith(f);
-    } else spezza(c);
-  });
-  spezza(p);
-  p.classList.add("batte");
-  let i = 0;
-  const batti = () => {
-    if (i) lettere[i - 1].classList.remove("ult");
-    if (i < lettere.length) {
-      const t = lettere[i++]; t.classList.add("su", "ult");
-      setTimeout(batti, /[.,:;»]/.test(t.textContent) ? 220 : 22 + Math.random() * 34);
-    } else { p.classList.add("scritto"); setTimeout(() => box.classList.add("battuto"), 650); }
-  };
-  setTimeout(batti, 800);
-})();
 </script>
 </body>
 </html>
