@@ -411,6 +411,11 @@ img.mul{filter:none!important}
 .comparsa .cmp:not(.testa) figcaption{display:none}
 .comparsa .testa{pointer-events:auto;transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
 .comparsa .testa:hover{scale:1.08}
+/* Abbath, a posto: scatti, lampi in negativo, canali staccati, ogni tanto ridotto a una striscia */
+.comparsa[data-effetto="disturbo"] .testa.arrivato{animation:bm-scuoti 2.6s steps(1) infinite,bm-lampo 3.7s steps(1) infinite}
+@keyframes bm-scuoti{0%,100%{translate:0 0;rotate:0deg}8%{translate:-7px 2px;rotate:-3deg}10%{translate:8px -3px;rotate:4deg}12%{translate:-4px 1px;rotate:-1deg}14%{translate:0 0;rotate:0deg}55%{translate:12px 0;rotate:-5deg}57%{translate:-14px 5px;rotate:3deg}59%{translate:0 0;rotate:0deg}80%{translate:0 -6px}82%{translate:0 0}}
+@keyframes bm-lampo{0%,100%{filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22));clip-path:none}9%{filter:invert(1) contrast(1.7) drop-shadow(9px 0 0 rgba(255,0,70,.85))}11%{filter:drop-shadow(-12px 0 0 rgba(0,220,255,.85)) drop-shadow(12px 0 0 rgba(255,0,70,.85))}13%{filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22))}46%{filter:grayscale(1) contrast(3.2) brightness(.65)}48%{filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22))}70%{clip-path:inset(18% 0 46% 0);filter:invert(1)}71%{clip-path:inset(52% 0 12% 0);filter:none}72.5%{clip-path:none;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22))}}
+@media(prefers-reduced-motion:reduce){.comparsa .testa.arrivato{animation:none}}
 @media(max-width:700px){.gi .comparsa .cmp{--w:140px!important}.scrivi .comparsa .cmp{--w:140px!important;--ty:4%!important}}
 @media(prefers-reduced-motion:reduce){.comparsa .cmp{opacity:1}}
 .giunto img{--y:var(--yd,0px);position:absolute;left:var(--x);top:0;width:var(--w);height:auto;transform:translate(-50%,calc(-50% + var(--y,0px))) rotate(var(--r));filter:drop-shadow(4px 6px 0 rgba(0,0,0,.2));pointer-events:auto;transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
@@ -485,7 +490,7 @@ img.mul{filter:none!important}
 
 <style>
 </style>
-<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:6deg;--ty:-40%"></div>
+<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:6deg;--ty:-102%"></div>
 <div class="giunto g-zig" style="--prima:var(--paper)" aria-hidden="true"></div>
 
 <style>
@@ -1071,7 +1076,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="miele-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
-<div class="comparsa sx" data-effetto="fette" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-libri.webp" alt="" style="--w:clamp(200px,26vw,420px);--r:-5deg;--ty:-55%"></div>
 <section class="altri" id="altri" aria-label="Altri lavori">
   <div class="w giostra-testa">
     <h2><span data-scivola="-1" style="display:inline-block;color:inherit">Altri</span> <span data-scivola="1" style="display:inline-block"><span class="timbro-t" data-t="lavori">lavori</span></span></h2>
@@ -1129,7 +1133,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <figure class="inc-olio" aria-hidden="true"><img src="/manifesto/foto/incisione-olio.webp" alt="" width="680" height="469" loading="lazy" draggable="false"></figure>
     </div>
     <div>
-      <p>Un sito che si attraversa: l'azienda ricostruita in 3D, da visitare anche dal telefono. Serve a un'azienda agricola come a una clinica, a un parrucchiere, a una galleria.</p>
+      <p>Un sito che si attraversa: l'azienda ricostruita in 3D, da visitare anche dal telefono. Serve a un'azienda agricola come a una clinica, a un hotel, a una galleria.</p>
       <p class="campagna">Ho aranci e ulivi, e facevo olio da tre uliveti diversi: so cosa vuol dire far vedere un'azienda agricola. La visita parte dalla mia campagna; all'uliveto ci si va salendo sul trattore.</p>
       <div class="azioni"><a class="a1" href="/it/olio">Un esempio: la mia campagna ↗</a><a class="a2" href="#scrivimi">Chiedine una</a></div>
     </div>
@@ -1224,7 +1228,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   }
 }
 </script>
-<div class="giunto g-zig" style="--prima:#FFD23F" aria-hidden="true"><img src="/manifesto/foto/adesivo-penna.webp" alt="" style="--x:70%;--r:-14deg;--w:clamp(160px,18vw,260px)" loading="lazy" draggable="false"></div>
+<div class="giunto g-zig" style="--prima:#FFD23F" aria-hidden="true"></div>
 <style>
 </style>
 <section class="scrivi" id="scrivimi">
@@ -1272,6 +1276,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .f-stanza{background-image:url("/manifesto/foto/motivo-stanza.svg");--m:140px;--alt:clamp(200px,37vh,350px)}
 .f-stanza .scorre img{margin-right:clamp(-76px,-8vh,-40px)}
 .f-sicilia .scorre img{margin-right:clamp(-96px,-9vh,-44px)}
+.f-granada .scorre img{margin-right:clamp(-150px,-15vh,-70px)}
 /* sul telefono le fasce si abbassano e corrono più svelte: in una discesa passano tutti */
 @media(max-width:700px){
   .f-sicilia{--alt:clamp(160px,24vh,210px)}
@@ -1280,6 +1285,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .f-stanza{--alt:clamp(140px,20vh,180px)}
   .fascia-v .scorre img{margin-right:-22px}
   .f-sicilia .scorre img{margin-right:-30px}
+  .f-granada .scorre img{margin-right:-46px}
   .f-granada .scorre img[src$="fila-alhambra.webp"]{height:78%!important}
 }
 @media(prefers-reduced-motion:reduce){.f-granada::before{animation:none}}
@@ -2054,7 +2060,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 
   // nelle visite: per chi
   const chi = document.getElementById("chi");
-  const CHI = ["un'azienda agricola", "una clinica", "un parrucchiere", "una galleria", "un negozio", "uno studio", "una cantina", "un agriturismo"];
+  const CHI = ["un'azienda agricola", "una clinica", "un hotel", "una galleria", "uno showroom", "uno studio", "una cantina", "un agriturismo"];
   if (chi && !fermo) { let c = 0; setInterval(() => { c = (c + 1) % CHI.length; chi.textContent = CHI[c]; chi.classList.remove("cambia"); void chi.offsetWidth; chi.classList.add("cambia"); }, 1700); }
 
   // in copertina, il mouse lascia una scia di oggetti
@@ -2365,6 +2371,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         testa.style.setProperty("--y", "0%");
         const g = (u * 18).toFixed(1);
         testa.style.filter = u > 0.01 ? `drop-shadow(${g}px 0 0 rgba(255,0,70,.75)) drop-shadow(-${g}px 0 0 rgba(0,220,255,.75))` : "";
+        testa.classList.toggle("arrivato", p >= 1);
       }
     }
   };
