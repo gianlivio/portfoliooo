@@ -253,7 +253,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 <svg class="vh" aria-hidden="true"><filter id="materia" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7"/><feComponentTransfer result="soglia"><feFuncA id="materia-a" type="linear" slope="10" intercept="-7.5"/></feComponentTransfer><feComposite in="SourceGraphic" in2="soglia" operator="in"/></filter></svg>
 <section class="indice" aria-labelledby="indice-t">
   <div class="w">
-    <div class="testa-i"><h2 id="indice-t"><span class="timbro-t" data-t="Work">Work</span></h2><span class="nota-a">hover over them</span></div>
+    <div class="testa-i"><h2 id="indice-t"><span class="timbro-t" data-t="Work">Work</span></h2><span class="nota-a"><span class="su-mouse">hover over them</span><span class="su-dito">tap one</span></span></div>
   </div>
   <div class="carta">
     <ol class="fasce" id="voci"></ol>
@@ -423,6 +423,10 @@ img.mul{filter:none!important}
 @media(prefers-reduced-motion:reduce){.comparsa figcaption{clip-path:none}}
 .comparsa .cmp:not(.testa) figcaption{display:none}
 .comparsa .testa{pointer-events:auto;transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
+/* dove non c'è il mouse le figure non servono al tocco: lasciano passare i tocchi ai link sotto */
+@media(hover:none){.comparsa .testa,.comparsa .testa *,.giunto img,.giunto .occhialoni,.giunto .occhialoni *{pointer-events:none!important}}
+.nota-a .su-dito{display:none}
+@media(hover:none){.nota-a .su-mouse{display:none}.nota-a .su-dito{display:inline}}
 .comparsa .testa:hover{scale:1.08}
 /* Cannabis Protectio: le tessere arrivano una alla volta e si posano al loro posto */
 .comparsa .mosaico img{display:none!important}
