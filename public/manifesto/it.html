@@ -91,8 +91,9 @@ html.in-vetrina .giunto{display:none!important}
 .cover h1{font:400 clamp(70px,16.5vw,232px)/.86 var(--d);text-transform:uppercase;letter-spacing:-.01em}
 .cover h1 span{display:block;will-change:transform}
 .cover h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.cover .sotto{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:28px}
+.cover .sotto{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:28px}
 .cover .sotto p{font:600 clamp(19px,2vw,24px)/1.35 var(--s);margin:0;max-width:36ch}
+.cover .sotto .eco-r{font:italic 400 clamp(18px,1.8vw,23px)/1.35 var(--se);max-width:34ch}
 .sticker{text-decoration:none;color:var(--ink);justify-self:end;background:var(--ice);font:400 clamp(24px,3.2vw,40px)/.95 var(--d);text-transform:uppercase;padding:14px 18px;transform:rotate(-5deg);box-shadow:6px 6px 0 var(--ink);max-width:360px;animation:dondola 3.4s ease-in-out infinite}
 .sticker small{display:block;font:500 12px var(--m);text-transform:none;margin-top:8px}
 @keyframes dondola{50%{transform:rotate(-2deg) scale(1.04)}}
@@ -113,6 +114,7 @@ html.in-vetrina .giunto{display:none!important}
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
     <div class="sotto">
       <p>Sviluppatore web full stack. Progetto, sviluppo e mantengo siti, e‑commerce e gestionali: integrazioni e API, tracciamento e analisi dei dati, SEO e GEO, testi e contenuti. Da remoto, da nomade digitale, in italiano, inglese e spagnolo.</p>
+      <p class="eco-r">Mi sono formato nella scuola di Eco, sull'opera aperta. Ora faccio siti, che sono opere apertissime: i clienti le chiamano «ancora una modifica».</p>
     </div>
   </div>
 </section>
