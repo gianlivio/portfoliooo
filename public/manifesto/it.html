@@ -93,14 +93,22 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .cover h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .cover .sotto{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:28px}
 .cover .sotto p{font:600 clamp(19px,2vw,24px)/1.35 var(--s);margin:0;max-width:36ch}
-.cover .sotto .eco-b{position:relative;padding-top:clamp(70px,5.8vw,82px);max-width:34ch}
-.cover .sotto .eco-r{font:italic 400 clamp(18px,1.8vw,23px)/1.35 var(--se);max-width:none}
+.cover .sotto .eco-b{position:relative;padding-top:clamp(70px,5.8vw,82px);max-width:38ch}
+/* la riga su Eco: battuta a macchina su un cartellino nero, poi l'evidenziatore sulla battuta del cliente e il timbro */
+.cover .sotto .eco-r{font:500 clamp(14px,1.3vw,17px)/1.65 var(--m);max-width:none;background:var(--ink);color:var(--paper);padding:16px 18px 18px;transform:rotate(-1.4deg);box-shadow:7px 7px 0 rgba(18,18,18,.28)}
+.eco-r mark{color:inherit;background:linear-gradient(#FFD23F,#FFD23F) 0 50%/0% 100% no-repeat;transition:background-size .7s cubic-bezier(.6,0,.2,1),color .3s .25s;padding:0 .15em;margin:0 -.15em}
+.eco-r.scritto mark{background-size:100% 100%;color:var(--ink)}
+.eco-r.batte .t{opacity:0}
+.eco-r.batte .t.su{opacity:1}
+.eco-r .t.ult::after{content:"";display:inline-block;width:.55em;height:1.1em;background:#FFD23F;vertical-align:-.2em;margin-left:2px;animation:cursore .8s steps(1) infinite}
+@keyframes cursore{50%{opacity:0}}
 /* il timbro dell'opera aperta: battuto sopra la frase, un attimo dopo */
-.timbro-oa{position:absolute;right:-8px;top:0;border:3px solid var(--ink);padding:4px 10px 3px;color:var(--ink);text-align:center;transform:rotate(-9deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none;animation:batti .45s cubic-bezier(.3,1.6,.5,1) .9s both}
+.timbro-oa{position:absolute;right:-8px;top:0;border:3px solid var(--ink);padding:4px 10px 3px;color:var(--ink);text-align:center;transform:rotate(-9deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none;opacity:0;--batti:batti .45s cubic-bezier(.3,1.6,.5,1) both}
+.eco-b.battuto .timbro-oa{animation:var(--batti)}
 .timbro-oa b{display:block;font:400 clamp(22px,2.3vw,30px)/1 var(--d);letter-spacing:.04em;text-transform:uppercase}
 .timbro-oa small{display:block;font:500 10px/1.3 var(--m);letter-spacing:.02em;margin-top:2px}
 @keyframes batti{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}100%{opacity:.85;transform:rotate(-9deg) scale(1)}}
-@media(prefers-reduced-motion:reduce){.timbro-oa{animation:none}}
+@media(prefers-reduced-motion:reduce){.timbro-oa{animation:none;opacity:.85}.eco-r mark{transition:none}}
 .sticker{text-decoration:none;color:var(--ink);justify-self:end;background:var(--ice);font:400 clamp(24px,3.2vw,40px)/.95 var(--d);text-transform:uppercase;padding:14px 18px;transform:rotate(-5deg);box-shadow:6px 6px 0 var(--ink);max-width:360px;animation:dondola 3.4s ease-in-out infinite}
 .sticker small{display:block;font:500 12px var(--m);text-transform:none;margin-top:8px}
 @keyframes dondola{50%{transform:rotate(-2deg) scale(1.04)}}
@@ -120,9 +128,9 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
   <div class="w">
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
     <div class="sotto">
-      <p>Sviluppatore web full stack. Progetto, sviluppo e mantengo siti, e‑commerce e gestionali: integrazioni e API, tracciamento e analisi dei dati, SEO e GEO, testi e contenuti. Da remoto, da nomade digitale, in italiano, inglese e spagnolo.</p>
+      <p>Sviluppatore web full stack e semiologo. Progetto, sviluppo e mantengo siti, e‑commerce e gestionali: integrazioni e API, tracciamento e analisi dei dati, SEO e GEO, testi e contenuti. Da remoto, da nomade digitale, in italiano, inglese e spagnolo.</p>
       <div class="eco-b"><span class="timbro-oa" aria-hidden="true"><b>Opera aperta</b><small>dal 1962 · in revisione</small></span>
-      <p class="eco-r">Mi sono formato nella scuola di Eco, sull'opera aperta. Ora faccio siti, che sono opere apertissime: i clienti le chiamano «ancora una modifica».</p></div>
+      <p class="eco-r">Mi sono formato nella scuola di Eco, sull'opera aperta. Ora faccio siti, che sono opere apertissime: i clienti le chiamano <mark>«ancora una modifica»</mark>.</p></div>
     </div>
   </div>
 </section>
@@ -247,7 +255,8 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .aperto-sala{overflow:hidden}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
-<div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,carretto,olio,fico,rosa:.8,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
+<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-nonno.webp" alt="" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"></div>
+<div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,rosa:.85,carretto,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
 <section class="indice" aria-labelledby="indice-t">
   <div class="w">
     <div class="testa-i"><h2 id="indice-t"><span class="timbro-t" data-t="Lavori">Lavori</span></h2><span class="nota-a">passaci sopra</span></div>
@@ -404,8 +413,11 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
 .giunto{position:relative;height:0;z-index:6;pointer-events:none}
 /* le comparse: macchine e persone che entrano durante la discesa, a cavallo fra due sezioni, legate allo scorrimento:
    la scia (copie una dopo l'altra, che si ritirano se si risale), le fette (strisce che si ricompongono), il disturbo (rgb) */
+/* le foto dal fondo bianco (le sedie di Bellelli fra gli oggetti in volo): si fondono col fondo */
+img.mul{filter:none!important}
+.scia:has(.mul),.volanti span:has(.mul){mix-blend-mode:multiply}
 .comparsa{position:relative;height:0;z-index:9;pointer-events:none;overflow-x:clip;overflow-y:visible}
-.comparsa .cmp{position:absolute;top:0;width:var(--w);height:auto;opacity:0;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22));transform:translate(var(--x,0%),calc(var(--ty,-45%) + var(--y,0%))) rotate(var(--rr,var(--r)))}
+.comparsa .cmp{position:absolute;top:0;width:var(--w);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22));transform:translate(var(--x,0%),calc(var(--ty,-45%) + var(--y,0%))) rotate(var(--rr,var(--r)))}
 .comparsa.sx .cmp{left:clamp(-24px,-1vw,0px)}
 .comparsa.dx .cmp{right:clamp(-24px,-1vw,0px)}
 .comparsa .testa{pointer-events:auto;transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
@@ -425,7 +437,8 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
 @media(max-width:700px){.giunto img{width:calc(var(--w) * .8);--y:var(--ym,var(--yd,0px))}}
 @media(prefers-reduced-motion:reduce){.giunto img{transition:none}}
 </style>
-<div class="giunto g-nastro" aria-hidden="true"><img src="/manifesto/foto/adesivo-scatola.webp" alt="" style="--x:62%;--yd:18px;--r:-7deg;--w:clamp(100px,11vw,160px)" loading="lazy" draggable="false"></div>
+<div class="comparsa sx" data-effetto="disturbo" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-abbath.webp" alt="" style="--w:clamp(160px,20vw,330px);--r:5deg"></div>
+<div class="giunto g-nastro" aria-hidden="true"></div>
 <section class="pl" id="shop">
   <div class="nastro" aria-hidden="true"><div class="giro" style="--t:26s" data-oggetti="elettrico"></div></div>
   <div class="duo"><div class="testa">
@@ -482,56 +495,10 @@ details li{margin-bottom:8px;font-size:15px;max-width:66ch}
 </section>
 
 <style>
-/* Bellelli: la rivista d'arredamento. Serif, rosa, sedie che esplodono */
-.be-s{background:var(--rosa);position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0}
-.be-s .num{font:500 14px var(--m);text-align:center}
-.palco{position:relative;height:clamp(520px,62vw,760px)}
-.centro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;pointer-events:none}
-.centro h2{font:400 clamp(56px,10vw,150px)/.9 var(--se)}
-.centro h2 i{display:block;font-size:.55em}
-.centro .n{font:italic 400 clamp(90px,17vw,240px)/.8 var(--se);color:var(--red)}
-.centro p{font:500 14px var(--m);margin:8px auto 0;background:var(--rosa);padding:4px 10px;display:inline-block}
-.mobile img{width:100%;height:auto;display:block;filter:drop-shadow(8px 12px 10px rgba(80,20,40,.25))}
-/* le foto di Bellelli hanno il fondo bianco: si fondono col rosa */
-img.mul{filter:none!important}
-.mobile:has(.mul),.scia:has(.mul),.volanti span:has(.mul){mix-blend-mode:multiply}
-.mobile{position:absolute;left:50%;top:50%;width:var(--s,110px);transform:translate(-50%,-50%) scale(.1);opacity:0;z-index:1;cursor:grab}
-.esplode .mobile{animation:esplodi 1.3s cubic-bezier(.15,.9,.25,1.25) var(--ritardo,0s) forwards,galleggia var(--g,4s) ease-in-out calc(1.3s + var(--ritardo,0s)) infinite alternate}
-@keyframes esplodi{to{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1)}}
-@keyframes galleggia{from{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r)) scale(1)}to{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) - 16px)) rotate(calc(var(--r) + 10deg)) scale(1.05)}}
-.be-s .sotto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:820px){.be-s .sotto{grid-template-columns:minmax(0,1fr)}}
-.be-s .riga{font:400 clamp(22px,2.4vw,30px)/1.3 var(--se);max-width:30ch}
-.rimonta{font:400 20px var(--se);font-style:italic;background:var(--ink);color:var(--rosa);border:0;padding:10px 18px;min-height:44px;cursor:pointer;margin-top:14px}
-.be-s .visita{background:var(--red);color:var(--ink)}
 </style>
-<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-revolution.webp" alt="" style="--w:clamp(160px,22vw,360px);--r:7deg"></div>
-<div class="giunto g-zig" style="--prima:var(--paper)" aria-hidden="true"><img src="/manifesto/foto/adesivo-ciabatta.webp" alt="" style="--x:15%;--yd:34px;--ym:-22px;--r:12deg;--w:clamp(120px,14vw,200px)" loading="lazy" draggable="false"></div>
-<section class="be-s" id="bellelli">
-  <div class="num">Lavoro 02 · E-commerce · 2026 →</div>
-  <div class="palco" id="palco-sedie">
-    <div class="centro"><div><h2>Bellelli <i>Linea Ufficio</i></h2><div class="n">392</div><p>prodotti con la loro categoria Google, in tre lingue</p></div></div>
-  </div>
-  <div class="w sotto">
-    <div>
-      <p class="riga">E-commerce di sedie, sgabelli, tavoli e poltrone di design, in italiano, francese e tedesco. Interventi sul tema del negozio e sui dati dei prodotti per Google, preventivati uno per uno.</p>
-      <button class="rimonta" id="rimonta">Rifai esplodere</button>
-    </div>
-    <div>
-      <p class="ruolo">Sviluppatore freelance</p>
-      <details open>
-        <summary>Cosa ho fatto</summary>
-        <ul>
-          <li>Collegamento fra le schede di prodotti affini («Disponibile anche in»), senza modificare il catalogo.</li>
-          <li>Dati strutturati Schema.org/JSON-LD.</li>
-          <li>Revisione della versione mobile e nuovi blocchi di prodotti in home.</li>
-          <li>Google Merchant Center: categoria Google per tutti i 392 prodotti nelle tre lingue, controllo dei dati per le campagne Shopping.</li>
-        </ul>
-      </details>
-      <a class="visita" href="https://www.bellelliufficio.it">Visita il sito ↗</a>
-    </div>
-  </div>
-</section>
+<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-revolution.webp" alt="" style="--w:clamp(160px,22vw,360px);--r:7deg;--ty:-78%"></div>
+<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:-6deg;--ty:-62%"></div>
+<div class="giunto g-zig" style="--prima:var(--paper)" aria-hidden="true"></div>
 
 <style>
 /* Osservatorio: la prima pagina di giornale */
@@ -638,7 +605,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     </div>
   </div>
 </section>
-<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:6deg;--ty:-22%"></div>
 <div class="fascia-v f-bologna" data-verso="-1" data-oggetti="torri,tortellino:.6,portico,mortadella:.8" aria-hidden="true"><div class="scorre"></div></div>
 
 
@@ -682,6 +648,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .slide .visita{background:var(--fg,var(--ink));color:var(--sf,var(--paper))}
 .slide .visita:hover{background:var(--red);color:var(--ink)}
 .scena{position:relative;height:clamp(320px,calc(100vh - 340px),520px)}
+/* Bellelli fra gli altri lavori: le sue sedie esplodono attorno al 392 */
+.s-bellelli{background:var(--rosa);color:var(--ink);--fg:#121212;--sf:#FFC9D6}
+.fx-sedie{position:absolute;inset:0;pointer-events:none}
+.fx-sedie .ogg{position:absolute;left:calc(50% + var(--x));top:calc(50% + var(--y));width:clamp(64px,8.5vw,120px);transform:translate(-50%,-50%) rotate(var(--r));z-index:1}
+.fx-sedie .ogg:has(.mul){mix-blend-mode:multiply}
+.fx-sedie .ogg img{width:100%;height:auto;display:block}
+.slide.attiva .fx-sedie .ogg{animation:sedia-in .9s cubic-bezier(.15,.9,.25,1.25) calc(var(--i) * .05s) both,sedia-g var(--d) ease-in-out 1s infinite alternate}
+@keyframes sedia-in{from{left:50%;top:50%;opacity:0;scale:.2}}
+@keyframes sedia-g{to{transform:translate(-50%,-60%) rotate(calc(var(--r) * -1))}}
+.fx-sedie .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:italic 400 clamp(90px,14vw,200px)/.8 var(--se);color:var(--red)}
+.fx-sedie .n{z-index:2}
+.fx-sedie .n small{display:block;font:500 13px/1.3 var(--m);font-style:normal;color:var(--ink);background:var(--rosa);padding:4px 8px;margin-top:12px;max-width:26ch;justify-self:center}
+@media(prefers-reduced-motion:reduce){.slide.attiva .fx-sedie .ogg{animation:none}}
 .scena img{display:block}
 
 /* 1. 8FLY: il cielo, gli aeromodelli veri sulle loro traiettorie */
@@ -1161,15 +1140,16 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     </div>
     <div>
       <p>Un sito che si attraversa: l'azienda ricostruita in 3D, da visitare anche dal telefono. Serve a un'azienda agricola come a una clinica, a un parrucchiere, a una galleria.</p>
-      <p class="campagna">Ho aranci e ulivi, e facevo olio da tre uliveti diversi: so cosa vuol dire far vedere un'azienda agricola.</p>
-      <div class="azioni"><a class="a1" href="/it/olio">Un esempio: l'uliveto ↗</a><a class="a2" href="#scrivimi">Chiedine una</a></div>
+      <p class="campagna">Ho aranci e ulivi, e facevo olio da tre uliveti diversi: so cosa vuol dire far vedere un'azienda agricola. La visita parte dalla mia campagna; all'uliveto ci si va salendo sul trattore.</p>
+      <div class="azioni"><a class="a1" href="/it/olio">Un esempio: la mia campagna ↗</a><a class="a2" href="#scrivimi">Chiedine una</a></div>
     </div>
   </div>
+  <div class="comparsa sx" data-effetto="sbuca" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-oliva.webp" alt="" style="--w:clamp(150px,19vw,300px);--r:-3deg;--ty:10%"></div>
   <div class="giro-3d" id="giro-3d">
-    <img src="/manifesto/visita/ingresso-giorno.webp" alt="L'ingresso dell'uliveto nella visita 3D, di giorno">
+    <img src="/manifesto/visita/ingresso-giorno.webp" alt="L'ingresso della mia campagna nella visita 3D, di giorno">
     <img class="notte" src="/manifesto/visita/ingresso-notte.webp" alt="" aria-hidden="true">
     <span class="ora-3d" id="ora-3d" aria-hidden="true">Giorno</span>
-    <a class="punto" href="/it/olio"><i></i><span>Entra nell'uliveto ↗</span></a>
+    <a class="punto" href="/it/olio"><i></i><span>Entra nella mia campagna ↗</span></a>
   </div>
   <div class="per" aria-hidden="true"><div class="w">Per <span id="chi">un'azienda agricola</span></div></div>
 </section>
@@ -1255,39 +1235,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   }
 }
 </script>
-<div class="comparsa sx" data-effetto="disturbo" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-abbath.webp" alt="" style="--w:clamp(160px,20vw,330px);--r:5deg"></div>
 <div class="giunto g-zig" style="--prima:#FFD23F" aria-hidden="true"><img src="/manifesto/foto/adesivo-penna.webp" alt="" style="--x:70%;--r:-14deg;--w:clamp(160px,18vw,260px)" loading="lazy" draggable="false"></div>
 <style>
-/* un pezzo del balcone di Palazzo Caruso a Palazzolo Acreide, il più lungo d'Europa: continua fuori dallo schermo */
-.balcone{display:none}
-@media(min-width:1240px){
-  .balcone{display:block;position:absolute;right:0;top:var(--bt,330px);width:var(--bw,260px);z-index:1;pointer-events:none}
-  .balcone .ringhiera{height:44px;background:linear-gradient(#232323,#232323) 0 0/100% 4px no-repeat,repeating-linear-gradient(90deg,#232323 0 3px,#0000 3px 20px)}
-  .balcone .lastra{height:22px;background:linear-gradient(#E6DDCE,#CFC3AE 60%,#9D8F78);box-shadow:0 5px 0 rgba(0,0,0,.14)}
-  .balcone .mensole{display:flex;justify-content:space-around;gap:10px;padding:0 4%;overflow:hidden}
-  .balcone .mensole img{height:clamp(120px,11.5vw,165px);width:auto;transform-origin:50% 0;pointer-events:auto;transition:transform .45s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(4px 6px 0 rgba(0,0,0,.18))}
-  .balcone .mensole img:hover{transform:rotate(-5deg) scale(1.05)}
-}
-.balcone.no{display:none}
-@media(prefers-reduced-motion:reduce){.balcone .mensole img{transition:none}}
 </style>
 <section class="scrivi" id="scrivimi">
-  <div class="balcone" aria-hidden="true"><div class="ringhiera"></div><div class="lastra"></div><div class="mensole"><img src="/manifesto/foto/mascherone-1.webp" alt="" loading="lazy" draggable="false"><img src="/manifesto/foto/mascherone-2.webp" alt="" loading="lazy" draggable="false"><img src="/manifesto/foto/mascherone-3.webp" alt="" loading="lazy" draggable="false"><img src="/manifesto/foto/mascherone-4.webp" alt="" loading="lazy" draggable="false"></div></div>
-<script>
-{
-  const sez = document.getElementById("scrivimi"), b = sez.querySelector(".balcone");
-  const posa = () => {
-    const S = sez.getBoundingClientRect(), w = sez.querySelector(".w");
-    const nota = w.querySelector(".nota-a"), testo = [w.querySelector("p"), w.querySelector("form")];
-    const destra = Math.max(...testo.map(e => e.getBoundingClientRect().right)) + 30;
-    const largo = Math.min(380, S.right - 26 - destra);
-    b.classList.toggle("no", largo < 200);
-    b.style.setProperty("--bt", (nota.getBoundingClientRect().bottom - S.top + 4) + "px");
-    b.style.setProperty("--bw", largo + "px");
-  };
-  addEventListener("resize", posa); addEventListener("load", posa); addEventListener("DOMContentLoaded", posa);
-}
-</script>
   <div class="w">
     <h2><span data-scivola="1"><span class="timbro-t" data-t="Scrivimi">Scrivimi</span></span></h2>
     <span class="nota-a">anche di notte</span>
@@ -1307,7 +1258,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     </div>
   </div>
 </section>
-<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-nonno.webp" alt="" style="--w:clamp(150px,20vw,330px);--r:4deg"></div>
 <div class="fascia-v f-stanza" data-verso="1" data-oggetti="romero" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-perfo" style="--dopo:var(--night)" aria-hidden="true"><img src="/manifesto/foto/adesivo-maniglia.webp" alt="" style="--x:82%;--r:6deg;--w:clamp(120px,13vw,190px)" loading="lazy" draggable="false"></div>
 <a class="porta" href="/it/stanza">
@@ -1331,11 +1281,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @keyframes fluo{to{filter:hue-rotate(360deg)}}
 .f-stanza{background-image:url("/manifesto/foto/motivo-stanza.svg");--m:140px;--alt:clamp(200px,37vh,350px)}
 .f-stanza .scorre img{margin-right:clamp(-76px,-8vh,-40px)}
+.f-sicilia .scorre img{margin-right:clamp(-96px,-9vh,-44px)}
 @media(prefers-reduced-motion:reduce){.f-granada::before{animation:none}}
 </style>
 <script>
 {
-  const DIM = {"arancia":[917,923],"olio":[360,951],"fico":[1332,989],"moro1":[574,938],"moro2":[580,927],"melograno":[868,885],"nacchere":[1362,848],"alhambra":[1648,862],"tortellino":[694,459],"torri":[434,520],"portico":[521,520],"mortadella":[583,431],"romero":[451,520],"paco":[1008,735],"carretto":[925,627],"rosa":[373,324]};
+  const DIM = {"arancia":[917,923],"olio":[360,951],"fico":[1332,989],"moro1":[574,938],"moro2":[580,927],"melograno":[868,885],"nacchere":[1362,848],"alhambra":[1648,862],"tortellino":[694,459],"torri":[434,520],"portico":[521,520],"mortadella":[583,431],"romero":[451,520],"paco":[1008,735],"carretto":[358,292],"rosa":[373,324]};
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const file = [...document.querySelectorAll(".fascia-v")].map(f => {
     const riga = f.querySelector(".scorre");
@@ -1363,7 +1314,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   } else file.forEach(x => { misura(x); x.riga.style.transform = `translateX(${-x.passo}px)`; });
 }
 </script>
-<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India Zeynel Cebeci (CC BY-SA 4.0), teste di moro And92guit (CC BY-SA 4.0), carretto Toni Pecoraro (PD), melograno Rhododendrites (CC BY-SA 4.0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), mascheroni del balcone di Palazzo Caruso a Palazzolo Acreide Effems (CC0), ornamenti dell'indice: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India Zeynel Cebeci (CC BY-SA 4.0), teste di moro And92guit (CC BY-SA 4.0), carretto Toni Pecoraro (PD), melograno Rhododendrites (CC BY-SA 4.0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), mascheroni del balcone di Palazzo Caruso a Palazzolo Acreide Effems (CC0), ornamenti dell'indice: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span></div></div>
+<div class="crediti"><div class="fila"><span>Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India Zeynel Cebeci (CC BY-SA 4.0), teste di moro And92guit (CC BY-SA 4.0), carretto Toni Pecoraro (PD), melograno Rhododendrites (CC BY-SA 4.0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), ornamenti dell'indice: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span><span aria-hidden="true">Crediti foto: oggetti 3D Poly Haven (CC0) · Osservatorio, da Wikimedia Commons: Fabian Melber / Sea-Watch.org (CC BY-SA 4.0), U.S. Naval Forces Europe-Africa (PD), Sara Prestianni (CC BY 2.0), Presidenza della Repubblica, Paul Lovis Wagner / Sea-Watch.org (CC BY-SA 4.0), Weldon Kennedy (CC BY 2.0), Wilfredo Rodríguez (CC0), Sam Saunders (CC BY-SA 2.0), Giudecca (PD) · aeromodelli: Pacific Aviation Museum (CC BY 2.0), Oren Rozen (CC BY-SA 3.0) · console: Evan-Amos (PD) · guanti: Auckland War Memorial Museum (CC BY 4.0) · headshop, da Wikimedia Commons: Bong glas.jpg (CC BY-SA 3.0), Bob yo (PD), Mykyta333 (CC BY-SA 4.0) · placca BTicino: Carnby (CC BY-SA 4.0) · pallone da rugby: SpesBona (CC BY-SA 4.0) · ape: Devcore (CC0) · tergivetro: -stk (CC BY-SA 4.0) · chiavi: Pittigrilli (CC BY-SA 4.0) · adesivi tra le sezioni, da Wikimedia Commons: ArnoldReinhold (CC BY-SA 3.0), Chamaeleon (PD), Zv0486 (CC BY-SA 4.0), 3dnatureguy (PD), August Geyler (CC BY-SA 4.0), Mauro Cateb (CC BY-SA 4.0) · Umberto Eco: Università Reggio Calabria (CC BY-SA 3.0) · fasce, da Wikimedia Commons: arancia Joe Ravi (CC BY-SA 3.0), olio margenauer (CC0), fico d'India Zeynel Cebeci (CC BY-SA 4.0), teste di moro And92guit (CC BY-SA 4.0), carretto Toni Pecoraro (PD), melograno Rhododendrites (CC BY-SA 4.0), nacchere TheMexican (PD), Alhambra Jebulon (CC0), Paco de Lucía Cornel Putan (CC BY 2.0), ornamenti dell'indice: Owen Jones, The Grammar of Ornament (PD), F. S. Meyer, Handbook of Ornament (PD), tortellini Algont (CC BY-SA 3.0), Due Torri Clo5919 (CC BY-SA 4.0), portico Mariaorecchia (CC BY-SA 3.0), mortadella Stefano Brush Parisi (CC BY-SA 4.0), Future Retro Revolution eternal jamzzzz (CC BY 2.0), Korg Electribe MX Ben and Kaz Askins, Ludo, Shoulder-synth (CC BY-SA 3.0), Dimebag Darrell Martyn Goodacre (CC BY 4.0), Abbath Alexei Vitvitskiy (CC BY-SA 3.0) · incisioni: Stradano, Oleum olivarum (Metropolitan Museum, CC0), anonimo, in Flammarion 1888 (PD) · prodotti: siti dei clienti ·</span></div></div>
 
 <script>
 {
@@ -1445,7 +1396,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   });
 
   const LAVORI = [{"id": "shop", "sezione": "sviluppo", "anno": "2024–2026", "motivo": "negozio", "link": ["https://shop.puntoluce.net/", "shop.puntoluce.net"], "titolo": "shop.puntoluce.net", "tipo": "E-commerce · Open2B", "ruolo": "Full stack developer · Punto Luce / EDIF · dipendente", "riga": "E-commerce B2B e B2C di materiale elettrico e termoidraulico su Open2B, in quattro lingue (IT/EN/ES/FR). Ho costruito da zero il tema del negozio e per quasi due anni ne ho curato sviluppo e manutenzione.", "compiti": ["Tema nuovo costruito da zero su Open2B/Scriggo: home, liste e schede prodotto, carrello, area cliente; mobile-first, dark mode, filtri dinamici.", "Checkout in tre fasi e in versione a pagina unica, con regole condizionali fra pagamenti e spedizioni: soglia di spedizione gratuita, paesi extra-UE, fatturazione a privati e aziende; autocompletamento del CAP su 8.000 comuni.", "Oltre 15 applicazioni PHP sulle API di Open2B: feed prodotti per Trovaprezzi e Kelkoo (Italia e Francia), assegnazione automatica di 50.000 clienti ai gruppi fiscali, archiviazione delle ricevute via cron, controllo dei codici fornitore duplicati su 25.000 prodotti, estrazione di 60.000 ordini, descrizioni prodotto generate con l'API di OpenAI.", "Oltre 20 integrazioni REST e webhook: Brevo (decine di migliaia di contatti e 23.550 prodotti sincronizzati, webhook in tempo reale), Feedaty con rich snippet Schema.org, Doofinder, DocFinance, Facebook Graph API, accesso con Google Identity Services.", "Tracciamento con Google Tag Manager: GA4 e-commerce, Meta Pixel, Microsoft UET con enhanced conversions, Clarity; Cookiebot e Consent Mode v2 per la conformità al GDPR.", "Validazione della partita IVA (Cerved e VIES) in 28 paesi dell'Unione Europea.", "Prestazioni e accessibilità: LCP da 12 a 4 secondi, TBT ridotto del 40%, CSS da 15.000 a 10.000 righe; audit di accessibilità con WAVE e axe."], "strumenti": "Open2B/Scriggo · PHP · JavaScript · HTML/CSS · API REST e webhook · Google Tag Manager · GA4"}, {"id": "bellelli", "sezione": "sviluppo", "anno": "2026 →", "motivo": "negozio", "link": ["https://www.bellelliufficio.it", "bellelliufficio.it"], "titolo": "Bellelli Linea Ufficio", "tipo": "E-commerce · Open2B", "ruolo": "Sviluppatore Open2B · freelance", "riga": "E-commerce di sedie, sgabelli, tavoli e poltrone di design su Open2B, in italiano, francese e tedesco. Interventi sul tema del negozio e sui dati dei prodotti per Google, preventivati uno per uno.", "compiti": ["Collegamento fra le schede di prodotti affini («Disponibile anche in»), senza modificare il catalogo.", "Dati strutturati Schema.org/JSON-LD.", "Revisione della versione mobile e nuovi blocchi di prodotti in home.", "Google Merchant Center: categoria Google per tutti i 392 prodotti nelle tre lingue, controllo dei dati inviati per le campagne Shopping."], "strumenti": "Open2B/Scriggo · HTML/CSS · JavaScript · JSON-LD · Google Merchant Center · Google Ads"}, {"id": "8fly", "sezione": "sviluppo", "anno": "2026 →", "motivo": "negozio", "link": ["https://www.8fly.it", "8fly.it"], "titolo": "8FLY", "tipo": "E-commerce · Open2B", "ruolo": "Sviluppatore Open2B, SEO e GEO · freelance", "riga": "Negozio di aeromodellismo di Corciano, distributore esclusivo T-ONE Models e in Italia delle turbine KingTech: circa 1.300 prodotti in oltre 200 reparti, su un Open2B del 2018. Prima i dati, poi la vetrina, poi la grafica: il template si tocca per ultimo.", "compiti": ["Prodotti disponibili in vista: 660 schede spostate con un'importazione Excel (prima un prodotto, poi il file intero, poi il controllo a campione) e 129 reparti passati dall'ordine alfabetico a quello per posizione. In cima i prodotti di punta, poi quelli spedibili subito.", "SEO e GEO: titoli, descrizioni e testi di Home e 16 reparti, in italiano e inglese, scritti sui dati (suggerimenti di Google, Trends, concorrenti, marche del reparto) e dentro i 60 e 160 caratteri.", "Dati strutturati JSON-LD: Product nella scheda prodotto, OnlineStore nella Home; test dei risultati avanzati di Google superato, controlli su sitemap, canonical, hreflang e robots.txt.", "Rinnovo grafico, in corso: prima di toccare il template, l'anteprima del nuovo design sulle pagine vere, nel browser, e tavole prima/dopo da computer e da telefono. Il cliente ha scelto la proposta che cambiava la struttura; quella solo cosmetica è rimasta sulla carta.", "Testata con ricerca grande e menu «Tutti i reparti» a più colonne, pagine a tutta larghezza, categorie a griglia 4/3/2 colonne, scheda prodotto con disponibilità letta dal magazzino e carrello fisso da telefono. Dopo la pubblicazione, collaudo su computer, tablet e telefono, checkout compreso, senza ordini veri."], "strumenti": "Open2B (template 2018) · HTML · CSS · JavaScript · JSON-LD · importazione Excel · Google Search: suggerimenti, Trends, test dei risultati avanzati"}, {"id": "sanires", "sezione": "sviluppo", "anno": "2026", "motivo": "negozio", "link": ["https://www.sanires.com", "sanires.com"], "titolo": "Sanires", "tipo": "E-commerce · Open2B", "ruolo": "Sviluppatore Open2B · freelance", "riga": "E-commerce di guanti monouso e prodotti per l'igiene professionale su Open2B. Dopo una ricognizione del negozio, interventi su SEO tecnica, velocità, accessibilità e grafica.", "compiti": ["SEO tecnica: titoli, sintassi, dati strutturati e metadati.", "Testi per Google delle pagine del negozio.", "Velocità e accessibilità.", "Rinnovo grafico sul layout esistente, con anteprima prima della pubblicazione.", "Privacy e cookie con iubenda."], "strumenti": "Open2B/Scriggo · HTML/CSS · JavaScript · Schema.org · iubenda · Lighthouse"}, {"id": "ghigomiranda", "sezione": "sviluppo", "anno": "2026 →", "motivo": "negozio", "link": ["https://www.ghigomiranda.it", "ghigomiranda.it"], "titolo": "Ghigo Miranda", "tipo": "E-commerce · WordPress", "ruolo": "Sviluppatore web · freelance", "riga": "Negozio online di un'azienda agricola piemontese, prodotti a base di miele. Google Shopping, restyling del sito e versione per telefono e tablet.", "compiti": ["Feed per Google Shopping corretto e prodotti bloccati riportati all'approvazione nel Merchant Center.", "Restyling del sito: allineamenti, caratteri, adattamento a telefono e tablet.", "Velocità del sito da mobile.", "Tariffe di spedizione legate alla provincia di consegna."], "strumenti": "WordPress · PHP · CSS · Google Merchant Center · Lighthouse"}, {"id": "osservatorio", "sezione": "sviluppo", "anno": "2026", "motivo": "dati", "link": ["https://osservatorioaccoglienza.org", "osservatorioaccoglienza.org"], "titolo": "Osservatorio Accoglienza", "tipo": "Dati pubblici · open source", "ruolo": "Progetto personale · ideato e sviluppato da me · open source", "riga": "Da educatore con i minori stranieri non accompagnati ho visto che l'integrazione riesce o fallisce soprattutto per come la gestiscono le strutture. Le cause stanno lì; guardare solo i sintomi, cioè microcriminalità e marginalità, nutre l'estremismo invece di migliorare l'accoglienza.", "compiti": ["Pipeline Python su 18.058 contratti dal 2015 al 2025, da tre dataset ANAC uniti per codice CIG.", "Filtro su codici CPV e testo per isolare l'accoglienza, corretto con la segnalazione di un'operatrice del settore.", "Parser pdfplumber per circa 90 report ministeriali sui minori stranieri non accompagnati.", "Una mia tesi smentita dai dati: nel 2024 gli affidamenti diretti sembravano esplodere, ma da quell'anno ANAC registra anche i contratti sotto i 40.000 euro, quasi tutti diretti. Il sito mostra le due serie, con e senza quei contratti.", "Sito statico Next.js di 116 pagine, LCP da 11 a 1 secondo; aggiornamento mensile guidato da GitHub Actions."], "strumenti": "Python · pdfplumber · Next.js 16 · React 19 · TypeScript · GitHub Actions · Vercel"}, {"id": "livellozero", "sezione": "sviluppo", "anno": "2026 →", "motivo": "editoriale", "link": ["https://livellozero.games", "livellozero.games"], "titolo": "Livello Zero", "tipo": "Sito editoriale · CMS su misura", "ruolo": "Full stack developer · freelance", "riga": "Sito editoriale sui videogiochi, sviluppato da zero, con un gestionale su misura con cui il committente pubblica da solo.", "compiti": ["Sviluppo da zero in Next.js (App Router) e TypeScript, pubblicazione su Vercel.", "Gestionale su misura: il committente scrive e pubblica gli articoli, carica le immagini e gestisce le sezioni senza competenze tecniche.", "Sito pubblico e pannello di amministrazione separati.", "Manutenzione continuativa con canone annuale dopo la consegna."], "strumenti": "Next.js · TypeScript · Vercel"}, {"id": "futuraauthor", "sezione": "sviluppo", "anno": "2026 →", "motivo": "sito", "link": ["https://www.auctorank.it", "auctorank.it"], "titolo": "AuctoRank", "tipo": "Piattaforma · agenti AI", "ruolo": "Sviluppo web, strategia editoriale e prompt engineering · con un collega", "riga": "Piattaforma che produce e pubblica contenuti pensati per la ricerca su Google e sui motori generativi, scritti da agenti AI e rivisti da persone. Progetto in proprio, sviluppato con un collega, ora online.", "compiti": ["Sviluppo del sito in Next.js e Tailwind.", "Prompt per gli agenti editoriali e regole di scrittura, con la semiotica come strumento di lavoro.", "Audit della pipeline di generazione dei contenuti: la correzione giusta stava nel codice, non nel prompt.", "Analisi di Search Console e pianificazione editoriale.", "Posizionamento e copy istituzionale."], "strumenti": "Next.js · TypeScript · Tailwind CSS · Neon · Vercel · Google Search Console"}, {"id": "ndnluxury", "sezione": "sviluppo", "anno": "2026", "motivo": "sito", "link": ["https://www.ndnluxury.com", "ndnluxury.com"], "titolo": "NDN Luxury", "tipo": "Sito aziendale · SEO e accessibilità", "ruolo": "Sviluppatore web, linea editoriale, SEO e GEO · freelance", "riga": "Sito Next.js di un'azienda di pavimenti in resina e microcemento dell'Alto Milanese. SEO tecnica, dati strutturati, accessibilità e blog: Lighthouse da 96 a 100 sull'accessibilità e da 92 a 100 sulla SEO.", "compiti": ["Search Console: separate dal traffico reale le ricerche di un concorrente dal nome quasi uguale; CTR effettivo intorno al 5% invece del 3,2% apparente.", "Dati strutturati JSON-LD allineati tra le pagine: area servita, catalogo dei servizi, FAQ.", "Articoli correlati scelti con un punteggio di pertinenza invece che per data, validi anche per gli articoli futuri.", "Accessibilità: pulsanti veri al posto di div e link senza destinazione; il rosa più vicino all'originale che supera la soglia di contrasto WCAG.", "Linea editoriale, testi delle pagine di servizio e del blog; monitoraggio su Search Console e DataForSEO."], "strumenti": "Next.js · TypeScript · Tailwind CSS · JSON-LD · Vercel · Google Search Console · DataForSEO · Lighthouse"}, {"id": "esh", "sezione": "sviluppo", "anno": "2026", "motivo": "sito", "link": ["https://www.eshousing.com", "eshousing.com"], "titolo": "ESH – Erasmus Student Housing", "tipo": "Piattaforma web · sviluppo e SEO multilingue", "ruolo": "Sviluppatore, linea editoriale, SEO e GEO · freelance", "riga": "Piattaforma europea di alloggi per studenti in mobilità, con host verificati in 26 città. Sviluppo sul codice Next.js e coordinamento del blog in tre lingue: articoli generati con l'AI, verificati e corretti a mano.", "compiti": ["Nuove pagine e funzionalità sul codice Next.js; manutenzione dell'infrastruttura (Vercel, Neon, Resend).", "Verifica di ogni dato citato sulla fonte primaria: corretti segni invertiti, attribuzioni sbagliate, atenei sdoppiati, linee della metro inesatte.", "Controllo di cannibalizzazione dei piani editoriali sull'archivio pubblicato, prima della scrittura.", "Revisione delle versioni spagnola e inglese, con la terminologia fiscale e contrattuale italiana resa per un pubblico internazionale.", "Linea editoriale del blog e testi delle pagine di servizio, in tre lingue.", "SEO e GEO, seguite su Search Console e DataForSEO; piani per città sui dati reali."], "strumenti": "Next.js · TypeScript · Prisma · PostgreSQL (Neon) · Vercel · Stripe · Google Search Console · DataForSEO"}, {"id": "beautybroker", "sezione": "sviluppo", "anno": "2025–2026", "motivo": "app", "link": ["https://www.beautybrokerworld.com", "beautybrokerworld.com"], "titolo": "Beauty Broker World", "tipo": "Software · sviluppo e test", "ruolo": "Sviluppo e QA · team distribuito", "riga": "Sviluppo e test da utente della piattaforma prima del lancio, sui flussi più delicati.", "compiti": ["Oltre 22 scenari di test end-to-end sui flussi critici: OTP, inviti, IBAN, referral, checkout, account.", "Issue su GitHub con la riproduzione degli errori lato server: 502, 409, inviti duplicati che fallivano senza avvisare.", "Regression test dopo ogni correzione.", "Lavoro in un team distribuito fra Italia, Brasile e Stati Uniti, con branch, pull request e code review."], "strumenti": "GitHub · test end-to-end · regression testing"}, {"id": "allstudios", "sezione": "sviluppo", "anno": "2026", "motivo": "app", "link": ["https://www.allstudia.com", "allstudia.com"], "titolo": "ALLSTUDIA", "tipo": "Piattaforma web · sviluppo, copy e naming", "ruolo": "Sviluppo full-stack, copy e naming · con il CTO della società", "riga": "Piattaforma di GOAT YOU S.R.L. per produrre contenuti con l'AI nel browser: un drive condiviso e un canvas a nodi. Ho riscritto il sito, dato un nome alle cose, costruito il marketplace dei progetti e portato nel nodo delle immagini i modelli di OpenAI.", "compiti": ["Integrazione dei modelli OpenAI GPT Image 2.6 (Flare e Sunburst) nel nodo di generazione immagini: opzioni base e avanzate, GIF, modifica di immagini.", "Costi misurati a token con prove reali sulle API, da cui la tabella dei crediti; prezzi di vendita gestiti dall'admin in una dashboard con costo e margine per voce, prezzo esatto in crediti per l'utente. Nessuna migrazione del database, test di non regressione su Gemini.", "Marketplace dei progetti: schema del database e migrazioni, pubblicazione, revisione admin, acquisto con crediti prenotati e restituiti se la consegna fallisce, policy versionata, sette email transazionali, limite di annunci, test end-to-end dei casi limite.", "Media caricati da Cloudflare R2 con un'unica chiamata e cache sul client; correzione di un 403 sulle miniature del Drive; nuove regole dei piani (ricarichi, storage, limiti dei team); pulizia della dashboard Ambassador.", "Profilo di business e schema del sito decisi con il CTO; riscrittura in inglese delle nove pagine, nuova home («The problem, and the answer», «Four steps, one canvas») e reskin con il tema del brand.", "Vocabolario preso dallo studio di produzione cinematografica al posto dei termini da gaming (party, guild, drive), scartati i nomi già occupati («Crew» per CrewAI, «Backlot»); «Guild» diventa «Company» nell'interfaccia senza toccare database e route."], "strumenti": "Next.js 16 · TypeScript · Prisma · PostgreSQL (Neon) · Inngest · Cloudflare R2 · Stripe · OpenAI API · Gemini API"}, {"id": "violenza", "sezione": "sviluppo", "anno": "2026", "motivo": "dati", "link": ["https://violenzacontrogliuomini.org", "violenzacontrogliuomini.org"], "titolo": "Violenza contro gli uomini", "tipo": "Dati pubblici · progetto personale", "ruolo": "Progetto personale · ideato, progettato e sviluppato da me", "riga": "Osservatorio sulla violenza subita dagli uomini in Italia, che oggi nessuno misura in modo sistematico: dati pubblici verificati e il loro contesto, una guida per chi la subisce o è accusato, i servizi di aiuto. Non commerciale.", "compiti": ["Tavola ISTAT SDI-SSD 2014-2024, confini ISTAT delle regioni e un CSV dei servizi compilato a mano, versionati nel repository; tre script Python con la sola libreria standard li trasformano in JSON (l'xlsx letto con zipfile e XML, lo shapefile semplificato in percorsi SVG).", "Lo script dei servizi gira prima di ogni build e la ferma se manca un campo obbligatorio, una fonte https o una data di verifica valida; avvisa se un servizio non è stato riverificato da oltre sei mesi. Due workflow GitHub Actions aprono una issue ogni tre mesi per i servizi e una volta l'anno per la nuova tavola ISTAT.", "Scene 3D su canvas 2D con la proiezione isometrica calcolata a mano, senza librerie, sempre accanto al valore esatto; su mobile e con prefers-reduced-motion restano ferme.", "Mappa regionale e serie storica 2014-2024 in SVG scritto a mano, con linea temporale; contenuti lunghi a schede su mobile e a slider su desktop, sempre presenti nell'HTML.", "Colonna d'aiuto fissa su ogni pagina (112, linee di ascolto, indice), barra in basso su mobile, pulsante «Esci subito». Nessun cookie, nessun tracciamento; tema chiaro e scuro senza lampo al caricamento.", "Ogni cifra con fonte, anno e metodologia; dove il dato manca si scrive «n.d.», mai 0. Dati scaricabili in CSV, JSON-LD Dataset, accessibilità Lighthouse 100."], "strumenti": "Python · Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · GitHub Actions · Vercel"}, {"id": "jointoyou", "sezione": "editoria", "anno": "", "motivo": "editoriale", "link": ["https://jointoyou.it", "jointoyou.it"], "titolo": "jointoyou.it", "tipo": "Blog WordPress · contenuti · dati", "ruolo": "Web developer e contenuti · freelance", "riga": "Il blog di jointoyou.it, creato da zero su WordPress.", "compiti": ["Creazione del blog da zero su WordPress.", "Scrittura degli articoli.", "Caricamento e pulizia dei dati."], "strumenti": "WordPress"}, {"id": "blog", "sezione": "editoria", "anno": "2024–2026", "motivo": "editoriale", "link": ["https://www.puntoluce.net/comefare/", "puntoluce.net/comefare"], "titolo": "Come fare — Punto Luce", "tipo": "Blog · WordPress · SEO e GEO", "ruolo": "Sviluppo, linea editoriale e SEO · Punto Luce / EDIF · dipendente", "riga": "Il blog tecnico di Punto Luce: costruito su WordPress, con la linea editoriale, i testi, la SEO e la GEO.", "compiti": ["Linea editoriale e piano degli articoli.", "SEO e GEO, seguite su Search Console e DataForSEO.", "Impaginazione degli articoli.", "Indice dei contenuti con scorrimento alla sezione.", "Collegamento fra blog e negozio: gli articoli richiamati nelle pagine dello shop."], "strumenti": "WordPress · Google Search Console · DataForSEO"}, {"id": "copystudio", "sezione": "editoria", "anno": "2023–2024", "motivo": "testo", "link": ["https://www.copystudio.it", "copystudio.it"], "titolo": "Copystudio", "tipo": "Copywriting · brand", "ruolo": "Copywriter · brand identity", "riga": "Testi e identità di marca per i siti dei clienti dell'agenzia.", "compiti": ["Copy e identità di marca per siti aziendali, anche di realtà con appalti pubblici in ambito sanitario.", "Interviste con i committenti per definire tono di voce, pubblico e posizionamento prima della scrittura."], "strumenti": ""}, {"id": "hetaweb", "sezione": "editoria", "anno": "2023", "motivo": "testo", "link": ["https://hetaweb.it", "hetaweb.it"], "titolo": "Hetaweb", "tipo": "SEO · editoria", "ruolo": "Web Content Manager · Lucca", "riga": "Gestione editoriale e SEO dei blog dei clienti dell'agenzia, tutti su WordPress.", "compiti": ["Gestione editoriale dei blog di oltre 30 clienti su WordPress: cliniche, parrucchieri, gioiellerie, studi legali, consulenti fiscali ed economici, e la Nazionale Italiana Rugby.", "Scrittura e ottimizzazione SEO degli articoli: titolo, attacco, H2, meta description.", "Verifica on-page di meta tag e intestazioni con META SEO inspector.", "Analisi delle prestazioni su Google Search Console."], "strumenti": "WordPress, META SEO inspector, Google Search Console"}];
-  const IN_EVIDENZA = ["shop", "bellelli", "osservatorio"];
+  const IN_EVIDENZA = ["shop", "osservatorio"];
   const CON_SCHERMATA = ["bellelli", "8fly", "sanires", "ghigomiranda", "osservatorio", "violenza", "livellozero", "ndnluxury", "esh", "beautybroker", "allstudios", "jointoyou", "copystudio", "hetaweb", "shop", "blog", "futuraauthor"];
 
   // l'indice: tutti i titoli, con la schermata che segue il mouse
@@ -1508,6 +1459,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const evidenzia = t => { let k = 0; let s = esc(t); parolaChiave.forEach(p => { s = s.replace(p, m => `<mark style="--i:${k++}">${m}</mark>`); }); return s; };
 
   const SCENE = {
+    bellelli: l => ({
+      sfondo: "",
+      scena: `<div class="fx-sedie" aria-hidden="true">${sedie.slice(0, 10).map((x, k) => { const a = k / 10 * Math.PI * 2 + .3; return `<span class="ogg" style="--x:${(Math.cos(a) * 38).toFixed(1)}%;--y:${(Math.sin(a) * 34).toFixed(1)}%;--r:${rnd(-30, 30).toFixed(0)}deg;--d:${rnd(3.5, 6).toFixed(1)}s;--i:${k}">${x}</span>`; }).join("")}<div class="n">392<small>prodotti con la loro categoria Google, in tre lingue</small></div></div>`,
+    }),
     "8fly": l => ({ sfondo: cielo8(), scena: `<span class="turbina-8" aria-hidden="true"><span class="calore"></span><img src="/manifesto/clienti/8fly-turbina.webp" alt=""><span class="giri"></span><span class="etichetta-t">KingTech K-45G4</span></span>` }),
     sanires: l => ({
       sfondo: `<div class="bolle" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i style="--x:${rnd(2, 96).toFixed(0)}%;--s:${rnd(18, 64).toFixed(0)}px;--d:${rnd(9, 18).toFixed(1)}s;--rit:-${rnd(0, 18).toFixed(1)}s"></i>`).join("")}</div>`,
@@ -1600,7 +1555,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         <img class="pallone" src="/manifesto/foto/pallone.webp" alt="" aria-hidden="true"></div>` };
     },
   };
-  const CLASSE = { "8fly": "s-8fly", sanires: "s-sanires", ghigomiranda: "s-ghigo", livellozero: "s-livello", futuraauthor: "s-auctorank", ndnluxury: "s-ndn", esh: "s-esh", beautybroker: "s-beauty", allstudios: "s-allstudia", violenza: "s-violenza", jointoyou: "s-jty", blog: "s-blog", copystudio: "s-copy", hetaweb: "s-heta" };
+  const CLASSE = { bellelli: "s-bellelli", "8fly": "s-8fly", sanires: "s-sanires", ghigomiranda: "s-ghigo", livellozero: "s-livello", futuraauthor: "s-auctorank", ndnluxury: "s-ndn", esh: "s-esh", beautybroker: "s-beauty", allstudios: "s-allstudia", violenza: "s-violenza", jointoyou: "s-jty", blog: "s-blog", copystudio: "s-copy", hetaweb: "s-heta" };
 
   const giostra = document.getElementById("giostra");
   const binario = document.getElementById("binario");
@@ -2127,27 +2082,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const scala = stretto ? [1, 1.9, 1, .9, .75] : [1, 2.1, 1.2, 1, .8];
   document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${typeof posti[i][1] === "number" ? posti[i][1] + "%" : posti[i][1]};--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
 
-  // l'esplosione delle sedie
-  const palco = document.getElementById("palco-sedie");
-  const largo = () => palco.clientWidth, alto = () => palco.clientHeight;
-  const monta = () => {
-    palco.querySelectorAll(".mobile").forEach(n => n.remove());
-    const W = largo(), H = alto(), N = W < 600 ? 16 : 32;
-    let html = "";
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2 + Math.random() * .4;
-      const rx = W * (0.30 + Math.random() * 0.16), ry = H * (0.28 + Math.random() * 0.16);
-      const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
-      const s = (W < 600 ? 64 : 96) + Math.random() * (W < 600 ? 40 : 80);
-      html += `<span class="mobile" style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--r:${(Math.random() * 70 - 35).toFixed(0)}deg;--s:${s.toFixed(0)}px;--ritardo:${(i * 0.04).toFixed(2)}s;--g:${(3 + Math.random() * 3).toFixed(1)}s">${sedie[i % sedie.length]}</span>`;
-    }
-    palco.insertAdjacentHTML("beforeend", html);
-  };
-  monta();
-  const boom = () => { palco.classList.remove("esplode"); void palco.offsetWidth; palco.classList.add("esplode"); };
-  if (fermo) palco.classList.add("esplode");
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !palco.classList.contains("esplode")) boom(); }), { threshold: .35 }).observe(palco);
-  document.getElementById("rimonta").addEventListener("click", () => { monta(); boom(); });
 
   // il titolo scivola in versi opposti mentre si scorre
   const righe = [...document.querySelectorAll(".cover [data-scivola]")];
@@ -2401,6 +2335,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
           q.style.setProperty("--y", "0%");
         });
         testa.style.opacity = fatto ? 1 : 0; testa.style.setProperty("--x", "0%");
+      } else if (eff === "sbuca") {
+        testa.style.opacity = p > 0.02 ? 1 : 0;
+        testa.style.setProperty("--x", (dir * (1 - p) * 100).toFixed(2) + "%");
+        testa.style.setProperty("--y", "0%");
+        testa.style.setProperty("--rr", "var(--r)");
       } else {
         // il disturbo: entra di lato tremando, con i canali rosso e azzurro staccati; a posto, pulito
         const u = 1 - p, j = u > 0 ? (Math.random() - 0.5) * u * 24 : 0;
@@ -2415,6 +2354,33 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   addEventListener("scroll", () => { if (!attesa) attesa = requestAnimationFrame(aggiorna); }, { passive: true });
   addEventListener("resize", aggiorna);
   aggiorna();
+})();
+
+// la riga su Eco si batte a macchina, una lettera alla volta; finita, l'evidenziatore e il timbro
+(() => {
+  const p = document.querySelector(".cover .eco-r"), box = p && p.closest(".eco-b");
+  if (!p) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { p.classList.add("scritto"); box.classList.add("battuto"); return; }
+  p.setAttribute("aria-label", p.textContent.trim());
+  const lettere = [];
+  const spezza = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      for (const ch of c.textContent) { const t = document.createElement("span"); t.className = "t"; t.setAttribute("aria-hidden", "true"); t.textContent = ch; f.appendChild(t); lettere.push(t); }
+      c.replaceWith(f);
+    } else spezza(c);
+  });
+  spezza(p);
+  p.classList.add("batte");
+  let i = 0;
+  const batti = () => {
+    if (i) lettere[i - 1].classList.remove("ult");
+    if (i < lettere.length) {
+      const t = lettere[i++]; t.classList.add("su", "ult");
+      setTimeout(batti, /[.,:;»]/.test(t.textContent) ? 220 : 22 + Math.random() * 34);
+    } else { p.classList.add("scritto"); setTimeout(() => box.classList.add("battuto"), 650); }
+  };
+  setTimeout(batti, 800);
 })();
 </script>
 </body>
