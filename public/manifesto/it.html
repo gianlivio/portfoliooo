@@ -20,9 +20,39 @@
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gianlivioiemolo.com/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=VT323&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Stencil+Display:wght@700;900&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- i caratteri sono serviti dal sito (public/manifesto/font, latino e latino esteso da Fontsource): niente richieste a Google che bloccano la prima pittura -->
+<link rel="preload" href="/manifesto/font/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/manifesto/font/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/manifesto/font/archivo-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/manifesto/font/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/archivo-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/archivo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url(/manifesto/font/archivo-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url(/manifesto/font/archivo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:800;font-display:swap;src:url(/manifesto/font/archivo-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:800;font-display:swap;src:url(/manifesto/font/archivo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/manifesto/font/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/manifesto/font/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:700;font-display:swap;src:url(/manifesto/font/big-shoulders-stencil-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:700;font-display:swap;src:url(/manifesto/font/big-shoulders-stencil-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:900;font-display:swap;src:url(/manifesto/font/big-shoulders-stencil-display-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Big Shoulders Stencil Display';font-style:normal;font-weight:900;font-display:swap;src:url(/manifesto/font/big-shoulders-stencil-display-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/instrument-serif-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/instrument-serif-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/manifesto/font/instrument-serif-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/manifesto/font/instrument-serif-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/newsreader-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/manifesto/font/newsreader-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:700;font-display:swap;src:url(/manifesto/font/newsreader-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:700;font-display:swap;src:url(/manifesto/font/newsreader-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(/manifesto/font/newsreader-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(/manifesto/font/newsreader-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{--ice:#9FEAFF;--red:#FF3B1F;--night:#0B0E2A;--paper:#F1ECE0;--ink:#121212;--olive:#6E7A1E;--giallo:#FFD23F;--rosa:#FFC9D6;--d:'Anton',Impact,'Arial Narrow',sans-serif;--s:'Archivo',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;--st:'Big Shoulders Stencil Display','Anton',sans-serif;--se:'Instrument Serif',Georgia,serif;--gi:'Newsreader',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -41,6 +71,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </head>
 <body>
 <script>if (new URLSearchParams(location.search).has("vetrina")) { document.documentElement.classList.add("in-vetrina"); addEventListener("click", e => { const a = e.target.closest("a[href]"); if (a && !a.getAttribute("href").startsWith("#")) { e.preventDefault(); top.location.href = a.href; } }, true); }</script>
+<script>const PICCOLE = new Set(["/manifesto/clienti/ghigo-miele.webp", "/manifesto/foto/ape.webp", "/manifesto/foto/chiavi.webp", "/manifesto/foto/comparsa-abbath.webp", "/manifesto/foto/comparsa-libri.webp", "/manifesto/foto/comparsa-nonno.webp", "/manifesto/foto/comparsa-oliva.webp", "/manifesto/foto/drain_cleaner.webp", "/manifesto/foto/fila-alhambra.webp", "/manifesto/foto/fila-arancia.webp", "/manifesto/foto/fila-estrella.webp", "/manifesto/foto/fila-fico.webp", "/manifesto/foto/fila-marconi.webp", "/manifesto/foto/fila-melograno.webp", "/manifesto/foto/fila-moro1.webp", "/manifesto/foto/fila-moro2.webp", "/manifesto/foto/fila-mortadella.webp", "/manifesto/foto/fila-olio.webp", "/manifesto/foto/fila-paco.webp", "/manifesto/foto/fila-tiziana.webp", "/manifesto/foto/fila-tortellino.webp", "/manifesto/foto/fila-tostada.webp", "/manifesto/foto/fila-wanna.webp", "/manifesto/foto/fila-willi.webp", "/manifesto/foto/guanti-nitrile.webp", "/manifesto/foto/incisione-olio.webp", "/manifesto/foto/industrial_wall_lamp.webp", "/manifesto/foto/lightbulb_led.webp", "/manifesto/foto/pallone.webp", "/manifesto/foto/pull_chain_light_socket.webp", "/manifesto/foto/retro_multimeter.webp", "/manifesto/foto/scandinavian_masonry_heater.webp", "/manifesto/giochi/gba.webp", "/manifesto/giochi/logo-lz.webp", "/manifesto/giochi/nes-pad.webp", "/manifesto/giochi/sega-pad.webp", "/manifesto/lavori/livellozero.webp", "/manifesto/scacchi/cavallo-bianco.webp", "/manifesto/scacchi/cavallo-nero.webp", "/manifesto/scacchi/pedone-bianco.webp", "/manifesto/scacchi/pedone-nero.webp", "/manifesto/scacchi/re-bianco.webp", "/manifesto/scacchi/re-nero.webp", "/manifesto/scacchi/regina-bianco.webp", "/manifesto/scacchi/torre-nero.webp"]), piccola = p => PICCOLE.has(p) && matchMedia("(max-width:480px)").matches ? p.replace(/\.webp$/, "-m.webp") : p;</script>
 
 <style>
 .top{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--paper);font:500 14px var(--m)}
@@ -247,9 +278,9 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .aperto-sala{overflow:hidden}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
-<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img src="/manifesto/foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
+<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img width="781" height="1220" srcset="/manifesto/foto/comparsa-nonno-m.webp 585w, /manifesto/foto/comparsa-nonno.webp 781w" sizes="(max-width:480px) 195px, 781px" src="/manifesto/foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
 <div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,rosa:.85,carretto,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
-<div class="comparsa dx" data-effetto="materia" data-corsa=".45" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-liotru.webp" alt="" style="--w:clamp(150px,19vw,310px);--r:0deg;--ty:-100%;right:clamp(8px,6vw,110px)"></div>
+<div class="comparsa dx" data-effetto="materia" data-corsa=".45" aria-hidden="true"><img width="381" height="417" class="cmp testa" src="/manifesto/foto/comparsa-liotru.webp" alt="" style="--w:clamp(150px,19vw,310px);--r:0deg;--ty:-100%;right:clamp(8px,6vw,110px)"></div>
 <svg class="vh" aria-hidden="true"><filter id="materia" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7"/><feComponentTransfer result="soglia"><feFuncA id="materia-a" type="linear" slope="10" intercept="-7.5"/></feComponentTransfer><feComposite in="SourceGraphic" in2="soglia" operator="in"/></filter></svg>
 <section class="indice" aria-labelledby="indice-t">
   <div class="w">
@@ -509,10 +540,10 @@ img.mul{filter:none!important}
     <div class="finestra-pl" id="finestra-pl">
       <div class="barra-pl"><i></i><i></i><i></i><span id="url-pl">shop.puntoluce.net</span><button type="button" class="tema-pl" id="tema-pl" aria-pressed="false" aria-label="Modalità notte" title="Giorno o notte: la modalità scura del tema"><b class="sole" aria-hidden="true">☀</b><b class="luna" aria-hidden="true">☾</b></button></div>
       <div class="schermo-pl" id="schermo-pl" role="img" aria-label="Il negozio shop.puntoluce.net: home, categoria, scheda prodotto, e com'era nel 2022">
-        <div class="pagina-pl attiva" data-p="home" data-url="shop.puntoluce.net"><img class="g" src="/manifesto/lavori/pl-home-giorno.webp" alt=""><img class="n" src="/manifesto/lavori/pl-home-notte.webp" alt="" loading="lazy"></div>
-        <div class="pagina-pl" data-p="categoria" data-url="shop.puntoluce.net/en/Led-strip-profiles-and-accessories"><img class="g" src="/manifesto/lavori/pl-categoria-giorno.webp" alt="" loading="lazy"><img class="n" src="/manifesto/lavori/pl-categoria-notte.webp" alt="" loading="lazy"></div>
-        <div class="pagina-pl" data-p="prodotto" data-url="shop.puntoluce.net/en/4BOX-4B-KM-P40-USB-LivingNow-Sand-P40-USB-3-0-socket"><img class="g" src="/manifesto/lavori/pl-prodotto-giorno.webp" alt="" loading="lazy"><img class="n" src="/manifesto/lavori/pl-prodotto-notte.webp" alt="" loading="lazy"></div>
-        <div class="pagina-pl" data-p="2022" data-url="shop.puntoluce.net · agosto 2022"><img class="g" src="/manifesto/lavori/pl-home-2022.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl attiva" data-p="home" data-url="shop.puntoluce.net"><img width="960" height="1666" class="g" src="/manifesto/lavori/pl-home-giorno.webp" alt=""><img width="960" height="1666" class="n" src="/manifesto/lavori/pl-home-notte.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl" data-p="categoria" data-url="shop.puntoluce.net/en/Led-strip-profiles-and-accessories"><img width="960" height="1018" class="g" src="/manifesto/lavori/pl-categoria-giorno.webp" alt="" loading="lazy"><img width="960" height="1018" class="n" src="/manifesto/lavori/pl-categoria-notte.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl" data-p="prodotto" data-url="shop.puntoluce.net/en/4BOX-4B-KM-P40-USB-LivingNow-Sand-P40-USB-3-0-socket"><img width="960" height="868" class="g" src="/manifesto/lavori/pl-prodotto-giorno.webp" alt="" loading="lazy"><img width="960" height="868" class="n" src="/manifesto/lavori/pl-prodotto-notte.webp" alt="" loading="lazy"></div>
+        <div class="pagina-pl" data-p="2022" data-url="shop.puntoluce.net · agosto 2022"><img width="960" height="1519" class="g" src="/manifesto/lavori/pl-home-2022.webp" alt="" loading="lazy"></div>
         <span class="timbro-pl" aria-hidden="true">Prima di me</span>
       </div>
       <div class="schede-pl"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Categoria</button><button type="button" aria-pressed="false">Prodotto</button><button type="button" aria-pressed="false">Nel 2022</button></div>
@@ -540,7 +571,7 @@ img.mul{filter:none!important}
         <summary>Una selezione delle consegne</summary>
         <ul id="tutte"></ul>
       </details>
-      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><svg class="saette" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><img src="/manifesto/foto/comparsa-dimebag.webp" alt=""></figure></div>
+      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><svg class="saette" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><img width="473" height="914" src="/manifesto/foto/comparsa-dimebag.webp" loading="lazy" alt=""></figure></div>
     </div>
   </div>
   <div class="consegne" aria-hidden="true">
@@ -605,7 +636,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <div class="titolo-collage"><h2>Non ci danno fastidio gli immigrati: ci danno fastidio <em>i poveri</em></h2></div>
     </div>
     <p class="occhiello">Ogni giorno arrivano in Italia decine di migliaia di stranieri: in aereo, in treno, in nave da crociera, per lavoro, per studio, in vacanza. Nessuno la chiama emergenza. Lo diventa quando chi arriva è povero. Il discorso populista si accanisce su un fenomeno, lo sbarco, e lo mette al posto delle cause, che sono molte e sincroniche: prima che di numeri, è un problema di interpretazione. Per chi arriva povero c'è l'accoglienza, pagata con soldi pubblici: l'Osservatorio Accoglienza mostra come si spendono, dal 2015 al 2025.</p>
-    <div class="comparsa dx" data-effetto="fette" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-libri.webp" alt="" style="--w:clamp(220px,32vw,500px);--r:4deg;--ty:-10%"></div>
+    <div class="comparsa dx" data-effetto="fette" aria-hidden="true"><img width="1000" height="513" srcset="/manifesto/foto/comparsa-libri-m.webp 435w, /manifesto/foto/comparsa-libri.webp 1000w" sizes="(max-width:480px) 145px, 1000px" class="cmp testa" src="/manifesto/foto/comparsa-libri.webp" loading="lazy" alt="" style="--w:clamp(220px,32vw,500px);--r:4deg;--ty:-10%"></div>
     <div class="cifra-g"><b id="contratti">18 058</b><span>contratti pubblici, dal 2015 al 2025, da tre dataset ANAC</span></div>
     <span class="nota-a nota-gi">ognuno con la sua fonte</span>
     <div class="sbarchi-g" id="sbarchi">
@@ -655,7 +686,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         <a class="visita" href="https://osservatorioaccoglienza.org">Leggi l'Osservatorio ↗</a>
       </div>
       <figure>
-        <div class="foto"><img src="/manifesto/lavori/osservatorio.webp" alt="La pagina «Da dove arrivano» dell'Osservatorio Accoglienza"></div>
+        <div class="foto"><img src="/manifesto/lavori/osservatorio.webp" loading="lazy" alt="La pagina «Da dove arrivano» dell'Osservatorio Accoglienza"></div>
         <figcaption>La pagina «Da dove arrivano», con il mappamondo dei flussi.</figcaption>
       </figure>
     </div>
@@ -663,7 +694,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 </section>
 <svg class="vh" aria-hidden="true"><filter id="sventola"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="9"><animate attributeName="baseFrequency" dur="5s" values="0.012 0.035;0.02 0.05;0.012 0.035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="spray"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
 <div class="fascia-v f-bologna" data-verso="-1" data-oggetti="wanna:.75,portico,tiziana:.85,tortellino:.6,nettuno:1.3,marconi:.7,portico,willi:.8,torri:1.15,mortadella:.62,sirena:1.1" aria-hidden="true"><div class="scorre"></div><div class="xm-asta" aria-hidden="true"><div class="xm-telo"><b>XM24</b></div></div></div>
-<div class="comparsa dx" data-effetto="mosaico" data-corsa=".55" aria-hidden="true"><figure class="cmp testa mosaico" style="--w:clamp(240px,30vw,460px);--r:-4deg;--ty:-70%;right:clamp(8px,6vw,110px)"><canvas class="tessere"></canvas><canvas class="energia"></canvas><b class="scritta-c">CANNABIS<i>✣</i>PROTECTIO</b><img src="/manifesto/foto/comparsa-cannabis.webp" alt="" hidden></figure></div>
+<div class="comparsa dx" data-effetto="mosaico" data-corsa=".55" aria-hidden="true"><figure class="cmp testa mosaico" style="--w:clamp(240px,30vw,460px);--r:-4deg;--ty:-70%;right:clamp(8px,6vw,110px)"><canvas class="tessere"></canvas><canvas class="energia"></canvas><b class="scritta-c">CANNABIS<i>✣</i>PROTECTIO</b><img width="760" height="415" src="/manifesto/foto/comparsa-cannabis.webp" alt="" hidden></figure></div>
 
 
 <style>
@@ -1188,13 +1219,13 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .per span.cambia{animation:cambia .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes cambia{from{transform:translateY(70%) rotate(4deg);opacity:0}}
 </style>
-<div class="giunto g-pellicola" style="" aria-hidden="true"><span class="occhialoni" style="--x:18%;--r:-10deg;--w:clamp(180px,20vw,300px)"><i class="vortice"></i><img src="/manifesto/foto/adesivo-occhialoni.webp" alt="" loading="lazy" draggable="false"></span></div>
+<div class="giunto g-pellicola" style="" aria-hidden="true"><span class="occhialoni" style="--x:18%;--r:-10deg;--w:clamp(180px,20vw,300px)"><i class="vortice"></i><img width="640" height="392" src="/manifesto/foto/adesivo-occhialoni.webp" alt="" loading="lazy" draggable="false"></span></div>
 <section class="visite" id="visite">
   <div class="w">
     <div>
       <h2><span data-scivola="-1">Visite</span> <span data-scivola="1"><span class="timbro-t" data-t="3D">3D</span></span></h2>
       <span class="nota-a">anche in pantofole</span>
-      <figure class="inc-olio" aria-hidden="true"><img src="/manifesto/foto/incisione-olio.webp" alt="" width="680" height="469" loading="lazy" draggable="false"></figure>
+      <figure class="inc-olio" aria-hidden="true"><img srcset="/manifesto/foto/incisione-olio-m.webp 522w, /manifesto/foto/incisione-olio.webp 680w" sizes="(max-width:480px) 174px, 680px" src="/manifesto/foto/incisione-olio.webp" alt="" width="680" height="469" loading="lazy" draggable="false"></figure>
     </div>
     <div>
       <p>Un sito che si attraversa: l'azienda ricostruita in 3D, da visitare anche dal telefono. Serve a un'azienda agricola come a una clinica, a un hotel, a una galleria.</p>
@@ -1202,10 +1233,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <div class="azioni"><a class="a1" href="/it/olio">Un esempio: la mia campagna ↗</a><a class="a2" href="#scrivimi">Chiedine una</a></div>
     </div>
   </div>
-  <div class="comparsa sx" data-effetto="sbuca" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-oliva.webp" alt="" style="--w:clamp(150px,19vw,300px);--r:-3deg;--ty:10%"></div>
+  <div class="comparsa sx" data-effetto="sbuca" aria-hidden="true"><img width="600" height="704" srcset="/manifesto/foto/comparsa-oliva-m.webp 477w, /manifesto/foto/comparsa-oliva.webp 600w" sizes="(max-width:480px) 159px, 600px" class="cmp testa" src="/manifesto/foto/comparsa-oliva.webp" loading="lazy" alt="" style="--w:clamp(150px,19vw,300px);--r:-3deg;--ty:10%"></div>
   <div class="giro-3d" id="giro-3d">
-    <img src="/manifesto/visita/ingresso-giorno.webp" alt="L'ingresso della mia campagna nella visita 3D, di giorno">
-    <img class="notte" src="/manifesto/visita/ingresso-notte.webp" alt="" aria-hidden="true">
+    <img width="1200" height="750" src="/manifesto/visita/ingresso-giorno.webp" loading="lazy" alt="L'ingresso della mia campagna nella visita 3D, di giorno">
+    <img width="1200" height="750" class="notte" src="/manifesto/visita/ingresso-notte.webp" loading="lazy" alt="" aria-hidden="true">
     <span class="ora-3d" id="ora-3d" aria-hidden="true">Giorno</span>
     <a class="punto" href="/it/olio"><i></i><span>Entra nella mia campagna ↗</span></a>
   </div>
@@ -1308,7 +1339,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 <style>
 </style>
 <section class="scrivi" id="scrivimi">
-<div class="comparsa dx" data-effetto="disturbo" aria-hidden="true"><img class="cmp testa" src="/manifesto/foto/comparsa-abbath.webp" alt="" style="--w:clamp(200px,26vw,420px);--r:-5deg;--ty:12%"></div>
+<div class="comparsa dx" data-effetto="disturbo" aria-hidden="true"><img width="573" height="533" srcset="/manifesto/foto/comparsa-abbath-m.webp 480w, /manifesto/foto/comparsa-abbath.webp 573w" sizes="(max-width:480px) 160px, 573px" class="cmp testa" src="/manifesto/foto/comparsa-abbath.webp" loading="lazy" alt="" style="--w:clamp(200px,26vw,420px);--r:-5deg;--ty:12%"></div>
   <div class="w">
     <h2><span data-scivola="1"><span class="timbro-t" data-t="Scrivimi">Scrivimi</span></span></h2>
     <span class="nota-a">anche di notte</span>
@@ -1320,7 +1351,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     </form>
     <p class="dopo-invio" id="dopo-invio" hidden>Non si è aperto niente? <a id="via-gmail" href="https://mail.google.com/mail/?view=cm&amp;to=gianlivioiemolo@gmail.com" target="_blank" rel="noopener">Scrivimi da Gmail ↗</a> <button type="button" id="copia-ind" data-ok="Copiato">Copia l'indirizzo</button></p>
     <div class="montaggio vuoto" id="montaggio" aria-hidden="true"></div>
-    <div class="comparsa dx" data-effetto="rizoma" data-corsa=".45" aria-hidden="true"><figure class="cmp testa rizo" style="--w:clamp(120px,13vw,215px);--r:3deg;--ty:-118%;right:clamp(0px,1.5vw,24px)"><img src="/manifesto/foto/comparsa-deleuze.webp" alt=""><canvas class="rete"></canvas></figure></div>
+    <div class="comparsa dx" data-effetto="rizoma" data-corsa=".45" aria-hidden="true"><figure class="cmp testa rizo" style="--w:clamp(120px,13vw,215px);--r:3deg;--ty:-118%;right:clamp(0px,1.5vw,24px)"><img width="429" height="350" src="/manifesto/foto/comparsa-deleuze.webp" loading="lazy" alt=""><canvas class="rete"></canvas></figure></div>
     <div class="recapiti">
       <a href="mailto:gianlivioiemolo@gmail.com">gianlivioiemolo@gmail.com</a>
       <a href="tel:+393319462396">+39 331 946 2396</a>
@@ -1348,11 +1379,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* Bologna: i personaggi stretti e accavallati sotto i portici; torri e portici fanno da quinta */
 .f-bologna .scorre img{position:relative;z-index:2;margin-right:clamp(-110px,-11vh,-50px)}
 /* il Nettuno e la sirena stanno davanti a tutti, un po' più grandi */
-.f-bologna .scorre img[src$="fila-nettuno.webp"],.f-bologna .scorre img[src$="fila-sirena.webp"]{z-index:4;margin-left:clamp(10px,2vw,30px)}
-.f-bologna .scorre img[src$="fila-portico.webp"],.f-bologna .scorre img[src$="fila-torri.webp"]{z-index:1;margin-left:clamp(-120px,-12vh,-50px)}
+.f-bologna .scorre img[src*="fila-nettuno"],.f-bologna .scorre img[src*="fila-sirena"]{z-index:4;margin-left:clamp(10px,2vw,30px)}
+.f-bologna .scorre img[src*="fila-portico"],.f-bologna .scorre img[src*="fila-torri"]{z-index:1;margin-left:clamp(-120px,-12vh,-50px)}
 /* le torri fanno da sfondo alla mortadella, che sta più in basso davanti a loro */
-.f-bologna .scorre img[src$="fila-torri.webp"]{margin-right:clamp(-230px,-25vh,-100px)}
-@media(max-width:700px){.f-bologna .scorre img{margin-right:-34px}.f-bologna .scorre img[src$="fila-portico.webp"],.f-bologna .scorre img[src$="fila-torri.webp"]{margin-left:-36px}}
+.f-bologna .scorre img[src*="fila-torri"]{margin-right:clamp(-230px,-25vh,-100px)}
+@media(max-width:700px){.f-bologna .scorre img{margin-right:-34px}.f-bologna .scorre img[src*="fila-portico"],.f-bologna .scorre img[src*="fila-torri"]{margin-left:-36px}}
 /* la bandiera dell'XM24, ferma sopra la fascia: nera, la scritta rossa che pulsa, il vento che la muove */
 .xm-asta{position:absolute;left:clamp(14px,6vw,110px);bottom:calc(100% - 22px);z-index:6;width:clamp(130px,15vw,230px);aspect-ratio:1.45;pointer-events:none}
 .xm-asta::before{content:"";position:absolute;left:-5px;top:-8%;width:5px;height:190%;background:linear-gradient(90deg,#8d8d8d,#e9e9e9 45%,#6a6a6a);border-radius:3px;box-shadow:2px 2px 0 rgba(0,0,0,.3)}
@@ -1375,7 +1406,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .f-granada .scorre img{margin-right:clamp(-150px,-15vh,-70px)}
 /* l'Alhambra fa da sfondo: gli altri oggetti le vanno davanti, accavallati */
 .f-granada .scorre img{position:relative;z-index:2}
-.f-granada .scorre img[src$="fila-alhambra.webp"]{z-index:1;margin-left:clamp(-260px,-26vh,-110px);margin-right:clamp(-300px,-30vh,-130px)}
+.f-granada .scorre img[src*="fila-alhambra"]{z-index:1;margin-left:clamp(-260px,-26vh,-110px);margin-right:clamp(-300px,-30vh,-130px)}
 /* sul telefono le fasce si abbassano e corrono più svelte: in una discesa passano tutti */
 @media(max-width:700px){
   .f-sicilia{--alt:clamp(160px,24vh,210px)}
@@ -1385,7 +1416,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .fascia-v .scorre img{margin-right:-22px}
   .f-sicilia .scorre img{margin-right:-30px}
   .f-granada .scorre img{margin-right:-46px}
-  .f-granada .scorre img[src$="fila-alhambra.webp"]{height:78%!important;margin-left:-60px;margin-right:-80px}
+  .f-granada .scorre img[src*="fila-alhambra"]{height:78%!important;margin-left:-60px;margin-right:-80px}
 }
 @media(prefers-reduced-motion:reduce){.f-granada::before{animation:none}}
 </style>
@@ -1396,7 +1427,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const file = [...document.querySelectorAll(".fascia-v")].map(f => {
     const riga = f.querySelector(".scorre");
     const serie = f.dataset.oggetti.split(",").map(o => { const [n, k] = o.split(":"); const [w, h] = DIM[n];
-      return `<img src="/manifesto/foto/fila-${n}.webp" alt="" width="${w}" height="${h}" loading="lazy" draggable="false"${k ? ` style="--k:${k}"` : ""}>`; }).join("");
+      return `<img src="${piccola(`/manifesto/foto/fila-${n}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" draggable="false"${k ? ` style="--k:${k}"` : ""}>`; }).join("");
     riga.innerHTML = serie.repeat(f.dataset.oggetti.includes(",") ? 8 : 16);
     return { f, riga, verso: +f.dataset.verso || -1, n: f.dataset.oggetti.split(",").length, passo: 0 };
   });
@@ -1427,12 +1458,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   // foto di oggetti veri: modelli 3D scansionati da Poly Haven (CC0), fotografati in studio
-  const foto = n => `<img src="/manifesto/foto/${n}.webp" alt="" loading="lazy" draggable="false">`;
+  const foto = n => `<img src="${piccola(`/manifesto/foto/${n}.webp`)}" alt="" loading="lazy" draggable="false">`;
   const elettrico = ["lightbulb_01", "lightbulb_led", "power_box_01", "industrial_wall_lamp", "security_camera_01", "hanging_industrial_lamp", "retro_multimeter", "modern_ceiling_lamp_01", "pull_chain_light_socket"].map(foto);
   const idraulico = ["pipe_wrench", "scandinavian_masonry_heater", "adjustable_wrench", "modular_pipes_plastic_01", "drain_cleaner", "plunger"].map(foto);
   const FC = {"ghigomiranda": ["ghigo-1", "ghigo-2", "ghigo-3", "ghigo-4", "ghigo-5", "ghigo-6", "ghigo-7", "ghigo-8", "ghigo-10", "ghigo-11", "ghigo-12", "ghigo-13", "ghigo-14", "ghigo-0"], "sanires": ["sanires-0", "sanires-1", "sanires-2", "sanires-3", "sanires-4", "sanires-5", "sanires-6", "sanires-7", "sanires-9", "sanires-10", "sanires-11", "sanires-12", "sanires-13", "sanires-14"], "bellelli": ["bellelli-16", "bellelli-0", "bellelli-17", "bellelli-1", "bellelli-18", "bellelli-2", "bellelli-19", "bellelli-3", "bellelli-20", "bellelli-4", "bellelli-21", "bellelli-5", "bellelli-22", "bellelli-6", "bellelli-23", "bellelli-7", "bellelli-25", "bellelli-8", "bellelli-27", "bellelli-9", "bellelli-28", "bellelli-10", "bellelli-29", "bellelli-11", "bellelli-30", "bellelli-12", "bellelli-31", "bellelli-13", "bellelli-32", "bellelli-14", "bellelli-33", "bellelli-35", "bellelli-36", "bellelli-37", "bellelli-39"], "ndnluxury": ["ndn-0", "ndn-1", "ndn-2", "ndn-3", "ndn-4", "ndn-5", "ndn-6", "ndn-7", "ndn-8", "ndn-9", "ndn-10", "ndn-11"], "esh": ["esh-0", "esh-2", "esh-3", "esh-4", "esh-5", "esh-6", "esh-7"], "futuraauthor": ["auctorank-1", "auctorank-2", "auctorank-3", "auctorank-4", "auctorank-6", "auctorank-7", "auctorank-8", "auctorank-9", "auctorank-10"], "8fly": ["8fly-0", "8fly-1", "8fly-2", "8fly-3", "8fly-4", "8fly-5", "8fly-6", "8fly-7", "8fly-8", "8fly-9", "8fly-10", "8fly-11", "8fly-12", "8fly-13"]};
   // le foto di Bellelli hanno il fondo bianco: col «moltiplica» il bianco sparisce e le sedie trasparenti restano trasparenti
-  const cli = (n, t) => `<img src="/manifesto/clienti/${n}.webp" alt="" loading="lazy" draggable="false"${t ? ' class="tessera"' : n.startsWith("bellelli") ? ' class="mul"' : ""}>`;
+  const cli = (n, t) => `<img src="${piccola(`/manifesto/clienti/${n}.webp`)}" alt="" loading="lazy" draggable="false"${t ? ' class="tessera"' : n.startsWith("bellelli") ? ' class="mul"' : ""}>`;
   const C = (k, t) => FC[k].map(n => cli(n, t));
   const P = l => l.map(foto);
   const sedieAntiche = ["armchair_01", "schoolchair_01", "mid_century_lounge_chair", "coffee_table_round_01", "greenchair_01", "bar_chair_round_01", "plastic_monobloc_chair_01", "modern_arm_chair_01", "dining_chair_02", "metal_stool_01", "rockingchair_01", "modern_coffee_table_01", "wooden_stool_02", "gallinera_chair", "side_table_tall_01", "woodenchair_01"].map(foto);
@@ -1469,7 +1500,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     { n: "alfiere-bianco", c: 27, r: 0, m: [[1, 1], [-1, 1]] },
     { n: "re-bianco", c: 30, r: 1, m: [[0, 1]] },
   ];
-  tavola.insertAdjacentHTML("beforeend", PARTITA.map(p => `<span class="pezzo"><img src="/manifesto/scacchi/${p.n}.webp" alt=""></span>`).join(""));
+  tavola.insertAdjacentHTML("beforeend", PARTITA.map(p => `<span class="pezzo"><img src="${piccola(`/manifesto/scacchi/${p.n}.webp`)}" alt=""></span>`).join(""));
   const pezziT = [...tavola.querySelectorAll(".pezzo")];
   let passoT = -1;
   const muovi = () => {
@@ -1534,7 +1565,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       ${l.link ? `<a class="visita" href="${esc(l.link[0])}">Visita il sito ↗</a>` : ""}
 
     </div>`;
-  const schermata = (id, alt) => `<img src="/manifesto/lavori/${id}.webp" alt="${esc(alt)}" loading="lazy">`;
+  const schermata = (id, alt) => `<img src="${piccola(`/manifesto/lavori/${id}.webp`)}" alt="${esc(alt)}" loading="lazy">`;
 
   // 8FLY: aeromodelli veri, fotografati in volo (Pacific Aviation Museum, Oren Rozen: Wikimedia Commons)
   const AEREI = [
@@ -1547,7 +1578,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     { n: 6, w: 92, via: 2, o: 180, d: 19, r: -9 },
     { n: 7, w: 200, via: 0, o: 0, d: 21, r: -13, dritto: true },
   ];
-  const cielo8 = () => `<div class="cielo" aria-hidden="true">${AEREI.map(a => `<img class="aereo${a.dritto ? " dritto" : ""}" src="/manifesto/aerei/aereo-${a.n}.webp" alt="" style="--w:${a.w}px;--o:${a.o}deg;--d:${a.d}s;--rit:${a.r}s" data-via="${a.via}">`).join("")}</div>`;
+  const cielo8 = () => `<div class="cielo" aria-hidden="true">${AEREI.map(a => `<img class="aereo${a.dritto ? " dritto" : ""}" src="/manifesto/aerei/aereo-${a.n}.webp" loading="lazy" alt="" style="--w:${a.w}px;--o:${a.o}deg;--d:${a.d}s;--rit:${a.r}s" data-via="${a.via}">`).join("")}</div>`;
   const rotte = (W, H) => [
     `M -260 ${H * .22} C ${W * .3} ${H * .02}, ${W * .6} ${H * .42}, ${W + 260} ${H * .16}`,
     `M -260 ${H * .72} C ${W * .35} ${H * .78}, ${W * .58} ${H * .12}, ${W * .48} ${H * .3} S ${W * .4} ${H * .78}, ${W * .62} ${H * .62} S ${W * .86} ${H * .42}, ${W + 260} ${H * .5}`,
@@ -1569,12 +1600,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       sfondo: "",
       scena: `<div class="fx-sedie" aria-hidden="true">${sedie.slice(0, 10).map((x, k) => { const a = k / 10 * Math.PI * 2 + .3; return `<span class="ogg" style="--x:${(Math.cos(a) * 38).toFixed(1)}%;--y:${(Math.sin(a) * 34).toFixed(1)}%;--r:${rnd(-30, 30).toFixed(0)}deg;--d:${rnd(3.5, 6).toFixed(1)}s;--i:${k}">${x}</span>`; }).join("")}<div class="n">392<small>prodotti con la loro categoria Google, in tre lingue</small></div></div>`,
     }),
-    "8fly": l => ({ sfondo: cielo8(), scena: `<span class="turbina-8" aria-hidden="true"><span class="calore"></span><img src="/manifesto/clienti/8fly-turbina.webp" alt=""><span class="giri"></span><span class="etichetta-t">KingTech K-45G4</span></span>` }),
+    "8fly": l => ({ sfondo: cielo8(), scena: `<span class="turbina-8" aria-hidden="true"><span class="calore"></span><img src="/manifesto/clienti/8fly-turbina.webp" loading="lazy" alt=""><span class="giri"></span><span class="etichetta-t">KingTech K-45G4</span></span>` }),
     sanires: l => ({
       sfondo: `<div class="bolle" aria-hidden="true">${Array.from({ length: 12 }, (_, k) => `<i style="--x:${rnd(2, 96).toFixed(0)}%;--s:${rnd(18, 64).toFixed(0)}px;--d:${rnd(9, 18).toFixed(1)}s;--rit:-${rnd(0, 18).toFixed(1)}s"></i>`).join("")}</div>`,
       scena: `<div class="san-scena" id="san-scena"><div class="fx-scaffale" aria-hidden="true">${C("sanires").slice(1, 13).map((x, k) => `<span class="ogg" style="--i:${k};--r:${[-18, 12, -8, 22, -14, 9][k % 6]}deg">${x}</span>`).join("")}</div>
-        <span class="lucido" aria-hidden="true"></span><img class="tergi" src="/manifesto/foto/tergivetro.webp" alt="" aria-hidden="true">
-        <span class="scatola-s" aria-hidden="true"><img class="guanto" src="/manifesto/foto/guanto.webp" alt=""><img class="box" src="/manifesto/clienti/sanires-0.webp" alt=""></span></div>`,
+        <span class="lucido" aria-hidden="true"></span><img class="tergi" src="/manifesto/foto/tergivetro.webp" loading="lazy" alt="" aria-hidden="true">
+        <span class="scatola-s" aria-hidden="true"><img class="guanto" src="/manifesto/foto/guanto.webp" loading="lazy" alt=""><img class="box" src="/manifesto/clienti/sanires-0.webp" loading="lazy" alt=""></span></div>`,
     }),
     ghigomiranda: l => {
       const cols = 4, rows = 3, miele = [2, 5, 11], ordine = [4, 0, 9, 6, 1, 10, 3, 7, 2, 8, 5, 11];
@@ -1585,17 +1616,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         celle += `<span class="cella" style="left:${((c + (r % 2) * .5) / 4.5 * 100).toFixed(2)}%;top:${(r * 30).toFixed(2)}%;--i:${ordine[k]}">${dentro}</span>`;
       }
       return {
-        sfondo: `<div class="colate" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<i style="--x:${(4 + k * 11.5 + rnd(-3, 3)).toFixed(0)}%;--w:${rnd(9, 18).toFixed(0)}px;--h:${rnd(60, 190).toFixed(0)}px;--d:${rnd(6, 11).toFixed(1)}s;--rit:-${rnd(0, 11).toFixed(1)}s"></i>`).join("")}</div><span class="ape" aria-hidden="true"><img src="/manifesto/foto/ape.webp" alt=""></span>`,
+        sfondo: `<div class="colate" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<i style="--x:${(4 + k * 11.5 + rnd(-3, 3)).toFixed(0)}%;--w:${rnd(9, 18).toFixed(0)}px;--h:${rnd(60, 190).toFixed(0)}px;--d:${rnd(6, 11).toFixed(1)}s;--rit:-${rnd(0, 11).toFixed(1)}s"></i>`).join("")}</div><span class="ape" aria-hidden="true"><img srcset="/manifesto/foto/ape-m.webp 174w, /manifesto/foto/ape.webp 299w" sizes="(max-width:480px) 58px, 299px" src="/manifesto/foto/ape.webp" loading="lazy" alt=""></span>`,
         scena: `<div class="fx-alveare" aria-hidden="true">${celle}</div>`,
       };
     },
     livellozero: l => ({
       sfondo: `<div class="griglia" aria-hidden="true"></div><div class="sole" aria-hidden="true"></div><div class="orizzonte" aria-hidden="true"></div><div class="suolo" aria-hidden="true"></div>`
         + `<div class="pixel" aria-hidden="true">${Array.from({ length: 12 }, () => `<i style="--x:${rnd(2, 98).toFixed(0)}%;--s:${[3, 4, 5, 6][Math.floor(rnd(0, 4))]}px;--d:${rnd(6, 13).toFixed(1)}s;--rit:-${rnd(0, 13).toFixed(1)}s"></i>`).join("")}</div>`
-        + `<div class="fx-rimbalzo" aria-hidden="true">${["gameboy", "nes-pad", "n64-pad", "atari", "sega-pad", "gba"].map(n => `<span class="ogg"><img src="/manifesto/giochi/${n}.webp" alt="" loading="lazy" draggable="false"></span>`).join("")}</div>`,
+        + `<div class="fx-rimbalzo" aria-hidden="true">${["gameboy", "nes-pad", "n64-pad", "atari", "sega-pad", "gba"].map(n => `<span class="ogg"><img src="${piccola(`/manifesto/giochi/${n}.webp`)}" alt="" loading="lazy" draggable="false"></span>`).join("")}</div>`,
       scena: `<div class="reel" aria-hidden="true"><div class="griglia"></div><div class="bagliore-r"></div><div class="suolo-r"></div>
-        <div class="testa-r"><img src="/manifesto/giochi/logo-lz.webp" alt="">LIVELLO ZERO</div>
-        <div class="card-r"><img src="/manifesto/lavori/livellozero.webp" alt="" loading="lazy"></div>
+        <div class="testa-r"><img srcset="/manifesto/giochi/logo-lz-m.webp 72w, /manifesto/giochi/logo-lz.webp 128w" sizes="(max-width:480px) 24px, 128px" src="/manifesto/giochi/logo-lz.webp" loading="lazy" alt="">LIVELLO ZERO</div>
+        <div class="card-r"><img srcset="/manifesto/lavori/livellozero-m.webp 651w, /manifesto/lavori/livellozero.webp 960w" sizes="(max-width:480px) 217px, 960px" src="/manifesto/lavori/livellozero.webp" alt="" loading="lazy"></div>
         <div class="etichetta-r" id="etichetta-r">RECENSIONI</div>
         <div class="titolo-r" id="titolo-r">${"Videogiochi, raccontati da chi ci gioca".split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ")}</div>
         <div class="cifra-r">3</div>
@@ -1609,7 +1640,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       sfondo: "",
       scena: `<div class="pavimento" id="pavimento"><img src="/manifesto/clienti/ndn-pavimento.webp" alt="Un pavimento in resina posato da NDN Luxury" loading="lazy"><span class="getto" aria-hidden="true"></span><span class="pozza" aria-hidden="true"></span><span class="onda" id="onda" aria-hidden="true"></span><div class="punteggi"><div><b style="--da:96"></b><span>Accessibilità · Lighthouse</span></div><div><b style="--da:92"></b><span>SEO · Lighthouse</span></div></div></div>`,
     }),
-    esh: l => ({ sfondo: "", scena: `<div class="esh-scena">${tabellone()}<div class="cerca-esh" aria-hidden="true"><div>Destinazione<b id="dest-esh">Madrid</b></div><div>Check-in<b>Seleziona data</b></div><div>Check-out<b>Seleziona data</b></div><span class="lente-esh"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span></div><img class="chiavi-esh" src="/manifesto/foto/chiavi.webp" alt="" aria-hidden="true"></div>` }),
+    esh: l => ({ sfondo: "", scena: `<div class="esh-scena">${tabellone()}<div class="cerca-esh" aria-hidden="true"><div>Destinazione<b id="dest-esh">Madrid</b></div><div>Check-in<b>Seleziona data</b></div><div>Check-out<b>Seleziona data</b></div><span class="lente-esh"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span></div><img srcset="/manifesto/foto/chiavi-m.webp 231w, /manifesto/foto/chiavi.webp 332w" sizes="(max-width:480px) 77px, 332px" class="chiavi-esh" src="/manifesto/foto/chiavi.webp" loading="lazy" alt="" aria-hidden="true"></div>` }),
     beautybroker: l => ({
       sfondo: `<span class="galleggia specchio" aria-hidden="true">${P(["ornate_mirror_01"])[0]}</span><span class="galleggia conchiglia" aria-hidden="true">${P(["lambis_shell"])[0]}</span>`
         + `<div class="pillole" aria-hidden="true">${[["OTP", 46, 8], ["Inviti", 58, 86], ["IBAN", 88, 14], ["Referral", 40, 90], ["Checkout", 92, 72], ["Account", 6, 92]].map(([t, x, y], k) => `<span class="pillola" style="--x:${x}%;--y:${y}%;--rit:-${(k * .7).toFixed(1)}s">${t}</span>`).join("")}</div>`,
@@ -1658,7 +1689,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       return { sfondo: "", scena: `<div class="heta-scena"><div class="fx-lente" aria-hidden="true"><div class="bozza">${t}</div><div class="vetro"><div class="bozza">${t}</div></div></div>
         <div class="gsc" aria-hidden="true"><div class="gsc-t">Rendimento · Search Console</div><div class="legenda"><span class="clic">Clic totali</span><span class="imp">Impressioni totali</span></div>
         <svg viewBox="0 0 300 110"><line x1="0" y1="27" x2="300" y2="27"/><line x1="0" y1="55" x2="300" y2="55"/><line x1="0" y1="83" x2="300" y2="83"/><path class="p-imp" d="M0,96 C20,92 30,94 45,88 S70,84 85,80 S110,82 125,72 S150,66 165,60 S190,62 205,50 S232,40 248,36 S275,28 300,18"/><path class="p-clic" d="M0,104 C18,103 32,101 45,100 S72,98 85,96 S110,97 125,90 S150,86 165,82 S190,84 205,72 S232,62 248,58 S275,48 300,40"/></svg></div>
-        <img class="pallone" src="/manifesto/foto/pallone.webp" alt="" aria-hidden="true"></div>` };
+        <img srcset="/manifesto/foto/pallone-m.webp 216w, /manifesto/foto/pallone.webp 407w" sizes="(max-width:480px) 72px, 407px" class="pallone" src="/manifesto/foto/pallone.webp" loading="lazy" alt="" aria-hidden="true"></div>` };
     },
   };
   const CLASSE = { bellelli: "s-bellelli", "8fly": "s-8fly", sanires: "s-sanires", ghigomiranda: "s-ghigo", livellozero: "s-livello", futuraauthor: "s-auctorank", ndnluxury: "s-ndn", esh: "s-esh", beautybroker: "s-beauty", allstudios: "s-allstudia", violenza: "s-violenza", jointoyou: "s-jty", blog: "s-blog", copystudio: "s-copy", hetaweb: "s-heta" };
