@@ -1269,6 +1269,16 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .f-stanza{background-image:url("foto/motivo-stanza.svg");--m:140px;--alt:clamp(200px,37vh,350px)}
 .f-stanza .scorre img{margin-right:clamp(-76px,-8vh,-40px)}
 .f-sicilia .scorre img{margin-right:clamp(-96px,-9vh,-44px)}
+/* sul telefono le fasce si abbassano e corrono più svelte: in una discesa passano tutti */
+@media(max-width:700px){
+  .f-sicilia{--alt:clamp(160px,24vh,210px)}
+  .f-granada{--alt:clamp(170px,26vh,220px)}
+  .f-bologna{--alt:clamp(130px,19vh,170px)}
+  .f-stanza{--alt:clamp(140px,20vh,180px)}
+  .fascia-v .scorre img{margin-right:-22px}
+  .f-sicilia .scorre img{margin-right:-30px}
+  .f-granada .scorre img[src$="fila-alhambra.webp"]{height:78%!important}
+}
 @media(prefers-reduced-motion:reduce){.f-granada::before{animation:none}}
 </style>
 <script>
@@ -1290,7 +1300,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (r.bottom < -200 || r.top > innerHeight + 200) continue;
       if (!x.passo) misura(x);
       if (!x.passo) continue;
-      const d = ((innerHeight - r.top) * 0.9) % x.passo;
+      const d = ((innerHeight - r.top) * (innerWidth < 700 ? 1.8 : 0.9)) % x.passo;
       x.riga.style.transform = `translateX(${x.verso > 0 ? -x.passo + d : -x.passo - d}px)`;
     }
   };
