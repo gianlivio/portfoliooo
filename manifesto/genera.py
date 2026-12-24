@@ -71,7 +71,14 @@ def genera(lingua):
           .replace("__CRONO__", json.dumps(crono, ensure_ascii=False))
           .replace("__SCHERMATE__", json.dumps(schermate)))
 
-    # la testa: titolo, descrizione, canonico, lingue, anteprima social
+    # i collegamenti: la stanza 3D, l'uliveto, il CV e le altre lingue
+    s = s.replace(f'href="{SITO}/it/olio"', f'href="/{lingua}/olio"')
+    s = s.replace(f'href="{SITO}/it"', f'href="/{lingua}/stanza"')
+    s = s.replace(f'href="{SITO}/cv/GianlivioIemolo_CV_IT.pdf"', f'href="/cv/GianlivioIemolo_CV_{lingua.upper()}.pdf"')
+    voci = [l.upper() if l == lingua else f'<a href="/{l}" hreflang="{l}" lang="{l}">{l.upper()}</a>' for l in ("it", "en", "es")]
+    s = s.replace('<span class="lingue">IT · EN · ES</span>', f'<span class="lingue">{" · ".join(voci)}</span>')
+
+    # la testa, dopo i collegamenti (che altrimenti cambierebbero canonico e hreflang): titolo, descrizione, canonico, lingue, anteprima social
     meta = dizionari[lingua]["meta"]
     testa = f"""<title>{meta['titolo']}</title>
 <meta name="description" content="{meta['descrizione']}">
@@ -94,12 +101,6 @@ def genera(lingua):
     assert "claude:search" not in s
     s = s.replace('<html lang="it">', f'<html lang="{lingua}">')
 
-    # i collegamenti: la stanza 3D, l'uliveto, il CV e le altre lingue
-    s = s.replace(f'href="{SITO}/it/olio"', f'href="/{lingua}/olio"')
-    s = s.replace(f'href="{SITO}/it"', f'href="/{lingua}/stanza"')
-    s = s.replace(f'href="{SITO}/cv/GianlivioIemolo_CV_IT.pdf"', f'href="/cv/GianlivioIemolo_CV_{lingua.upper()}.pdf"')
-    voci = [l.upper() if l == lingua else f'<a href="/{l}" hreflang="{l}" lang="{l}">{l.upper()}</a>' for l in ("it", "en", "es")]
-    s = s.replace('<span class="lingue">IT · EN · ES</span>', f'<span class="lingue">{" · ".join(voci)}</span>')
 
     # le immagini: percorsi assoluti sotto /manifesto/, perché la pagina è servita su /it, /en, /es
     s = re.sub(r'(["`(])(lavori|clienti|foto|scacchi|aerei|oss|visita|giochi)/', r'\1/manifesto/\2/', s)
