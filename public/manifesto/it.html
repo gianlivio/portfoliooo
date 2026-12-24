@@ -426,7 +426,8 @@ img.mul{filter:none!important}
 .comparsa .testa:hover{scale:1.08}
 /* Dimebag con la sua chitarra intorno: fiamme blu e fulmini gialli */
 .comparsa .dime{overflow:visible}
-.comparsa .dime::before{content:"";position:absolute;left:-70%;right:-70%;top:-34%;bottom:-30%;z-index:-2;background:radial-gradient(ellipse 50% 50% at 50% 50%,#1d5cff 0,#0b2bb8 40%,#061763 62%,#0000 76%),radial-gradient(ellipse 30% 60% at 35% 100%,#38c8ff 0,#1546ff 45%,#0000 72%),radial-gradient(ellipse 28% 70% at 62% 100%,#9ef0ff 0,#1f6bff 40%,#0000 70%);filter:blur(8px);transform-origin:50% 100%;animation:fiamme .6s ease-in-out infinite alternate}
+.comparsa .dime::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-6%;height:85%;z-index:-2;background:radial-gradient(ellipse 30% 60% at 30% 100%,#38c8ff 0,#1546ff 45%,#0000 72%),radial-gradient(ellipse 28% 75% at 55% 100%,#9ef0ff 0,#1f6bff 40%,#0000 70%),radial-gradient(ellipse 30% 55% at 78% 100%,#38c8ff 0,#1238d6 45%,#0000 72%);filter:blur(7px);transform-origin:50% 100%;animation:fiamme .5s ease-in-out infinite alternate,aleggia 5s ease-in-out infinite}
+@keyframes aleggia{0%,100%{translate:0 0}50%{translate:0 -5%}}
 .comparsa .dime img{filter:drop-shadow(0 0 6px #2b7bff) drop-shadow(0 0 14px #0a3cff);animation:aura 1.3s ease-in-out infinite alternate}
 .comparsa .dime .saette{position:absolute;left:-75%;right:-75%;top:-38%;bottom:-38%;width:250%;height:176%;z-index:-1;overflow:visible;pointer-events:none}
 .comparsa .dime .saette path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:saetta 2.8s linear infinite;animation-delay:var(--d,0s)}
