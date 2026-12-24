@@ -1380,11 +1380,13 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @media(prefers-reduced-motion:reduce){.xm-telo,.xm-telo b{animation:none}}
 
 .f-sicilia{background-image:url("foto/motivo-maiolica.svg");--m:110px;--alt:clamp(240px,46vh,430px)}
-.f-bologna{background-image:url("foto/motivo-portici.svg");--m:96px 80px;--alt:clamp(170px,30vh,290px)}
-.f-granada{background:#F3ECDC;--alt:clamp(270px,58vh,540px)}
-/* la ceramica di Fajalauza (Albaicín): fiori blu e foglie verdi, che cambiano colore */
-.f-granada::before{content:"";position:absolute;inset:0;background:url("foto/motivo-fajalauza.svg") 0 0/110px;animation:fluo 9s linear infinite}
-@keyframes fluo{to{filter:hue-rotate(360deg)}}
+/* Bologna: il cielo stellato del mausoleo di Galla Placidia (Ravenna), chiuso sopra e sotto dalla greca prospettica dei suoi archi */
+.f-bologna{background-image:url("foto/motivo-galla-placidia.svg");--m:140px;--alt:clamp(170px,30vh,290px)}
+.f-bologna::before,.f-bologna::after{content:"";position:absolute;left:0;right:0;z-index:0;height:clamp(14px,2.6vh,24px);background:url("foto/motivo-greca-ravenna.svg") 0 0/auto 100% repeat-x;pointer-events:none}
+.f-bologna::before{top:0}.f-bologna::after{bottom:0}
+.f-granada{background:#6A4226;--alt:clamp(270px,58vh,540px)}
+/* l'Alhambra: la sebka del Patio de los Leones, rete di archi polilobati in stucco con rosette e foglie */
+.f-granada::before{content:"";position:absolute;inset:0;background:url("foto/motivo-alhambra.svg") 0 0/clamp(52px,5.6vw,76px) auto}
 .f-stanza{background-image:url("foto/motivo-stanza.svg");--m:140px;--alt:clamp(200px,37vh,350px)}
 .f-stanza .scorre img{margin-right:clamp(-76px,-8vh,-40px)}
 .f-sicilia .scorre img{margin-right:clamp(-96px,-9vh,-44px)}
@@ -1403,7 +1405,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .f-granada .scorre img{margin-right:-46px}
   .f-granada .scorre img[src*="fila-alhambra"]{height:78%!important;margin-left:-60px;margin-right:-80px}
 }
-@media(prefers-reduced-motion:reduce){.f-granada::before{animation:none}}
 </style>
 <script>
 {
