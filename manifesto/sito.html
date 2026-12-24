@@ -240,7 +240,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .aperto-sala{overflow:hidden}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
-<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-nonno.webp" alt="" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"></div>
+<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img src="foto/comparsa-nonno.webp" alt=""><figcaption>mio nonno</figcaption></figure></div>
 <div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,rosa:.85,carretto,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
 <section class="indice" aria-labelledby="indice-t">
   <div class="w">
@@ -405,6 +405,10 @@ img.mul{filter:none!important}
 .comparsa .cmp{position:absolute;top:0;width:var(--w);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22));transform:translate(var(--x,0%),calc(var(--ty,-45%) + var(--y,0%))) rotate(var(--rr,var(--r)))}
 .comparsa.sx .cmp{left:clamp(-24px,-1vw,0px)}
 .comparsa.dx .cmp{right:clamp(-24px,-1vw,0px)}
+.comparsa figure.cmp{margin:0}
+.comparsa figure.cmp img{width:100%;height:auto;display:block}
+.comparsa figcaption{position:absolute;right:-4%;bottom:9%;background:#F3ECDC;color:var(--ink);font:italic 400 clamp(15px,1.5vw,20px)/1 var(--se);padding:6px 12px 8px;transform:rotate(-4deg);box-shadow:3px 4px 0 rgba(18,18,18,.25);white-space:nowrap}
+.comparsa .cmp:not(.testa) figcaption{display:none}
 .comparsa .testa{pointer-events:auto;transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
 .comparsa .testa:hover{scale:1.08}
 @media(prefers-reduced-motion:reduce){.comparsa .cmp{opacity:1}}
@@ -422,7 +426,7 @@ img.mul{filter:none!important}
 @media(max-width:700px){.giunto img{width:calc(var(--w) * .8);--y:var(--ym,var(--yd,0px))}}
 @media(prefers-reduced-motion:reduce){.giunto img{transition:none}}
 </style>
-<div class="comparsa sx" data-effetto="disturbo" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-abbath.webp" alt="" style="--w:clamp(160px,20vw,330px);--r:5deg"></div>
+<div class="comparsa dx" data-effetto="disturbo" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-abbath.webp" alt="" style="--w:clamp(180px,22vw,360px);--r:-5deg;--ty:-40%"></div>
 <div class="giunto g-nastro" aria-hidden="true"></div>
 <section class="pl" id="shop">
   <div class="nastro" aria-hidden="true"><div class="giro" style="--t:26s" data-oggetti="elettrico"></div></div>
@@ -481,8 +485,7 @@ img.mul{filter:none!important}
 
 <style>
 </style>
-<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-revolution.webp" alt="" style="--w:clamp(160px,22vw,360px);--r:7deg;--ty:-78%"></div>
-<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:-6deg;--ty:-62%"></div>
+<div class="comparsa dx" data-effetto="scia" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-dimebag.webp" alt="" style="--w:clamp(130px,16vw,280px);--r:6deg;--ty:-40%"></div>
 <div class="giunto g-zig" style="--prima:var(--paper)" aria-hidden="true"></div>
 
 <style>
@@ -1194,7 +1197,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .eco-scorre{position:absolute;left:0;bottom:0;height:105%;display:flex;will-change:transform}
 .eco-scorre img{height:100%;width:auto;flex:none;margin-right:clamp(-84px,-9vh,-44px);filter:drop-shadow(-10px 0 0 rgba(0,0,0,.25))}
 </style>
-<div class="comparsa dx" data-effetto="fette" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-emx.webp" alt="" style="--w:clamp(200px,30vw,480px);--r:-5deg;--ty:-30%"></div>
 <div class="eco-fila" id="eco-fila" aria-hidden="true"><div class="eco-scorre" id="eco-scorre"></div></div>
 <script>
 {
@@ -1244,7 +1246,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   </div>
 </section>
 <div class="fascia-v f-stanza" data-verso="1" data-oggetti="romero" aria-hidden="true"><div class="scorre"></div></div>
-<div class="giunto g-perfo" style="--dopo:var(--night)" aria-hidden="true"><img src="foto/adesivo-maniglia.webp" alt="" style="--x:82%;--r:6deg;--w:clamp(120px,13vw,190px)" loading="lazy" draggable="false"></div>
+<div class="giunto g-perfo" style="--dopo:var(--night)" aria-hidden="true"></div>
 <a class="porta" href="https://gianlivioiemolo.com/it">
   <canvas id="stelle" aria-hidden="true"></canvas>
   <img class="inc-cielo" src="foto/incisione-cielo.webp" alt="" width="560" height="469" loading="lazy" draggable="false" aria-hidden="true">
@@ -1948,6 +1950,22 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (desk.matches) apriSala(i); else inAltri(i);
     });
   });
+  // se nessuno ci passa sopra, i lavori si mostrano da soli: uno alla volta, scendendo nell'elenco
+  {
+    const carta = document.querySelector(".carta");
+    let toccato = 0, inVista = false;
+    ["pointermove", "pointerenter", "focusin"].forEach(ev => carta.addEventListener(ev, () => toccato = Date.now()));
+    new IntersectionObserver(es => { inVista = es[0].isIntersecting; }, { threshold: .3 }).observe(carta);
+    const avanti = () => {
+      if (!fermo && desk.matches && inVista && sala.hidden && !document.hidden && Date.now() - toccato > 5000) {
+        const k = voci.findIndex(v => v.classList.contains("qui"));
+        inVetrina(voci[(k + 1) % voci.length]);
+      }
+      const qui = voci.find(v => v.classList.contains("qui"));
+      setTimeout(avanti, qui && IN_EVIDENZA.includes(qui.dataset.id) ? 5200 : 3400);
+    };
+    setTimeout(avanti, 2500);
+  }
   document.getElementById("apri-v").addEventListener("click", () => { const a = voci.find(v => v.classList.contains("qui")); if (a) a.click(); });
   document.getElementById("chiudi").addEventListener("click", chiudiSala);
   addEventListener("keydown", e => {
@@ -2029,7 +2047,8 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   // in copertina, il mouse lascia una scia di oggetti
   const cover = document.querySelector(".cover");
   // la scia in copertina pesca dai negozi di tutti: Punto Luce, Bellelli, Sanires, 8FLY, Ghigo Miranda, AuctoRank, i videogiochi
-  const tutte = [...elettrico, ...idraulico, ...sedie, ...C("sanires"), ...C("futuraauthor"), ...C("8fly", true).slice(0, 8), ...C("ghigomiranda", true).slice(0, 8), ...P(["gamepad", "television_01", "camera_01"])];
+  const macchine = [foto("comparsa-revolution"), foto("comparsa-emx")];
+  const tutte = [...macchine, ...macchine, ...macchine, ...macchine, ...macchine, ...macchine, ...elettrico, ...idraulico, ...sedie, ...C("sanires"), ...C("futuraauthor"), ...C("8fly", true).slice(0, 8), ...C("ghigomiranda", true).slice(0, 8), ...P(["gamepad", "television_01", "camera_01"])];
   let ux = 0, uy = 0, vivi = 0;
   const lascia = (x, y) => {
     if (vivi > 9) return;
@@ -2063,7 +2082,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const volanti = [elettrico[0], `<img src="aerei/aereo-0.webp" alt="" draggable="false">`, foto("guanti-nitrile"), sedie[4], cli("ghigo-miele")];
   // sul telefono il testo occupa tutta la larghezza: lampadina, aliante e miele a destra del nome, guanti e tavolino nella fascia sotto la frase
   const stretto = matchMedia("(max-width:700px)").matches;
-  const posti = stretto ? [[innerWidth <= 360 ? 77 : 66, 2],[55,24],[14,"calc(100% - 84px)"],[66,"calc(100% - 78px)"],[86,19]] : [[72,8],[80,38],[60,62],[92,72],[86,9]];
+  const posti = stretto ? [[innerWidth <= 360 ? 77 : 66, 2],[55,24],[14,"calc(100% - 84px)"],[66,"calc(100% - 78px)"],[86,19]] : [[72,8],[80,38],[57,33],[92,72],[86,9]];
   const scala = stretto ? [1, 1.9, 1, .9, .75] : [1, 2.1, 1.2, 1, .8];
   document.getElementById("volanti").innerHTML = volanti.map((s, i) => `<span style="left:${posti[i][0]}%;top:${typeof posti[i][1] === "number" ? posti[i][1] + "%" : posti[i][1]};--k:${scala[i]};--v:${6 + i * 1.3}s;--dx:${(i % 2 ? -1 : 1) * (20 + i * 8)}px;--dy:${-30 + i * 9}px">${s}</span>`).join("");
 
@@ -2288,7 +2307,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const tutte = cc.map(c => {
     const testa = c.querySelector(".testa"), eff = c.dataset.effetto, dir = c.classList.contains("dx") ? 1 : -1;
     const copie = [];
-    if (!fermo && eff === "scia") for (let k = 0; k < N; k++) { const q = testa.cloneNode(); q.classList.remove("testa"); c.insertBefore(q, testa); copie.push(q); }
+    if (!fermo && eff === "scia") for (let k = 0; k < N; k++) { const q = testa.cloneNode(true); q.classList.remove("testa"); c.insertBefore(q, testa); copie.push(q); }
     if (!fermo && eff === "fette") for (let k = 0; k < S; k++) { const q = testa.cloneNode(); q.classList.remove("testa"); q.style.clipPath = `inset(${(k * 100 / S).toFixed(2)}% 0 ${(100 - (k + 1) * 100 / S).toFixed(2)}% 0)`; c.insertBefore(q, testa); copie.push(q); }
     return { c, testa, eff, dir, copie };
   });
