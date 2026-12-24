@@ -424,18 +424,25 @@ img.mul{filter:none!important}
 .comparsa .cmp:not(.testa) figcaption{display:none}
 .comparsa .testa{pointer-events:auto;transition:scale .3s cubic-bezier(.2,1.5,.4,1)}
 .comparsa .testa:hover{scale:1.08}
-/* Dimebag con la sua chitarra intorno: fiamme blu e fulmini gialli */
+/* Deleuze: un rizoma di fili che si allunga e si collega in tutte le direzioni, e lui ci affiora in mezzo */
+.comparsa .rizo{overflow:visible}
+.comparsa .rizo img{position:relative;z-index:1;opacity:0}
+.comparsa .rizo .rete{position:absolute;left:-45%;top:-35%;width:190%;height:170%;overflow:visible;pointer-events:none}
+.comparsa .rizo .rete path{fill:none;stroke:#10204A;stroke-width:.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.comparsa .rizo .rete circle{fill:#FF3B1F;stroke:#10204A;stroke-width:.25;opacity:0;transition:opacity .3s}
+.comparsa .rizo.arrivato .rete path{animation:respira 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes respira{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.comparsa .rizo img{opacity:1}.comparsa .rizo .rete path{stroke-dashoffset:0}.comparsa .rizo .rete circle{opacity:1}}
+/* Dimebag con la sua chitarra intorno: un blu che aleggia e saette gialle */
 .comparsa .dime{overflow:visible}
-.comparsa .dime::before{content:"";position:absolute;left:-14%;right:-14%;bottom:-6%;height:85%;z-index:-2;background:radial-gradient(ellipse 30% 60% at 30% 100%,#38c8ff 0,#1546ff 45%,#0000 72%),radial-gradient(ellipse 28% 75% at 55% 100%,#9ef0ff 0,#1f6bff 40%,#0000 70%),radial-gradient(ellipse 30% 55% at 78% 100%,#38c8ff 0,#1238d6 45%,#0000 72%);filter:blur(7px);transform-origin:50% 100%;animation:fiamme .5s ease-in-out infinite alternate,aleggia 5s ease-in-out infinite}
-@keyframes aleggia{0%,100%{translate:0 0}50%{translate:0 -5%}}
-.comparsa .dime img{filter:drop-shadow(0 0 6px #2b7bff) drop-shadow(0 0 14px #0a3cff);animation:aura 1.3s ease-in-out infinite alternate}
+.comparsa .dime::before{content:"";position:absolute;inset:-12% -22% -4%;z-index:-2;background:radial-gradient(closest-side at 32% 38%,rgba(40,120,255,.75),#0000),radial-gradient(closest-side at 66% 30%,rgba(90,200,255,.6),#0000),radial-gradient(closest-side at 50% 70%,rgba(20,70,230,.65),#0000),radial-gradient(closest-side at 22% 72%,rgba(60,160,255,.45),#0000);background-size:70% 70%,60% 60%,75% 75%,55% 55%;background-repeat:no-repeat;background-position:10% 15%,85% 10%,50% 80%,10% 85%;filter:blur(14px);opacity:.85;animation:aleggia 11s ease-in-out infinite alternate}
+@keyframes aleggia{0%{background-position:10% 15%,85% 10%,50% 80%,10% 85%}33%{background-position:30% 5%,70% 35%,35% 70%,25% 60%}66%{background-position:5% 40%,95% 25%,65% 90%,0% 70%}100%{background-position:20% 25%,80% 0%,45% 60%,15% 95%}}
+.comparsa .dime img{filter:drop-shadow(0 0 7px #2b7bff) drop-shadow(0 0 16px rgba(10,60,255,.7))}
 .comparsa .dime .saette{position:absolute;left:-75%;right:-75%;top:-38%;bottom:-38%;width:250%;height:176%;z-index:-1;overflow:visible;pointer-events:none}
 .comparsa .dime .saette path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:saetta 2.8s linear infinite;animation-delay:var(--d,0s)}
 .comparsa .dime .saette .alone{stroke:#FFC400;stroke-width:1.5;opacity:.7;filter:blur(1.5px)}
 .comparsa .dime .saette .anima{stroke:#FFF8C8;stroke-width:.45}
 @keyframes saetta{0%{stroke-dashoffset:1;opacity:1}7%{stroke-dashoffset:0;opacity:1}11%{opacity:.25}13%{opacity:1}17%{opacity:.35}19%{opacity:1}30%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes fiamme{0%{transform:scaleY(.82) skewX(-4deg);opacity:.75}50%{transform:scaleY(1.12) skewX(3deg);opacity:.95}100%{transform:scaleY(.95) skewX(-2deg);opacity:.85}}
-@keyframes aura{to{filter:drop-shadow(0 0 10px #4fd2ff) drop-shadow(0 0 22px #1546ff)}}
 @keyframes fulmine{0%,100%{opacity:0;scale:.6}6%{opacity:1;scale:1.15}9%{opacity:0}12%{opacity:1;scale:1}20%{opacity:0;scale:.8}}
 @media(prefers-reduced-motion:reduce){.comparsa .dime::before,.comparsa .dime img,.comparsa .dime .saette path{animation:none}.comparsa .dime .saette path{opacity:1;stroke-dashoffset:0}}
 /* Abbath, a posto: scatti, lampi in negativo, canali staccati, ogni tanto ridotto a una striscia */
@@ -1295,6 +1302,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <button type="submit">Montala e mandala</button>
     </form>
     <p class="dopo-invio" id="dopo-invio" hidden>Non si è aperto niente? <a id="via-gmail" href="https://mail.google.com/mail/?view=cm&amp;to=gianlivioiemolo@gmail.com" target="_blank" rel="noopener">Scrivimi da Gmail ↗</a> <button type="button" id="copia-ind" data-ok="Copiato">Copia l'indirizzo</button></p>
+    <div class="comparsa dx" data-effetto="rizoma" data-corsa=".5" aria-hidden="true"><figure class="cmp testa rizo" style="--w:clamp(170px,21vw,330px);--r:3deg;--ty:-62%;right:clamp(8px,8vw,150px)"><svg class="rete" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><img src="/manifesto/foto/comparsa-deleuze.webp" alt=""></figure></div>
     <div class="montaggio vuoto" id="montaggio" aria-hidden="true"></div>
     <div class="recapiti">
       <a href="mailto:gianlivioiemolo@gmail.com">gianlivioiemolo@gmail.com</a>
@@ -2393,6 +2401,24 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const N = 9, S = 6, soglia = document.getElementById("materia-a");
   // Dimebag: saette gialle ramificate, come sulla sua Dean From Hell, che partono da lui e attraversano il blu
+  // il rizoma di Deleuze: nodi sparsi intorno a lui, ognuno legato ai più vicini e qualcuno lontano; nessun centro
+  const rete = document.querySelector(".rizo .rete");
+  if (rete) {
+    const NS = "http://www.w3.org/2000/svg", R = Math.random, nodi = [];
+    for (let k = 0; k < 30; k++) { const a = R() * Math.PI * 2, d = Math.sqrt(R()); nodi.push([50 + Math.cos(a) * d * 48, 50 + Math.sin(a) * d * 46]); }
+    const fatti = new Set();
+    const lega = (i, j) => {
+      const key = i < j ? i + "-" + j : j + "-" + i; if (i === j || fatti.has(key)) return; fatti.add(key);
+      const [x1, y1] = nodi[i], [x2, y2] = nodi[j], cx = (x1 + x2) / 2 + (R() - .5) * 14, cy = (y1 + y2) / 2 + (R() - .5) * 14;
+      const q = document.createElementNS(NS, "path"); q.setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+      q.setAttribute("pathLength", "1"); q._r = R() * 0.5; q.style.setProperty("--d", (R() * 3).toFixed(2) + "s"); rete.appendChild(q);
+    };
+    nodi.forEach((n, i) => {
+      nodi.map((m, j) => [Math.hypot(m[0] - n[0], m[1] - n[1]), j]).sort((a, b) => a[0] - b[0]).slice(1, 3).forEach(([, j]) => lega(i, j));
+      if (R() < .25) lega(i, Math.floor(R() * nodi.length));
+    });
+    nodi.forEach(([x, y]) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", ".9"); c._r = .15 + R() * .6; rete.appendChild(c); });
+  }
   const saette = document.querySelector(".dime .saette");
   if (saette) {
     const NS = "http://www.w3.org/2000/svg", R = Math.random;
@@ -2463,6 +2489,15 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         testa.style.setProperty("--x", "0%"); testa.style.setProperty("--y", "0%"); testa.style.setProperty("--rr", "var(--r)");
         if (soglia) soglia.setAttribute("intercept", (-7.5 + p * 6.2).toFixed(3));
         testa.style.filter = p < 1 ? `url(#materia) blur(${((1 - p) * 5).toFixed(1)}px) sepia(${(1 - p).toFixed(2)})` : "";
+      } else if (eff === "rizoma") {
+        // i fili crescono col procedere, ognuno col suo ritardo; lui affiora quando la rete è quasi fatta
+        testa.style.opacity = p > 0.02 ? 1 : 0;
+        testa.style.setProperty("--x", "0%"); testa.style.setProperty("--y", "0%"); testa.style.setProperty("--rr", "var(--r)");
+        t.fili = t.fili || [...testa.querySelectorAll(".rete path")]; t.nodi = t.nodi || [...testa.querySelectorAll(".rete circle")];
+        t.fili.forEach(f => { const q = Math.max(0, Math.min(1, (p - f._r) / 0.45)); f.style.strokeDashoffset = (1 - q).toFixed(3); });
+        t.nodi.forEach(c => { c.style.opacity = p > c._r ? 1 : 0; });
+        const io = testa.querySelector("img"); io.style.opacity = Math.max(0, Math.min(1, (p - 0.35) / 0.5)).toFixed(3);
+        testa.classList.toggle("arrivato", p >= 1);
       } else if (eff === "sbuca") {
         testa.style.opacity = p > 0.02 ? 1 : 0;
         testa.style.setProperty("--x", (dir * (1 - p) * 100).toFixed(2) + "%");
