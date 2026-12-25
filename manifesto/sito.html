@@ -1199,7 +1199,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* un'incisione vera, stampata a due colori: il frantoio di Stradano, fine Cinquecento */
 .visite .w > div:first-child{position:relative}
 .inc-olio{position:absolute;right:0;top:52%;width:min(310px,52%);transform:rotate(3deg);box-shadow:10px 10px 0 #000;border:3px solid var(--paper);pointer-events:none}
-.inc-olio img{display:block;width:100%;height:auto}
+.inc-olio{overflow:hidden}
+.inc-olio img{display:block;width:100%;height:auto;transform:translateY(-104%)}
+/* quando la sezione entra in vista, la stampa scende nella cornice in poco più di un secondo, con un piccolo rimbalzo */
+.inc-olio.dentro img{animation:stampa-entra 1.3s cubic-bezier(.2,.9,.3,1.15) forwards}
+@keyframes stampa-entra{0%{transform:translateY(-104%)}70%{transform:translateY(3%)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.inc-olio img{transform:none}.inc-olio.dentro img{animation:none}}
 @media(max-width:820px){.inc-olio{top:6px;width:min(220px,44%)}}
 .per{border-top:3px solid var(--paper);padding:20px 0 26px;font:400 clamp(28px,6vw,84px)/1 var(--d);text-transform:uppercase;overflow:hidden;white-space:nowrap}
 .per span{display:inline-block;color:var(--ice)}
@@ -2149,6 +2154,9 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   if (!fermo) { scivolaTitoli(); addEventListener("scroll", () => requestAnimationFrame(scivolaTitoli), { passive: true }); }
 
   // la mini-visita: il mouse gira lo sguardo; scorrendo, il giorno diventa notte
+  // l'incisione del frantoio entra nella cornice ogni volta che la sezione torna in vista
+  const incO = document.querySelector(".inc-olio");
+  if (incO) new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) incO.classList.add("dentro"); else if (e.boundingClientRect.top > 0) incO.classList.remove("dentro"); } }, { threshold: .35 }).observe(incO);
   const g3 = document.getElementById("giro-3d"), ora3 = document.getElementById("ora-3d");
   if (g3) {
     g3.addEventListener("pointermove", e => {
