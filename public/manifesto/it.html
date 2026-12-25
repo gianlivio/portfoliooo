@@ -483,12 +483,16 @@ img.mul{filter:none!important}
 .comparsa .rizo img{position:relative;z-index:1;opacity:0}
 .comparsa .rizo .rete{position:absolute;left:-70%;top:-55%;width:240%;height:210%;z-index:2;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.comparsa .rizo img{opacity:1}}
-/* Dimebag entra da destra e si lascia dietro una scia: il blu e, dentro, i fulmini gialli della sua Dean From Hell; fermo, la scia si ritira */
+/* Dimebag entra da destra e lascia lungo la strada copie di sé blu elettrico, come in una foto a lampi: i fulmini gialli della sua Dean From Hell saltano da una copia all'altra fino a lui; le copie si spengono in tre secondi */
 .comparsa .dime{overflow:visible}
 /* entra da fuori pagina: la sua comparsa non lo taglia al bordo della colonna (la pagina resta comunque senza scorrimento laterale) */
 .comparsa:has(.dime){overflow:visible}
+/* la sezione taglierebbe lui e le copie dove comincia la fascia di Granada: in verticale lo lascia uscire */
+section.pl:has(.dime){overflow:clip visible}
 .comparsa .dime img{filter:drop-shadow(0 0 7px #2b7bff) drop-shadow(0 0 16px rgba(10,60,255,.7))}
-.scia-dime{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:8;pointer-events:none;display:none}
+.comparsa .dime.eco{opacity:0;transition:none}
+.comparsa .dime.eco img{filter:grayscale(1) brightness(.9) sepia(1) hue-rotate(178deg) saturate(7) drop-shadow(0 0 10px #2b7bff) drop-shadow(0 0 22px rgba(20,90,255,.85))}
+.scia-dime{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9;pointer-events:none;display:none}
 @media(prefers-reduced-motion:reduce){.scia-dime{display:none!important}}
 /* Abbath, a posto: scatti, lampi in negativo, canali staccati, ogni tanto ridotto a una striscia */
 .comparsa[data-effetto="disturbo"] .testa.arrivato{animation:bm-scuoti 2.6s steps(1) infinite,bm-lampo 3.7s steps(1) infinite}
@@ -576,7 +580,7 @@ img.mul{filter:none!important}
         <summary>Una selezione delle consegne</summary>
         <ul id="tutte"></ul>
       </details>
-      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><canvas class="scia-dime"></canvas><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><img width="473" height="914" src="/manifesto/foto/comparsa-dimebag.webp" loading="lazy" alt=""></figure></div>
+      <div class="comparsa dx" data-effetto="folgore" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><canvas class="scia-dime"></canvas><figure class="cmp testa dime" style="--w:clamp(190px,13vw,220px);--r:6deg;--ty:18%;right:22%"><img width="473" height="914" src="/manifesto/foto/comparsa-dimebag.webp" loading="lazy" alt=""></figure></div>
     </div>
   </div>
   <div class="consegne" aria-hidden="true">
@@ -2521,7 +2525,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const cc = [...document.querySelectorAll(".comparsa")];
   if (!cc.length) return;
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const N = 9, S = 6, soglia = document.getElementById("materia-a");
+  const N = 9, S = 6, ECHI = 5, soglia = document.getElementById("materia-a");
   // il mosaico: la foto divisa in tessere; ogni tessera ha il suo turno, dal centro verso i bordi, e si posa al suo posto
   let mosaico = null;
   { const fig = document.querySelector(".mosaico");
@@ -2666,62 +2670,58 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (vista) pezzi.forEach((el, k) => { if (el._fermo !== false) setTimeout(() => cadi(el, k), k * 1600 + R() * 1200); });
     }).observe(pioggia);
   }
-  // la scia di Dimebag: dove era negli ultimi 0,55 s, dietro di lui, un fumo blu con dentro fulmini ramificati;
-  // si allunga mentre entra e si ritira quando si ferma
-  const sciaD = document.querySelector(".scia-dime"), dime = document.querySelector(".dime");
-  if (sciaD && dime && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    // la tela sta nel corpo della pagina, sotto le comparse (z 9) e sopra le sezioni: la comparsa la taglierebbe ai suoi bordi
-    const osservato = sciaD.closest(".comparsa").parentElement; document.body.appendChild(sciaD);
-    const cx = sciaD.getContext("2d"), R = Math.random, MEMORIA = 650;
-    let storia = [], vivo = false, ultimiF = 0, fulmini = [], dpr = 1;
+  // Dimebag: le copie blu si spengono in VITA ms; fra una copia e l'altra, e dall'ultima a lui, saltano fulmini gialli
+  // da una paletta della chitarra all'altra (tela fissa nel corpo della pagina, sopra le figure, sotto la testata)
+  const sciaD = document.querySelector(".scia-dime");
+  let folgore = null;
+  if (sciaD && !fermo) {
+    document.body.appendChild(sciaD);
+    const cx = sciaD.getContext("2d"), R = Math.random, VITA = 3200;
+    let gira = false, ultimo = 0, lampi = [], dpr = 1;
     const misura = () => { dpr = Math.min(2, devicePixelRatio || 1); sciaD.width = innerWidth * dpr; sciaD.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    // un fulmine: da (x0,y0) verso destra per la lunghezza l, spezzato, con qualche ramo
-    const fulmine = (x0, y0, l, h) => {
-      const rami = []; const linea = (x, y, ang, lung, prof) => {
-        const pts = [[x, y]]; let fatto = 0;
-        while (fatto < lung) { const passo = 7 + R() * 14; ang += (R() - .5) * .9; ang = Math.max(-1.1, Math.min(1.1, ang)); x += Math.cos(ang) * passo; y += Math.sin(ang) * passo; y = Math.max(y0 - h, Math.min(y0 + h, y)); fatto += passo; pts.push([x, y]);
-          if (prof < 2 && R() < .16) linea(x, y, ang + (R() < .5 ? -1 : 1) * (.5 + R() * .7), lung * (.2 + R() * .3), prof + 1); }
-        rami.push({ pts, prof });
-      };
-      linea(x0, y0, (R() - .5) * .8, l, 0); return rami;
+    const zigzag = (a, b, h) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, n = Math.max(4, Math.round(d / 16));
+      const pts = [a]; for (let k = 1; k < n; k++) { const f = k / n, off = (R() - .5) * h * Math.sin(f * Math.PI); pts.push([a[0] + dx * f + nx * off, a[1] + dy * f + ny * off]); }
+      pts.push(b); const rami = [];
+      for (let k = 2; k < pts.length - 2; k++) if (R() < .18) { const [x, y] = pts[k], ang = Math.atan2(dy, dx) + (R() < .5 ? -1 : 1) * (.6 + R() * .7), l = d * (.12 + R() * .18); rami.push([[x, y], [x + Math.cos(ang) * l * .5 + (R() - .5) * 10, y + Math.sin(ang) * l * .5 + (R() - .5) * 10], [x + Math.cos(ang) * l, y + Math.sin(ang) * l]]); }
+      return { pts, rami };
+    };
+    const traccia = (pts, larg, a) => {
+      cx.beginPath(); pts.forEach(([x, y], k) => k ? cx.lineTo(x, y) : cx.moveTo(x, y));
+      cx.globalAlpha = a; cx.shadowColor = "#FFC400"; cx.shadowBlur = larg * 5; cx.strokeStyle = "#FFC400"; cx.lineWidth = larg; cx.stroke();
+      cx.shadowBlur = 0; cx.strokeStyle = "#FFF8C8"; cx.lineWidth = Math.max(1, larg * .4); cx.stroke();
     };
     const giro = now => {
-      if (!vivo) return; requestAnimationFrame(giro);
-      const f = dime.getBoundingClientRect();
-      if (!f.width) return;
-      const x = f.left + f.width * .62, y = f.top + f.height * .5;
-      storia.push({ t: now, x }); storia = storia.filter(q => now - q.t < MEMORIA);
-      const fine = Math.max(...storia.map(q => q.x)), L = Math.max(0, Math.min(fine, innerWidth + 60) - x);
-      if (L < 6) { if (sciaD.style.display !== "none") { cx.clearRect(0, 0, innerWidth, innerHeight); sciaD.style.display = "none"; } return; }
+      const c = sciaD._c || (sciaD._c = tutte.find(t => t.eff === "folgore"));
+      if (!c) { gira = false; return; }
+      const nodi = c.copie.filter(q => q._t && now - q._t < VITA).map(q => ({ el: q, a: 1 - (now - q._t) / VITA }));
+      c.copie.forEach(q => { q.style.opacity = q._t ? Math.max(0, .85 * (1 - (now - q._t) / VITA)).toFixed(3) : 0; });
+      if (!nodi.length) { cx.clearRect(0, 0, innerWidth, innerHeight); sciaD.style.display = "none"; gira = false; return; }
       if (sciaD.style.display !== "block") { sciaD.style.display = "block"; misura(); }
       cx.clearRect(0, 0, innerWidth, innerHeight);
-      const h = f.height, t = now / 1000, forza = Math.min(1, L / (h * .6));
-      // il fumo blu: nuvole morbide lungo la scia, più dense vicino a lui
-      const colori = ["40,120,255", "90,200,255", "20,70,230", "60,160,255"];
-      for (let k = 0; k < 16; k++) {
-        const u = k / 15, px = x + u * L + Math.sin(t * 2.1 + k * 1.7) * h * .06, py = y + Math.sin(t * 1.6 + k * 2.3) * h * .14;
-        const rr = h * (.6 - .3 * u) * (.8 + .2 * Math.sin(t * 3 + k)), a = .5 * Math.pow(1 - u, .9) * forza;
-        const g = cx.createRadialGradient(px, py, 0, px, py, rr); g.addColorStop(0, `rgba(${colori[k % 4]},${a.toFixed(3)})`); g.addColorStop(1, `rgba(${colori[k % 4]},0)`);
-        cx.fillStyle = g; cx.beginPath(); cx.arc(px, py, rr, 0, 6.29); cx.fill();
+      const centro = el => { const f = el.getBoundingClientRect(); return [f.left + f.width * .78, f.top + f.height * .3, f.height]; }; // la paletta della chitarra
+      const punti = nodi.map(n => [...centro(n.el), n.a]);
+      const lui = centro(c.testa); punti.sort((a, b) => b[0] - a[0]); // da destra (le prime lasciate) verso di lui
+      const h = lui[2] || 200;
+      // i fulmini: a scatti, fra copie vicine e dall'ultima copia a lui
+      if (now - ultimo > 70 + R() * 70) { ultimo = now; lampi = [];
+        const catena = [...punti, [lui[0], lui[1], lui[2], 1]];
+        for (let k = 0; k < catena.length - 1; k++) if (R() < .8) lampi.push({ ...zigzag([catena[k][0], catena[k][1]], [catena[k + 1][0], catena[k + 1][1]], h * .35), a: Math.min(catena[k][3], catena[k + 1][3]) * (.65 + R() * .35) });
       }
-      // i fulmini, dentro la scia: si ridisegnano a scatti
-      if (now - ultimiF > 70 + R() * 60) { ultimiF = now; fulmini = Array.from({ length: 1 + Math.round(forza * 2.4) }, () => ({ dy: (R() - .5) * h * .5, l: L * (.55 + R() * .45), a: .6 + R() * .4 })); fulmini.forEach(q => q.rami = fulmine(0, 0, q.l, h * .42)); }
-      cx.globalCompositeOperation = "source-over"; cx.lineCap = "round"; cx.lineJoin = "round";
-      for (const q of fulmini) for (const ramo of q.rami) {
-        cx.beginPath(); ramo.pts.forEach(([px, py], i) => { const X = x + px, Y = y + q.dy + py; if (X > x + L + 10) return; i ? cx.lineTo(X, Y) : cx.moveTo(X, Y); });
-        cx.globalAlpha = q.a * forza * (ramo.prof ? .7 : 1);
-        cx.shadowColor = "#FFC400"; cx.shadowBlur = 12; cx.strokeStyle = "#FFC400"; cx.lineWidth = ramo.prof ? 1.6 : 3; cx.stroke();
-        cx.shadowBlur = 0; cx.strokeStyle = "#FFF8C8"; cx.lineWidth = ramo.prof ? .6 : 1.2; cx.stroke();
-      }
+      cx.lineCap = "round"; cx.lineJoin = "round";
+      const larg = Math.max(2.6, h * .016);
+      for (const l of lampi) { traccia(l.pts, larg, l.a); for (const r of l.rami) traccia(r, larg * .55, l.a * .75); }
       cx.globalAlpha = 1;
+      requestAnimationFrame(giro);
     };
+    folgore = () => { if (!gira) { gira = true; requestAnimationFrame(giro); } };
     addEventListener("resize", () => { if (sciaD.style.display === "block") misura(); });
-    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !vivo) { vivo = true; storia = []; requestAnimationFrame(giro); } if (!v) { vivo = false; sciaD.style.display = "none"; } }, { rootMargin: "300px 0px" }).observe(osservato);
   }
   const tutte = cc.map(c => {
     const testa = c.querySelector(".testa"), eff = c.dataset.effetto, dir = c.classList.contains("dx") ? 1 : -1;
     const copie = [];
     if (!fermo && eff === "scia") for (let k = 0; k < N; k++) { const q = testa.cloneNode(true); q.classList.remove("testa"); c.insertBefore(q, testa); copie.push(q); }
+    if (!fermo && eff === "folgore") for (let k = 0; k < ECHI; k++) { const q = testa.cloneNode(true); q.classList.remove("testa"); q.classList.add("eco"); q._q = (k + 1) / (ECHI + 1) * .94; q._t = 0; c.insertBefore(q, testa); copie.push(q); }
     if (!fermo && eff === "fette") for (let k = 0; k < S; k++) { const q = testa.cloneNode(); q.classList.remove("testa"); q.style.clipPath = `inset(${(k * 100 / S).toFixed(2)}% 0 ${(100 - (k + 1) * 100 / S).toFixed(2)}% 0)`; c.insertBefore(q, testa); copie.push(q); }
     return { c, testa, eff, dir, copie };
   });
@@ -2770,6 +2770,22 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         testa.style.setProperty("--x", "0%"); testa.style.setProperty("--y", "0%"); testa.style.setProperty("--rr", "var(--r)");
         rizoP = p;
         testa.querySelector("img").style.opacity = Math.max(0, Math.min(1, (p - 0.55) / 0.45)).toFixed(3);
+      } else if (eff === "folgore") {
+        testa.style.opacity = p > 0.02 ? 1 : 0;
+        const da = +t.c.dataset.da || 100, giro = +t.c.dataset.giro || 0;
+        const posa = (el, q) => { const u = 1 - q;
+          el.style.setProperty("--x", (dir * u * da).toFixed(2) + "%");
+          el.style.setProperty("--y", giro ? (Math.sin(u * Math.PI * 3) * giro).toFixed(2) + "%" : "0%");
+          el.style.setProperty("--rr", giro ? `calc(var(--r) + ${(Math.sin(u * Math.PI * 2) * giro * 3).toFixed(2)}deg)` : "var(--r)"); };
+        posa(testa, p);
+        // ogni copia resta dove lui è passato; la lascia quando ci passa, la riprende se si torna su
+        // le copie si lasciano solo nel tratto di strada che si vede: sul telefono lui parte fuori schermo
+        if (t.vw !== innerWidth) { t.vw = innerWidth; const f = testa.getBoundingClientRect(), w = f.width || 1, sx = f.left - dir * (1 - p) * da / 100 * w;
+          const qv = Math.max(0.08, Math.min(0.6, 1 - (dir > 0 ? innerWidth - sx - w * 0.55 : sx + w * 0.45) / (w * da / 100)));
+          copie.forEach((q, k) => { q._q = qv + (0.93 - qv) * k / Math.max(1, copie.length - 1); }); }
+        const ora = performance.now();
+        copie.forEach(q => { if (p >= q._q) { if (!q._t) { q._t = ora; posa(q, q._q); } } else { q._t = 0; q.style.opacity = 0; } });
+        if (folgore) folgore();
       } else if (eff === "sbuca") {
         testa.style.opacity = p > 0.02 ? 1 : 0;
         // da quanto lontano parte (in % della sua larghezza) e quanto ondeggia mentre entra
