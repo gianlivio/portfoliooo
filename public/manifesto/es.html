@@ -137,7 +137,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .sticker small{display:block;font:500 12px var(--m);text-transform:none;margin-top:8px}
 @keyframes dondola{50%{transform:rotate(-2deg) scale(1.04)}}
 .volanti{position:absolute;inset:0;pointer-events:none}
-.scia{position:absolute;width:clamp(120px,13vw,200px);pointer-events:none;z-index:3;transform:translate(-50%,-50%) rotate(var(--r));animation:scia 1.4s ease-out forwards}
+.scia{position:absolute;width:clamp(64px,6.5vw,104px);pointer-events:none;z-index:3;transform:translate(-50%,-50%) rotate(var(--r));animation:scia 1.4s ease-out forwards}
 .scia img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
 @keyframes scia{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.3)}15%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.05)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-30%) rotate(var(--r)) scale(.9)}}
 .volanti img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
@@ -2375,15 +2375,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 
   // in copertina, il mouse lascia una scia di oggetti
   const cover = document.querySelector(".cover");
-  // la scia in copertina: le macchine per fare musica
-  const tutte = ["revolution", "tb303", "esx", "digitakt", "analog4", "octatrack"].map(n => foto("scia-" + n));
-  let ux = 0, uy = 0, vivi = 0;
+  // la scia in copertina: le macchine per fare musica e le cose della stanza, piccole, pescate da un sacco perché non tornino subito le stesse
+  const tutte = ["revolution", "tb303", "esx", "digitakt", "analog4", "octatrack"].map(n => foto("scia-" + n))
+    .concat(["stanza-vinile", "stanza-chitarra-rosa", "stanza-maschera1", "stanza-bcrich", "stanza-acchiappasogni", "stanza-giradischi", "stanza-chitarra", "stanza-maschera2", "stanza-lespaul", "stanza-mook", "stanza-disco", "stanza-maschera3"].map(n => `<img src="/manifesto/foto/${n}.webp" alt="" draggable="false">`));
+  let ux = 0, uy = 0, vivi = 0, sacco = [];
+  const pesca = () => { if (!sacco.length) sacco = tutte.slice().sort(() => Math.random() - .5); return sacco.pop(); };
   const lascia = (x, y) => {
     if (vivi > 9) return;
     const r = cover.getBoundingClientRect();
     const el = document.createElement("span");
     el.className = "scia";
-    el.innerHTML = tutte[Math.floor(Math.random() * tutte.length)];
+    el.innerHTML = pesca();
     el.style.left = (x - r.left) + "px"; el.style.top = (y - r.top) + "px";
     el.style.setProperty("--r", (Math.random() * 50 - 25).toFixed(0) + "deg");
     cover.appendChild(el); vivi++;
