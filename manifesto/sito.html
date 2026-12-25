@@ -584,7 +584,9 @@ img.mul{filter:none!important}
 .colonne .testo p:first-child::first-letter{float:left;font:700 64px/.8 var(--gi);margin:4px 8px 0 0}
 figure{margin:0}
 figure .foto{height:clamp(300px,36vw,460px);overflow:hidden;border:1px solid #151515}
-figure img{width:100%;display:block;animation:pagina 26s ease-in-out infinite alternate}
+/* lo scorrimento della schermata vale solo per la foto dell'Osservatorio, non per le altre figure della pagina */
+figure img{width:100%;display:block}
+figure .foto img{animation:pagina 26s ease-in-out infinite alternate}
 @keyframes pagina{to{transform:translateY(calc(-100% + clamp(300px,36vw,460px)))}}
 figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .cifra-g{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
