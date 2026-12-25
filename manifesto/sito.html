@@ -614,7 +614,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .titolo-collage h2 em{font-style:normal;background:linear-gradient(transparent 55%,#FF3B1F 55% 90%,transparent 90%)}
 @media(max-width:820px){.decoupage{height:640px}}
 </style>
-<div class="fascia-v f-granada" data-verso="1" data-oggetti="estrella,tostada:.55,paco,jamon:.8,melograno:.67,alhambra" aria-hidden="true"><div class="scorre"></div></div>
+<div class="fascia-v f-granada" data-verso="1" data-oggetti="estrella,tostada:.55,paco,ensaimada:.4,jamon:.8,melograno:.67,panaderia:.17,alhambra" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-perfo" style="--dopo:#FBFAF6" aria-hidden="true"></div>
 <section class="gi" id="osservatorio">
   <div class="w">
@@ -1403,6 +1403,9 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .f-granada .scorre img{margin-right:clamp(-150px,-15vh,-70px)}
 /* l'Alhambra fa da sfondo: gli altri oggetti le vanno davanti, accavallati */
 .f-granada .scorre img{position:relative;z-index:2}
+/* l'insegna della Panadería María appesa in alto sulle mura dell'Alhambra; l'ensaimada come cuscino sotto Paco de Lucía */
+.f-granada .scorre img[src*="fila-panaderia"]{align-self:flex-start;margin-top:calc(var(--alt) * .06);z-index:3;margin-left:calc(var(--alt) * -.15);margin-right:calc(var(--alt) * -.9);transform:rotate(-2deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.3))}
+.f-granada .scorre img[src*="fila-ensaimada"]{z-index:3;margin-left:calc(var(--alt) * -.78)}
 .f-granada .scorre img[src*="fila-alhambra"]{z-index:1;margin-left:clamp(-260px,-26vh,-110px);margin-right:clamp(-300px,-30vh,-130px)}
 /* sul telefono le fasce si abbassano e corrono più svelte: in una discesa passano tutti */
 @media(max-width:700px){
@@ -1418,7 +1421,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 </style>
 <script>
 {
-  const DIM = {"arancia":[917,923],"olio":[360,951],"fico":[1332,989],"moro1":[574,938],"moro2":[580,927],"melograno":[868,885],"alhambra":[1648,862],"tortellino":[694,459],"torri":[434,520],"portico":[521,520],"mortadella":[583,431],"romero":[451,520],"paco":[1008,735],"carretto":[358,292],"rosa":[373,324],"jamon":[841,541],"tostada":[760,782],"estrella":[484,854],"nettuno":[152,434],"sirena":[327,569],"marconi":[1500,823],"tiziana":[873,720],"wanna":[536,462],"willi":[882,718]};
+  const DIM = {"arancia":[917,923],"olio":[360,951],"fico":[1332,989],"moro1":[574,938],"moro2":[580,927],"melograno":[868,885],"alhambra":[1648,862],"tortellino":[694,459],"torri":[434,520],"portico":[521,520],"mortadella":[583,431],"romero":[451,520],"paco":[1008,735],"ensaimada":[585,431],"panaderia":[1000,146],"carretto":[358,292],"rosa":[373,324],"jamon":[841,541],"tostada":[760,782],"estrella":[484,854],"nettuno":[152,434],"sirena":[327,569],"marconi":[1500,823],"tiziana":[873,720],"wanna":[536,462],"willi":[882,718]};
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const file = [...document.querySelectorAll(".fascia-v")].map(f => {
     const riga = f.querySelector(".scorre");
