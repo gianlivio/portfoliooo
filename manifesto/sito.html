@@ -42,10 +42,13 @@
 :root{--ice:#9FEAFF;--red:#FF3B1F;--night:#0B0E2A;--paper:#F1ECE0;--ink:#121212;--olive:#6E7A1E;--giallo:#FFD23F;--rosa:#FFC9D6;--d:'Anton',Impact,'Arial Narrow',sans-serif;--s:'Archivo',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;--st:'Big Shoulders Stencil Display','Anton',sans-serif;--se:'Instrument Serif',Georgia,serif;--gi:'Newsreader',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
+@media(max-width:700px){html{scroll-padding-top:100px}}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--s);overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-weight:400;margin:0}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media(min-width:2000px){.w{max-width:min(78vw,1900px)}body{font-size:19px}}
+@media(min-width:2600px){body{font-size:20px}}
 .ticker,.fascia{overflow:hidden;white-space:nowrap}
 .giro{display:inline-flex;align-items:center;animation:scorre var(--t,40s) linear infinite}.giro.indietro{animation-direction:reverse}
 @keyframes scorre{to{transform:translateX(-50%)}}
@@ -70,6 +73,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 .top .stanza .pc{white-space:pre}
 @media(max-width:360px){.top .w{padding-inline:10px!important}.top nav a{white-space:nowrap}.top b{font-size:15px}.top nav{gap:7px!important;font-size:12px!important}.top .lingue{font-size:11px!important}.top .w{gap:7px!important}}
 @media(max-width:700px){.top nav .via,.top .stanza .pc{display:none}.top .lingue{font-size:12px;opacity:.85;white-space:nowrap}.top .w{flex-wrap:nowrap;gap:10px}.top b{font-size:17px;white-space:nowrap}.top nav{gap:10px;flex-wrap:nowrap;font-size:13px}.stanza{padding:6px 8px}}
+/* telefono: le sezioni (Lavori, Visite 3D, Scrivimi) in una seconda riga della testata; sugli schermi da toccare i link alti almeno 40-44 px */
+@media(max-width:700px){.top nav{display:contents}.top .w{flex-wrap:wrap;row-gap:0;padding-top:2px!important;padding-bottom:4px!important}.top .w::after{content:"";order:1;flex-basis:100%;height:0}.top nav .via{display:inline-flex;order:2;min-height:38px!important;font-size:13px}.top nav .via+.via{margin-left:4px}.top nav .stanza{order:3;margin-left:auto;min-height:36px!important;align-self:center}}
+@media(hover:none){.top nav a{min-height:44px}.top .lingue a{padding:0 5px;margin:0 -2px}.schede-pl button{min-height:44px!important;box-sizing:border-box}.tema-pl{padding:8px 10px!important}.titoli button{min-height:44px}}
+/* le linguette degli altri lavori stanno sopra il timbro «lavori», che scivola */
+.titoli{position:relative;z-index:3}
 /* La cornice: una riga che scorre sotto la testata e la firma sui fianchi, solo sui computer; ferma per chi chiede meno movimento */
 .cornice{display:none}
 html.in-vetrina .top,html.in-vetrina .cornice{display:none!important}
@@ -508,6 +516,8 @@ img.mul{filter:none!important}
 @keyframes urlo{0%,60%,100%{scale:1;translate:0 0}64%{scale:1.38;translate:0 -8px}67%{translate:-6px -8px}70%{translate:6px -8px}73%{translate:-6px -6px}76%{scale:1.34;translate:5px -6px}80%{translate:-3px -4px}88%{scale:1;translate:0 0}}
 @keyframes grido{0%,60%,90%,100%{transform:rotate(12deg) scale(0)}65%,84%{transform:rotate(12deg) scale(1)}70%{transform:rotate(4deg) scale(1.15)}76%{transform:rotate(16deg) scale(1.05)}}
 @media(max-width:700px){.giunto .occhialoni{width:calc(var(--w) * .8)}}
+/* sugli schermi da toccare gli altri lavori si vedono come sezione: le schede finiscono più in basso, così gli occhialoni della pellicola non coprono «Visita il sito» e «Cosa ho fatto» */
+@media(hover:none),(max-width:1023px){.altri .giostra .slide{padding-bottom:calc(clamp(180px,20vw,300px) * .5 + 34px)}}
 @media(prefers-reduced-motion:reduce){.giunto .occhialoni,.giunto .occhialoni .vortice,.giunto .occhialoni::after{animation:none}}
 </style>
 <div class="giunto g-nastro" aria-hidden="true"></div>
@@ -604,7 +614,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .pz.bn img{filter:grayscale(1) contrast(1.35)}
 .pz.rosso img{filter:grayscale(1) contrast(1.2) sepia(1) hue-rotate(-50deg) saturate(3.2)}
 .pz.giornale .foglio > a{display:block;background:#F7F2E5;color:#151515;text-decoration:none;padding:12px 14px 14px;clip-path:var(--taglio)}
-.pz.giornale .testata-p{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #151515;padding-bottom:4px;font:700 11px var(--m);text-transform:uppercase;letter-spacing:.04em}
+.pz.giornale .testata-p{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #151515;padding-bottom:4px;font:700 12px var(--m);text-transform:uppercase;letter-spacing:.04em}
 .pz.giornale b{display:block;font:700 clamp(17px,1.7vw,24px)/1.08 var(--gi);margin-top:7px;letter-spacing:-.01em}
 .pz.giornale.nero .foglio > a{background:#151515;color:#F7F2E5}
 .pz.giornale.nero .testata-p{border-color:#F7F2E5}
@@ -613,17 +623,20 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .titolo-collage h2{display:inline;background:#FBFAF6;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .22em;font:700 clamp(28px,4.6vw,68px)/1.22 var(--gi);letter-spacing:-.02em;box-shadow:8px 8px 0 #151515}
 .titolo-collage h2 em{font-style:normal;background:linear-gradient(transparent 55%,#FF3B1F 55% 90%,transparent 90%)}
 @media(max-width:820px){.decoupage{height:640px}}
+/* il collage è un livello a sé: i suoi z-index (il titolo a 9999) restano dentro e non passano sopra la barra in alto */
+.decoupage{isolation:isolate}
+/* il ritaglio sotto il mouse o col fuoco viene in primo piano, così ogni titolo si può aprire */
+.pz:hover,.pz:focus-within{z-index:9000!important}
 </style>
 <div class="fascia-v f-granada" data-verso="1" data-oggetti="ensaimada:.4,estrella,tostada:.55,paco,panaderia:.17,jamon:.8,melograno:.67,alhambra" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-perfo" style="--dopo:#FBFAF6" aria-hidden="true"></div>
 <section class="gi" id="osservatorio">
   <div class="w">
-    <div class="testata-g"><span>Lavoro 03 · Dati pubblici · open source</span><span>116 pagine · aggiornato ogni mese</span></div>
+    <div class="testata-g"><span>Lavoro 02 · Dati pubblici · open source</span><span>116 pagine · aggiornato ogni mese</span></div>
     <div class="decoupage" id="decoupage" aria-label="Collage di foto e titoli di giornale: sbarchi, politici, turisti">
       <div class="titolo-collage"><h2>Non ci danno fastidio gli immigrati: ci danno fastidio <em>i poveri</em></h2></div>
     </div>
     <p class="occhiello">Ogni giorno arrivano in Italia decine di migliaia di stranieri: in aereo, in treno, in nave da crociera, per lavoro, per studio, in vacanza. Nessuno la chiama emergenza. Lo diventa quando chi arriva è povero. Il discorso populista si accanisce su un fenomeno, lo sbarco, e lo mette al posto delle cause, che sono molte e sincroniche: prima che di numeri, è un problema di interpretazione. Per chi arriva povero c'è l'accoglienza, pagata con soldi pubblici: l'Osservatorio Accoglienza mostra come si spendono, dal 2015 al 2025.</p>
-    <div class="comparsa dx" data-effetto="fette" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-libri.webp" loading="lazy" alt="" style="--w:clamp(220px,32vw,500px);--r:4deg;--ty:-10%"></div>
     <div class="cifra-g"><b id="contratti">18 058</b><span>contratti pubblici, dal 2015 al 2025, da tre dataset ANAC</span></div>
     <span class="nota-a nota-gi">ognuno con la sua fonte</span>
     <div class="sbarchi-g" id="sbarchi">
@@ -681,7 +694,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 </section>
 <svg class="vh" aria-hidden="true"><filter id="sventola"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="9"><animate attributeName="baseFrequency" dur="5s" values="0.012 0.035;0.02 0.05;0.012 0.035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="spray"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
 <div class="fascia-v f-bologna" data-verso="-1" data-oggetti="wanna:.75,portico,tiziana:.85,tortellino:.6,nettuno:1.3,marconi:.7,portico,willi:.8,torri:1.15,mortadella:.62,sirena:1.1" aria-hidden="true"><div class="scorre"></div><div class="xm-asta" aria-hidden="true"><div class="xm-telo"><b>XM24</b></div></div></div>
-<div class="comparsa dx" data-effetto="mosaico" data-corsa=".55" aria-hidden="true"><figure class="cmp testa mosaico" style="--w:clamp(240px,30vw,460px);--r:-4deg;--ty:-70%;right:clamp(8px,6vw,110px)"><canvas class="tessere"></canvas><canvas class="energia"></canvas><b class="scritta-c">CANNABIS<i>✣</i>PROTECTIO</b><img src="foto/comparsa-cannabis.webp" alt="" hidden></figure></div>
+<div class="comparsa dx" data-effetto="mosaico" data-corsa=".4" data-uscita=".45" aria-hidden="true"><figure class="cmp testa mosaico" style="--w:clamp(240px,30vw,460px);--r:-4deg;--ty:-70%;right:clamp(8px,6vw,110px)"><canvas class="tessere"></canvas><canvas class="energia"></canvas><b class="scritta-c">CANNABIS<i>✣</i>PROTECTIO</b><img src="foto/comparsa-cannabis.webp" alt="" hidden></figure></div>
 
 
 <style>
@@ -1160,6 +1173,9 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .registro{transform:none}
   .registro .timbro{right:-4px}
 }
+
+/* nell'anteprima dell'indice la giostra è larga 840 px: i titoli si misurano sulla giostra (cqw), non sulla finestra (vw), sennò escono dalla colonna e vengono tagliati */
+@supports (container-type:inline-size){.giostra{container-type:inline-size}.slide h3{font-size:clamp(48px,6.6cqw,96px)}.s-ghigo h3{font-size:clamp(54px,7.4cqw,110px)}.s-livello h3{font-size:clamp(46px,6cqw,86px)}.s-ndn h3{font-size:clamp(46px,6cqw,88px)}.s-beauty h3{font-size:clamp(52px,7cqw,104px)}.s-violenza h3{font-size:clamp(40px,5cqw,72px)}.s-jty h3{font-size:clamp(44px,5.6cqw,84px)}.s-blog h3{font-size:clamp(46px,6cqw,90px)}.s-copy h3{font-size:clamp(56px,7.6cqw,112px)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="miele-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feBlend in="SourceGraphic" in2="g"/></filter></svg>
 <section class="altri" id="altri" aria-label="Altri lavori">
@@ -1170,6 +1186,8 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   <div class="titoli" id="titoli" role="tablist" aria-label="Scegli un lavoro"></div>
   <div id="riposo"><div class="giostra" id="giostra"><div class="binario" id="binario" tabindex="0" aria-label="Lavori: usa le frecce per scorrere"></div></div></div>
   <div class="avanza-g" aria-hidden="true"><i id="avanza-g"></i></div>
+  <!-- i tre libri dell'Osservatorio, in fondo agli altri lavori (sezione che c'è solo su telefono e tablet) -->
+  <div class="comparsa dx" data-effetto="fette" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-libri.webp" loading="lazy" alt="" style="--w:clamp(150px,26vw,320px);--r:4deg;--ty:-78%"></div>
 </section>
 </main>
 
@@ -1198,6 +1216,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .punto span{background:var(--ink);padding:6px 12px;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
 .punto:hover span,.punto:focus-visible span,.giro-3d:hover .punto span{opacity:1;transform:none}
 .ora-3d{position:absolute;right:14px;top:12px;z-index:2;font:500 13px var(--m);background:var(--ink);color:var(--paper);padding:4px 10px}
+@media(min-width:1500px){.giro-3d{max-width:1440px;margin-left:auto;margin-right:auto}}
 @media(max-width:820px){.giro-3d{aspect-ratio:4/3}.punto span{opacity:1;transform:none}}
 .visite .per .w{display:block;padding-top:0;padding-bottom:0}
 /* un'incisione vera, stampata a due colori: il frantoio di Stradano, fine Cinquecento */
@@ -1294,7 +1313,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @media(max-width:700px){.inc-cielo img{width:100%;height:auto}.inc-cielo{height:auto;width:62%;top:auto;bottom:10px;transform:rotate(-2deg);opacity:.35}.porta:hover .inc-cielo{transform:rotate(-2deg)}}
 .porta:hover h2 span{color:var(--red)}
 /* i crediti delle foto: un filo minuscolo che scorre in fondo */
-.crediti{background:var(--ink);color:#5c5c5c;font:400 9px/1 var(--m);overflow:hidden;white-space:nowrap;padding:5px 0}
+.crediti{background:var(--ink);color:#8a8a8a;font:400 12px/1.3 var(--m);overflow:hidden;white-space:nowrap;padding:5px 0}
 .crediti .fila{display:inline-flex;gap:3em;animation:crediti 140s linear infinite}
 .crediti .fila span{padding-right:3em}
 @keyframes crediti{to{transform:translateX(-50%)}}
@@ -2681,7 +2700,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     const vh = innerHeight;
     for (const t of tutte) {
       const top = t.c.getBoundingClientRect().top;
-      if (top > vh * 1.2 || top < -vh * 1.2) continue;
+      if (top > vh * 1.2 || top < -vh * 1.2) { if (t.eff === "mosaico" && mosaico && t.c.dataset.uscita && top < 0) mosaico(0); continue; }
       const p = Math.max(0, Math.min(1, (vh * (1 - (+t.c.dataset.inizio || 0)) - top) / (vh * (+t.c.dataset.corsa || 0.6))));
       const { testa, eff, dir, copie } = t;
       if (eff === "scia") {
@@ -2703,7 +2722,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
         testa.style.filter = p < 1 ? `url(#materia) blur(${((1 - p) * 5).toFixed(1)}px) sepia(${(1 - p).toFixed(2)})` : "";
       } else if (eff === "mosaico") {
         testa.style.opacity = 1; testa.style.setProperty("--x", "0%"); testa.style.setProperty("--y", "0%"); testa.style.setProperty("--rr", "var(--r)");
-        if (mosaico) mosaico(p);
+        // con data-uscita, continuando a scendere le tessere ripartono all'inverso e la figura si smaterializza
+        const us = +t.c.dataset.uscita || 0, cor = +t.c.dataset.corsa || 0.6;
+        const q = us ? Math.max(0, Math.min(1, (vh * us - top) / (vh * cor))) : 0;
+        if (mosaico) mosaico(Math.min(p, 1 - q));
       } else if (eff === "rizoma") {
         testa.style.opacity = p > 0.02 ? 1 : 0;
         testa.style.setProperty("--x", "0%"); testa.style.setProperty("--y", "0%"); testa.style.setProperty("--rr", "var(--r)");
