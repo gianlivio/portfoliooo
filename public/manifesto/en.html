@@ -143,6 +143,29 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .volanti img{width:100%;display:block;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.3))}
 .volanti span{position:absolute;width:calc(clamp(56px,8vw,120px) * var(--k,1));animation:vola var(--v,9s) ease-in-out infinite alternate}
 @keyframes vola{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(14deg)}}
+/* il mirino termico: una telecamera di sorveglianza che prova a riconoscermi e non ci riesce; le facce passano una nell'altra e la tavolozza cambia */
+.mirino{position:relative;justify-self:end;width:clamp(230px,25vw,340px);aspect-ratio:1;background:#0d0630;overflow:hidden;cursor:crosshair;box-shadow:6px 6px 0 var(--ink);font:500 11px/1 var(--m);color:#f2f0ff}
+.mirino canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mi-ang{position:absolute;width:22px;height:22px;border:2px solid currentColor;opacity:.85}
+.mi-ang.a1{left:10px;top:10px;border-right:0;border-bottom:0}.mi-ang.a2{right:10px;top:10px;border-left:0;border-bottom:0}
+.mi-ang.a3{left:10px;bottom:10px;border-right:0;border-top:0}.mi-ang.a4{right:10px;bottom:10px;border-left:0;border-top:0}
+.mi-croce{position:absolute;left:50%;top:44%;width:46px;height:46px;margin:-23px 0 0 -23px;border:1.5px solid rgba(242,240,255,.8);border-radius:50%;transition:left .35s ease-out,top .35s ease-out;pointer-events:none}
+.mi-croce::before,.mi-croce::after{content:"";position:absolute;background:rgba(242,240,255,.8)}
+.mi-croce::before{left:50%;top:-9px;bottom:-9px;width:1.5px;margin-left:-.75px}
+.mi-croce::after{top:50%;left:-9px;right:-9px;height:1.5px;margin-top:-.75px}
+.mi-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:mi-scan 5s linear infinite}
+@keyframes mi-scan{to{top:100%}}
+.mi-rec{position:absolute;left:18px;top:20px;color:#ff3b3b;animation:mi-rec 1.2s steps(1) infinite}
+@keyframes mi-rec{50%{opacity:0}}
+.mi-ora{position:absolute;right:18px;top:20px}
+.mi-temp{position:absolute;left:50%;top:19px;transform:translateX(-50%);font-size:13px}
+.mi-pal{position:absolute;left:18px;top:38px;font-size:10px;letter-spacing:.08em;opacity:.8}
+.mi-scala{position:absolute;right:14px;top:52px;bottom:78px;width:8px}
+.mi-id{position:absolute;left:12px;right:12px;bottom:12px;padding:7px 9px;background:rgba(7,6,26,.72);border:1px solid rgba(242,240,255,.35);line-height:1.45}
+.mi-id b{display:block;font-weight:500}
+.mi-id span{display:block;color:#ffcf5a}
+@media(prefers-reduced-motion:reduce){.mi-scan,.mi-rec{animation:none}}
+@media(max-width:760px){.mirino{width:min(64vw,260px)}}
 @media(max-width:760px){.cover .sotto{grid-template-columns:minmax(0,1fr)}.sticker{justify-self:start}}
 /* sul telefono la frase prende tutta la larghezza: i guanti e il tavolino scendono sotto, in una fascia loro */
 @media(max-width:700px){.cover .w{padding-bottom:92px}}
@@ -153,9 +176,96 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
     <div class="sotto">
       <p>Full stack web developer and semiotician. I design, build and maintain websites, e‑commerce stores and management software: integrations and APIs, tracking and data analysis, SEO and GEO, copy and content. Remote, as a digital nomad, in Italian, English and Spanish.</p>
+      <div class="mirino" id="mirino" role="img" aria-label="A surveillance thermal camera trying to recognise me, and failing">
+        <canvas width="300" height="300" aria-hidden="true"></canvas>
+        <span class="mi-ang a1"></span><span class="mi-ang a2"></span><span class="mi-ang a3"></span><span class="mi-ang a4"></span>
+        <span class="mi-croce" aria-hidden="true"></span><span class="mi-scan" aria-hidden="true"></span>
+        <span class="mi-rec" aria-hidden="true">● REC</span><span class="mi-ora" aria-hidden="true">00:00:00</span>
+        <span class="mi-temp" aria-hidden="true">36,8 °C</span><span class="mi-pal" aria-hidden="true">IRONBOW</span>
+        <span class="mi-scala" aria-hidden="true"></span>
+        <div class="mi-id" aria-hidden="true"><b></b><span></span></div>
+      </div>
     </div>
   </div>
 </section>
+<script>
+// il mirino termico: le facce (un solo file, una griglia 8 per 8 di riquadri da 240 px in toni di grigio) passano una nell'altra senza fermarsi;
+// i grigi diventano colori con la tavolozza del momento, che cambia ogni 12 secondi come sul display di una termocamera vera
+(() => {
+  const box = document.getElementById("mirino"); if (!box) return;
+  const cv = box.querySelector("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+  const croce = box.querySelector(".mi-croce"), ora = box.querySelector(".mi-ora"), temp = box.querySelector(".mi-temp"), pal = box.querySelector(".mi-pal");
+  const idB = box.querySelector(".mi-id b"), idS = box.querySelector(".mi-id span"), scala = box.querySelector(".mi-scala");
+  const lingua = document.documentElement.lang || "it";
+  const T = {
+    it: { cerca: "Identificazione in corso…", ruoli: ["sviluppatore", "semiologo", "olivicoltore", "produttore musicale", "nomade digitale", "copywriter"], virgola: "," },
+    en: { cerca: "Identifying subject…", ruoli: ["developer", "semiotician", "olive grower", "music producer", "digital nomad", "copywriter"], virgola: "." },
+    es: { cerca: "Identificando al sujeto…", ruoli: ["desarrollador", "semiólogo", "olivicultor", "productor musical", "nómada digital", "copywriter"], virgola: "," }
+  }[lingua] || null;
+  if (!T) return;
+  idB.textContent = T.cerca;
+  const N = 57, COL = 8, LATO = 240, S = 300;
+  // le tavolozze: punti di colore dal freddo al caldo
+  const TAV = [
+    ["IRONBOW", [[0, 4, 2, 24], [.25, 70, 10, 120], [.5, 200, 24, 90], [.7, 255, 110, 0], [.88, 255, 235, 90], [1, 255, 255, 255]]],
+    ["RAINBOW", [[0, 10, 0, 40], [.2, 40, 0, 160], [.4, 0, 140, 255], [.55, 0, 220, 120], [.7, 240, 230, 0], [.85, 255, 120, 0], [1, 255, 30, 30]]],
+    ["ARCTIC", [[0, 2, 6, 30], [.35, 10, 50, 140], [.6, 40, 150, 230], [.8, 150, 220, 255], [.92, 255, 200, 120], [1, 255, 255, 240]]],
+    ["LAVA", [[0, 0, 0, 0], [.3, 60, 0, 10], [.55, 180, 20, 0], [.75, 255, 90, 0], [.9, 255, 200, 60], [1, 255, 255, 200]]],
+    ["GREEN", [[0, 0, 8, 0], [.5, 20, 140, 40], [.85, 140, 255, 120], [1, 230, 255, 220]]],
+    ["WHITE HOT", [[0, 8, 8, 10], [1, 250, 250, 250]]]
+  ].map(([nome, punti]) => {
+    const lut = new Uint8ClampedArray(256 * 3);
+    for (let v = 0; v < 256; v++) {
+      const q = Math.round(v / 255 * 7) / 7;                    // a bande, come una termocamera
+      let i = 1; while (i < punti.length - 1 && q > punti[i][0]) i++;
+      const [a, ...ca] = punti[i - 1], [b, ...cb] = punti[i], t = Math.min(1, Math.max(0, (q - a) / (b - a)));
+      for (let c = 0; c < 3; c++) lut[v * 3 + c] = ca[c] + (cb[c] - ca[c]) * t;
+    }
+    const grad = "linear-gradient(" + punti.slice().reverse().map(([p, r, g, b]) => `rgb(${r},${g},${b}) ${(100 - p * 100).toFixed(0)}%`).join(",") + ")";
+    return { nome, lut, grad };
+  });
+  // per ogni faccia una ripartizione fissa fra i ruoli, che sommata fa 100
+  const quote = n => { let s = (n * 9301 + 49297) % 233280; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const v = T.ruoli.map(() => Math.pow(r(), 2.2)), t = v.reduce((a, b) => a + b, 0); return v.map(x => x / t * 100); };
+  box.addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); croce.style.left = ((e.clientX - r.left) / r.width * 100) + "%"; croce.style.top = ((e.clientY - r.top) / r.height * 100) + "%"; });
+  box.addEventListener("pointerleave", () => { croce.style.left = "50%"; croce.style.top = "44%"; });
+  const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const facce = new Image();
+  let pronto = false, visibile = true, t = 0, prec = performance.now(), ultimaTav = -1;
+  new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe(box);
+  const mix = new Uint8ClampedArray(256 * 3);
+  const disegna = () => {
+    // le due facce del momento, in grigio, una sopra l'altra
+    const q = t * 0.9, k = Math.floor(q), w = q - k, a = ((k % N) + N) % N, b = (a + 1) % N;
+    cx.globalAlpha = 1; cx.fillStyle = "#000"; cx.fillRect(0, 0, S, S);
+    const riq = i => [(i % COL) * LATO, Math.floor(i / COL) * LATO, LATO, LATO];
+    cx.drawImage(facce, ...riq(a), -S * 0.06, -S * 0.02, S * 1.12, S * 1.12);
+    cx.globalAlpha = w; cx.drawImage(facce, ...riq(b), -S * 0.06, -S * 0.02, S * 1.12, S * 1.12); cx.globalAlpha = 1;
+    // la tavolozza del momento, con una dissolvenza di un secondo e mezzo quando cambia
+    const ciclo = t / 12, ti = Math.floor(ciclo), f = Math.min(1, (ciclo - ti) * 12 / 1.5);
+    const P = TAV[((ti % TAV.length) + TAV.length) % TAV.length], Q = TAV[(((ti - 1) % TAV.length) + TAV.length) % TAV.length];
+    for (let i = 0; i < mix.length; i++) mix[i] = Q.lut[i] + (P.lut[i] - Q.lut[i]) * f;
+    const img = cx.getImageData(0, 0, S, S), d = img.data;
+    for (let i = 0; i < d.length; i += 4) { const v = d[i] * 3; d[i] = mix[v]; d[i + 1] = mix[v + 1]; d[i + 2] = mix[v + 2]; }
+    cx.putImageData(img, 0, 0);
+    if (ti !== ultimaTav) { ultimaTav = ti; pal.textContent = P.nome; scala.style.background = P.grad; }
+    // chi è: le tre percentuali più alte, che scivolano da una faccia all'altra
+    const qa = quote(a), qb = quote(b), m = qa.map((v, i) => [v + (qb[i] - v) * w, T.ruoli[i]]).sort((x, y) => y[0] - x[0]).slice(0, 3);
+    idS.textContent = m.map(([v, r]) => `${Math.round(v)}% ${r}`).join(" · ");
+    temp.textContent = (36.4 + 0.8 * (0.5 + 0.5 * Math.sin(t * 0.7))).toFixed(1).replace(".", T.virgola) + " °C";
+    const sec = Math.floor(t); ora.textContent = [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(v => String(v).padStart(2, "0")).join(":");
+  };
+  const giro = now => {
+    const dt = Math.max(0, Math.min(100, now - prec)) / 1000; prec = now;
+    if (pronto && visibile) { if (!fermo) t += dt; disegna(); }
+    if (!fermo) requestAnimationFrame(giro);
+  };
+  // il file delle facce si carica dopo il resto della pagina
+  const carica = () => { facce.onload = () => { pronto = true; if (fermo) disegna(); else requestAnimationFrame(giro); }; facce.src = "/manifesto/foto/mirino-facce.webp"; };
+  if (document.readyState === "complete") setTimeout(carica, 300); else addEventListener("load", () => setTimeout(carica, 300));
+})();
+</script>
+
 
 <style>
 /* i nastri: una tastiera di sigle, un nastro da cantiere, una fascia a retino cucita */
