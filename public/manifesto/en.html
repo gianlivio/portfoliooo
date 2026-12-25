@@ -1635,7 +1635,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   const SCENE = {
     bellelli: l => ({
       sfondo: "",
-      scena: `<div class="fx-sedie" aria-hidden="true">${sedie.slice(0, 10).map((x, k) => { const a = k / 10 * Math.PI * 2 + .3; return `<span class="ogg" style="--x:${(Math.cos(a) * 38).toFixed(1)}%;--y:${(Math.sin(a) * 34).toFixed(1)}%;--r:${rnd(-30, 30).toFixed(0)}deg;--d:${rnd(3.5, 6).toFixed(1)}s;--i:${k}">${x}</span>`; }).join("")}<div class="n">392<small>products with their Google category, in three languages</small></div><button class="rifai-s" type="button">Blow them up again</button></div>`,
+      scena: `<div class="fx-sedie" aria-hidden="true">${sedie.slice(0, 10).map((x, k) => { const a = k / 10 * Math.PI * 2 + .3; return `<span class="ogg" style="--x:${(Math.cos(a) * 38).toFixed(1)}%;--y:${(Math.sin(a) * 34).toFixed(1)}%;--r:${rnd(-30, 30).toFixed(0)}deg;--d:${rnd(3.5, 6).toFixed(1)}s;--i:${k}">${x}</span>`; }).join("")}<div class="n">392<small>products with their Google category, in three languages</small></div></div><button class="rifai-s" type="button">Blow them up again</button>`,
     }),
     "8fly": l => ({ sfondo: cielo8(), scena: `<span class="turbina-8" aria-hidden="true"><span class="calore"></span><img src="/manifesto/clienti/8fly-turbina.webp" loading="lazy" alt=""><span class="giri"></span><span class="etichetta-t">KingTech K-45G4</span></span>` }),
     sanires: l => ({
@@ -1733,7 +1733,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   document.addEventListener("click", e => {
     const b = e.target.closest(".rifai-s"); if (!b) return;
     e.stopPropagation(); e.preventDefault();
-    b.closest(".fx-sedie").querySelectorAll(".ogg").forEach(o => { o.style.animation = "none"; void o.offsetWidth; o.style.animation = ""; });
+    b.parentElement.querySelector(".fx-sedie").querySelectorAll(".ogg").forEach(o => { o.style.animation = "none"; void o.offsetWidth; o.style.animation = ""; });
   }, true);
   const CLASSE = { bellelli: "s-bellelli", "8fly": "s-8fly", sanires: "s-sanires", ghigomiranda: "s-ghigo", livellozero: "s-livello", futuraauthor: "s-auctorank", ndnluxury: "s-ndn", esh: "s-esh", beautybroker: "s-beauty", allstudios: "s-allstudia", violenza: "s-violenza", jointoyou: "s-jty", blog: "s-blog", copystudio: "s-copy", hetaweb: "s-heta" };
 
