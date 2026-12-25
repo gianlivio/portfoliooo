@@ -483,18 +483,13 @@ img.mul{filter:none!important}
 .comparsa .rizo img{position:relative;z-index:1;opacity:0}
 .comparsa .rizo .rete{position:absolute;left:-70%;top:-55%;width:240%;height:210%;z-index:2;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.comparsa .rizo img{opacity:1}}
-/* Dimebag con la sua chitarra intorno: un blu che aleggia e saette gialle */
+/* Dimebag entra da destra e si lascia dietro una scia: il blu e, dentro, i fulmini gialli della sua Dean From Hell; fermo, la scia si ritira */
 .comparsa .dime{overflow:visible}
-.comparsa .dime::before{content:"";position:absolute;inset:-12% -22% -4%;z-index:-2;background:radial-gradient(closest-side at 32% 38%,rgba(40,120,255,.75),#0000),radial-gradient(closest-side at 66% 30%,rgba(90,200,255,.6),#0000),radial-gradient(closest-side at 50% 70%,rgba(20,70,230,.65),#0000),radial-gradient(closest-side at 22% 72%,rgba(60,160,255,.45),#0000);background-size:70% 70%,60% 60%,75% 75%,55% 55%;background-repeat:no-repeat;background-position:10% 15%,85% 10%,50% 80%,10% 85%;filter:blur(14px);opacity:.85;animation:aleggia 11s ease-in-out infinite alternate}
-@keyframes aleggia{0%{background-position:10% 15%,85% 10%,50% 80%,10% 85%}33%{background-position:30% 5%,70% 35%,35% 70%,25% 60%}66%{background-position:5% 40%,95% 25%,65% 90%,0% 70%}100%{background-position:20% 25%,80% 0%,45% 60%,15% 95%}}
+/* entra da fuori pagina: la sua comparsa non lo taglia al bordo della colonna (la pagina resta comunque senza scorrimento laterale) */
+.comparsa:has(.dime){overflow:visible}
 .comparsa .dime img{filter:drop-shadow(0 0 7px #2b7bff) drop-shadow(0 0 16px rgba(10,60,255,.7))}
-.comparsa .dime .saette{position:absolute;left:-75%;right:-75%;top:-38%;bottom:-38%;width:250%;height:176%;z-index:-1;overflow:visible;pointer-events:none}
-.comparsa .dime .saette path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:saetta 2.8s linear infinite;animation-delay:var(--d,0s)}
-.comparsa .dime .saette .alone{stroke:#FFC400;stroke-width:1.5;opacity:.7;filter:blur(1.5px)}
-.comparsa .dime .saette .anima{stroke:#FFF8C8;stroke-width:.45}
-@keyframes saetta{0%{stroke-dashoffset:1;opacity:1}7%{stroke-dashoffset:0;opacity:1}11%{opacity:.25}13%{opacity:1}17%{opacity:.35}19%{opacity:1}30%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes fulmine{0%,100%{opacity:0;scale:.6}6%{opacity:1;scale:1.15}9%{opacity:0}12%{opacity:1;scale:1}20%{opacity:0;scale:.8}}
-@media(prefers-reduced-motion:reduce){.comparsa .dime::before,.comparsa .dime img,.comparsa .dime .saette path{animation:none}.comparsa .dime .saette path{opacity:1;stroke-dashoffset:0}}
+.scia-dime{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:8;pointer-events:none;display:none}
+@media(prefers-reduced-motion:reduce){.scia-dime{display:none!important}}
 /* Abbath, a posto: scatti, lampi in negativo, canali staccati, ogni tanto ridotto a una striscia */
 .comparsa[data-effetto="disturbo"] .testa.arrivato{animation:bm-scuoti 2.6s steps(1) infinite,bm-lampo 3.7s steps(1) infinite}
 @keyframes bm-scuoti{0%,100%{translate:0 0;rotate:0deg}8%{translate:-7px 2px;rotate:-3deg}10%{translate:8px -3px;rotate:4deg}12%{translate:-4px 1px;rotate:-1deg}14%{translate:0 0;rotate:0deg}55%{translate:12px 0;rotate:-5deg}57%{translate:-14px 5px;rotate:3deg}59%{translate:0 0;rotate:0deg}80%{translate:0 -6px}82%{translate:0 0}}
@@ -581,7 +576,7 @@ img.mul{filter:none!important}
         <summary>Una selezione delle consegne</summary>
         <ul id="tutte"></ul>
       </details>
-      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><svg class="saette" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><img width="473" height="914" src="/manifesto/foto/comparsa-dimebag.webp" loading="lazy" alt=""></figure></div>
+      <div class="comparsa dx" data-effetto="sbuca" data-corsa=".55" data-inizio=".08" data-da="240" data-giro="4" aria-hidden="true"><canvas class="scia-dime"></canvas><figure class="cmp testa dime" style="--w:clamp(130px,13vw,220px);--r:6deg;--ty:18%;right:22%"><img width="473" height="914" src="/manifesto/foto/comparsa-dimebag.webp" loading="lazy" alt=""></figure></div>
     </div>
   </div>
   <div class="consegne" aria-hidden="true">
@@ -2527,7 +2522,6 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   if (!cc.length) return;
   const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const N = 9, S = 6, soglia = document.getElementById("materia-a");
-  // Dimebag: saette gialle ramificate, come sulla sua Dean From Hell, che partono da lui e attraversano il blu
   // il mosaico: la foto divisa in tessere; ogni tessera ha il suo turno, dal centro verso i bordi, e si posa al suo posto
   let mosaico = null;
   { const fig = document.querySelector(".mosaico");
@@ -2672,34 +2666,57 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (vista) pezzi.forEach((el, k) => { if (el._fermo !== false) setTimeout(() => cadi(el, k), k * 1600 + R() * 1200); });
     }).observe(pioggia);
   }
-  const saette = document.querySelector(".dime .saette");
-  if (saette) {
-    const NS = "http://www.w3.org/2000/svg", R = Math.random;
-    const ramo = (x, y, ang, lung, prof, pezzi) => {
-      let p = `M${x.toFixed(1)} ${y.toFixed(1)}`, fatti = 0;
-      while (fatti < lung) {
-        const passo = 2.2 + R() * 3.2; ang += (R() - .5) * .9;
-        x += Math.cos(ang) * passo; y += Math.sin(ang) * passo * 1.25; fatti += passo;
-        p += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
-        if (prof < 2 && R() < .22) pezzi.push(...ramo(x, y, ang + (R() < .5 ? -1 : 1) * (.5 + R() * .6), lung * (.25 + R() * .3), prof + 1, []));
-      }
-      pezzi.push(p); return pezzi;
+  // la scia di Dimebag: dove era negli ultimi 0,55 s, dietro di lui, un fumo blu con dentro fulmini ramificati;
+  // si allunga mentre entra e si ritira quando si ferma
+  const sciaD = document.querySelector(".scia-dime"), dime = document.querySelector(".dime");
+  if (sciaD && dime && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // la tela sta nel corpo della pagina, sotto le comparse (z 9) e sopra le sezioni: la comparsa la taglierebbe ai suoi bordi
+    const osservato = sciaD.closest(".comparsa").parentElement; document.body.appendChild(sciaD);
+    const cx = sciaD.getContext("2d"), R = Math.random, MEMORIA = 650;
+    let storia = [], vivo = false, ultimiF = 0, fulmini = [], dpr = 1;
+    const misura = () => { dpr = Math.min(2, devicePixelRatio || 1); sciaD.width = innerWidth * dpr; sciaD.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    // un fulmine: da (x0,y0) verso destra per la lunghezza l, spezzato, con qualche ramo
+    const fulmine = (x0, y0, l, h) => {
+      const rami = []; const linea = (x, y, ang, lung, prof) => {
+        const pts = [[x, y]]; let fatto = 0;
+        while (fatto < lung) { const passo = 7 + R() * 14; ang += (R() - .5) * .9; ang = Math.max(-1.1, Math.min(1.1, ang)); x += Math.cos(ang) * passo; y += Math.sin(ang) * passo; y = Math.max(y0 - h, Math.min(y0 + h, y)); fatto += passo; pts.push([x, y]);
+          if (prof < 2 && R() < .16) linea(x, y, ang + (R() < .5 ? -1 : 1) * (.5 + R() * .7), lung * (.2 + R() * .3), prof + 1); }
+        rami.push({ pts, prof });
+      };
+      linea(x0, y0, (R() - .5) * .8, l, 0); return rami;
     };
-    const disegna = () => {
-      saette.innerHTML = "";
-      const n = 7;
-      for (let k = 0; k < n; k++) {
-        const ang = (k / n) * Math.PI * 2 + R() * .6, d = (R() * 2.6).toFixed(2) + "s";
-        const x = 50 + Math.cos(ang) * (6 + R() * 6), y = 50 + Math.sin(ang) * (10 + R() * 8);
-        const g = document.createElementNS(NS, "g"); g.style.setProperty("--d", d);
-        for (const dd of ramo(x, y, ang, 20 + R() * 14, 0, [])) for (const cl of ["alone", "anima"]) {
-          const q = document.createElementNS(NS, "path"); q.setAttribute("d", dd); q.setAttribute("pathLength", "1"); q.setAttribute("class", cl); q.style.setProperty("--d", d); g.appendChild(q);
-        }
-        saette.appendChild(g);
+    const giro = now => {
+      if (!vivo) return; requestAnimationFrame(giro);
+      const f = dime.getBoundingClientRect();
+      if (!f.width) return;
+      const x = f.left + f.width * .62, y = f.top + f.height * .5;
+      storia.push({ t: now, x }); storia = storia.filter(q => now - q.t < MEMORIA);
+      const fine = Math.max(...storia.map(q => q.x)), L = Math.max(0, Math.min(fine, innerWidth + 60) - x);
+      if (L < 6) { if (sciaD.style.display !== "none") { cx.clearRect(0, 0, innerWidth, innerHeight); sciaD.style.display = "none"; } return; }
+      if (sciaD.style.display !== "block") { sciaD.style.display = "block"; misura(); }
+      cx.clearRect(0, 0, innerWidth, innerHeight);
+      const h = f.height, t = now / 1000, forza = Math.min(1, L / (h * .6));
+      // il fumo blu: nuvole morbide lungo la scia, più dense vicino a lui
+      const colori = ["40,120,255", "90,200,255", "20,70,230", "60,160,255"];
+      for (let k = 0; k < 16; k++) {
+        const u = k / 15, px = x + u * L + Math.sin(t * 2.1 + k * 1.7) * h * .06, py = y + Math.sin(t * 1.6 + k * 2.3) * h * .14;
+        const rr = h * (.6 - .3 * u) * (.8 + .2 * Math.sin(t * 3 + k)), a = .5 * Math.pow(1 - u, .9) * forza;
+        const g = cx.createRadialGradient(px, py, 0, px, py, rr); g.addColorStop(0, `rgba(${colori[k % 4]},${a.toFixed(3)})`); g.addColorStop(1, `rgba(${colori[k % 4]},0)`);
+        cx.fillStyle = g; cx.beginPath(); cx.arc(px, py, rr, 0, 6.29); cx.fill();
       }
+      // i fulmini, dentro la scia: si ridisegnano a scatti
+      if (now - ultimiF > 70 + R() * 60) { ultimiF = now; fulmini = Array.from({ length: 1 + Math.round(forza * 2.4) }, () => ({ dy: (R() - .5) * h * .5, l: L * (.55 + R() * .45), a: .6 + R() * .4 })); fulmini.forEach(q => q.rami = fulmine(0, 0, q.l, h * .42)); }
+      cx.globalCompositeOperation = "source-over"; cx.lineCap = "round"; cx.lineJoin = "round";
+      for (const q of fulmini) for (const ramo of q.rami) {
+        cx.beginPath(); ramo.pts.forEach(([px, py], i) => { const X = x + px, Y = y + q.dy + py; if (X > x + L + 10) return; i ? cx.lineTo(X, Y) : cx.moveTo(X, Y); });
+        cx.globalAlpha = q.a * forza * (ramo.prof ? .7 : 1);
+        cx.shadowColor = "#FFC400"; cx.shadowBlur = 12; cx.strokeStyle = "#FFC400"; cx.lineWidth = ramo.prof ? 1.6 : 3; cx.stroke();
+        cx.shadowBlur = 0; cx.strokeStyle = "#FFF8C8"; cx.lineWidth = ramo.prof ? .6 : 1.2; cx.stroke();
+      }
+      cx.globalAlpha = 1;
     };
-    disegna();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(disegna, 8400);
+    addEventListener("resize", () => { if (sciaD.style.display === "block") misura(); });
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !vivo) { vivo = true; storia = []; requestAnimationFrame(giro); } if (!v) { vivo = false; sciaD.style.display = "none"; } }, { rootMargin: "300px 0px" }).observe(osservato);
   }
   const tutte = cc.map(c => {
     const testa = c.querySelector(".testa"), eff = c.dataset.effetto, dir = c.classList.contains("dx") ? 1 : -1;
