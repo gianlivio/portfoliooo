@@ -532,7 +532,9 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .pl .duo .int-riga{margin-top:14px}
 .pl .duo .int-riga .visita{margin:0 0 0 auto;align-self:flex-end}
 @media(max-width:700px){
-  #shop > .nastro{display:none}
+  /* al telefono le cornici di attrezzi restano, ma basse */
+  #shop > .nastro{padding:5px 0;border-block-width:6px}
+  #shop > .nastro .oggetto{height:46px}
   .pl .duo .testa > div.cifre{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 10px 32px 0;margin-right:calc(clamp(16px,4vw,40px) * -1);scrollbar-width:none}
   .pl .duo .testa > div.cifre::-webkit-scrollbar{display:none}
   .pl .duo .cifra{flex:0 0 76%;scroll-snap-align:start}
