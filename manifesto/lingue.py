@@ -7,7 +7,7 @@ I testi dei lavori vengono dai dizionari del sito (dictionaries/en.json, diction
 
 COMUNI = {
     "en": [
-        ('Programmo siti e leggo i segni. Anche quelli che il cliente non dice.', "I build websites and read signs. Even the ones the client doesn't mention."),
+        ('Siti, segni e, a novembre, olio.', 'Websites, signs and, in November, olive oil.'),
         ('Sviluppatore web full stack e semiologo · siti · e‑commerce · gestionali · integrazioni e API · automazioni · tracciamento e analisi dei dati · SEO e GEO · accessibilità · GDPR e cookie · prestazioni · testi e contenuti · da remoto, da nomade digitale · IT · EN · ES', 'Full stack web developer and semiotician · websites · e‑commerce · management software · integrations and APIs · automation · tracking and data analysis · SEO and GEO · accessibility · GDPR and cookies · performance · copy and content · remote, as a digital nomad · IT · EN · ES'),
         ("Una termocamera di sorveglianza che prova a riconoscermi e non ci riesce", "A surveillance thermal camera trying to recognise me, and failing"),
         ('<small>prodotti con la loro categoria Google, in tre lingue</small>', '<small>products with their Google category, in three languages</small>'),
@@ -145,7 +145,7 @@ COMUNI = {
         ('const CITTA = [["Madrid", "ES"], ["Barcellona", "ES"], ["Roma", "IT"], ["Firenze", "IT"], ["Valencia", "ES"], ["Siviglia", "ES"], ["Bologna", "IT"], ["Milano", "IT"], ["Pisa", "IT"], ["Forlì", "IT"], ["Padova", "IT"], ["Bari", "IT"], ["Sassari", "IT"], ["Lecco", "IT"], ["Napoli", "IT"], ["Cagliari", "IT"], ["Trento", "IT"], ["Genova", "IT"], ["Pescara", "IT"], ["Atene", "GR"], ["Varese", "IT"], ["Pireo", "GR"], ["Salonicco", "GR"], ["Sofia", "BG"], ["Glyfada", "GR"], ["Salamanca", "ES"]];', 'const CITTA = [["Madrid", "ES"], ["Barcelona", "ES"], ["Rome", "IT"], ["Florence", "IT"], ["Valencia", "ES"], ["Seville", "ES"], ["Bologna", "IT"], ["Milan", "IT"], ["Pisa", "IT"], ["Forlì", "IT"], ["Padua", "IT"], ["Bari", "IT"], ["Sassari", "IT"], ["Lecco", "IT"], ["Naples", "IT"], ["Cagliari", "IT"], ["Trento", "IT"], ["Genoa", "IT"], ["Pescara", "IT"], ["Athens", "GR"], ["Varese", "IT"], ["Piraeus", "GR"], ["Salonica", "GR"], ["Sofia", "BG"], ["Glyfada", "GR"], ["Salamanca", "ES"]];'),
     ],
     "es": [
-        ('Programmo siti e leggo i segni. Anche quelli che il cliente non dice.', 'Programo sitios web y leo los signos. También los que el cliente no dice.'),
+        ('Siti, segni e, a novembre, olio.', 'Webs, signos y, en noviembre, aceite.'),
         ('Sviluppatore web full stack e semiologo · siti · e‑commerce · gestionali · integrazioni e API · automazioni · tracciamento e analisi dei dati · SEO e GEO · accessibilità · GDPR e cookie · prestazioni · testi e contenuti · da remoto, da nomade digitale · IT · EN · ES', 'Desarrollador web full stack y semiólogo · sitios web · tiendas online · software de gestión · integraciones y API · automatizaciones · seguimiento y análisis de datos · SEO y GEO · accesibilidad · RGPD y cookies · rendimiento · textos y contenidos · en remoto, como nómada digital · IT · EN · ES'),
         ("Una termocamera di sorveglianza che prova a riconoscermi e non ci riesce", "Una cámara térmica de vigilancia que intenta reconocerme y no lo consigue"),
         ('<small>prodotti con la loro categoria Google, in tre lingue</small>', '<small>productos con su categoría de Google, en tres idiomas</small>'),
