@@ -828,7 +828,7 @@ section.pl:has(.dime){overflow:clip visible}
 .apertura-g .cifra-g b{font-size:clamp(56px,6.4vw,104px)}
 .apertura-g .sbarchi-g{max-width:none;margin-bottom:0}
 @media(max-width:820px){.apertura-g{grid-template-columns:minmax(0,1fr);gap:8px}.gi .occhiello{font-size:19px}}
-/* il paragrafo tecnico: al computer aperto e senza titolo; al telefono chiuso sotto «Come l'ho costruito» */
+/* i tre paragrafi (perché, cautela sui dati, come è fatto): al computer aperti e senza titolo; al telefono chiusi sotto «Perché l'ho fatto, e come» */
 .tecnico summary{display:none}
 @media(max-width:700px){
   .tecnico summary{display:inline-flex;font:500 13px var(--m);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;list-style:none}
@@ -836,7 +836,11 @@ section.pl:has(.dime){overflow:clip visible}
   .tecnico summary::after{content:" ↓"}
   .tecnico[open] summary::after{content:" ↑"}
   /* al telefono l'Osservatorio si stringe: collage più basso, numeri più compatti */
-  .decoupage{height:400px!important}
+  .decoupage{height:360px!important}
+  .gi .occhiello{font-size:17px;line-height:1.4}
+  .colonne{padding-top:10px;gap:14px}
+  .tecnico{margin-top:0}
+  .tecnico[open] summary{margin-bottom:10px}
   .apertura-g .cifra-g{margin-bottom:0}
   .apertura-g .cifra-g b{font-size:48px}
   .gi .nota-gi{margin:2px 0 8px}
@@ -946,9 +950,10 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     </script>
     <div class="colonne">
       <div class="testo">
+        <details class="tecnico" id="tecnico-g"><summary>Perché l'ho fatto, e come</summary>
         <p>Da educatore con i minori stranieri non accompagnati ho visto che l'integrazione riesce o fallisce soprattutto per come la gestiscono le strutture. Le cause stanno lì; guardare solo i sintomi, cioè microcriminalità e marginalità, nutre l'estremismo invece di migliorare l'accoglienza.</p>
         <p>Una cautela sui dati: nel 2024 gli affidamenti diretti sembrano esplodere, ma da quell'anno ANAC registra anche i contratti sotto i 40.000 euro, quasi tutti diretti. Il sito mostra le due serie, con e senza quei contratti.</p>
-        <details class="tecnico" id="tecnico-g"><summary>Come l'ho costruito</summary><p>Una pipeline Python unisce i tre dataset per codice CIG; un filtro su codici CPV e testo isola l'accoglienza, corretto con la segnalazione di un'operatrice del settore. Un parser legge circa 90 report ministeriali sui minori. Il sito è statico, in Next.js: LCP da 11 a 1 secondo.</p></details>
+        <p>Una pipeline Python unisce i tre dataset per codice CIG; un filtro su codici CPV e testo isola l'accoglienza, corretto con la segnalazione di un'operatrice del settore. Un parser legge circa 90 report ministeriali sui minori. Il sito è statico, in Next.js: LCP da 11 a 1 secondo.</p></details>
         <a class="visita" href="https://osservatorioaccoglienza.org">Leggi l'Osservatorio ↗</a>
       </div>
       <figure>
