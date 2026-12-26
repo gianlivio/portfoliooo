@@ -126,12 +126,22 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 
 <style>
 .cover{background:var(--red);position:relative;overflow:hidden}
-.cover .w{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(36px,6vw,80px);position:relative}
-.cover h1{font:400 clamp(70px,16.5vw,232px)/.86 var(--d);text-transform:uppercase;letter-spacing:-.01em}
+/* tutta in uno schermo: il nome si misura anche sull'altezza; a destra, accanto a IEMOLO e alla frase, il mirino */
+.cover .w{padding-top:clamp(20px,4svh,64px);padding-bottom:clamp(24px,5svh,80px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(18px,3vw,48px);align-items:end}
+.cover .w > *{grid-column:1}
+.cover .w > .mirino{grid-column:2;grid-row:1 / span 3;align-self:end}
+.cover h1{font:400 clamp(70px,min(16.5vw,24svh),232px)/.86 var(--d);text-transform:uppercase;letter-spacing:-.01em}
 .cover h1 span{display:block;will-change:transform}
 .cover h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.cover .sotto{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:28px}
-.cover .sotto p{font:600 clamp(19px,2vw,24px)/1.35 var(--s);margin:0;max-width:36ch}
+.cover .sotto{position:relative;z-index:2;margin-top:clamp(16px,3svh,28px)}
+/* la pronuncia, da semiologo: sotto il nome, piccola */
+.cover .ipa{font:500 clamp(14px,1.5vw,18px)/1.2 var(--m);margin:14px 0 0;letter-spacing:.02em}
+/* IEMOLO come immagine termica viva: la tela ridisegna la parola, col contorno, sopra il testo vero (che resta per Google e gli screen reader) */
+.cover h1 .out{position:relative}
+.cover h1 .calore-c{position:absolute;pointer-events:none}
+.cover h1 .out.calda{-webkit-text-stroke:0}
+.cover .sotto .frase{font:600 clamp(22px,2.6vw,34px)/1.15 var(--s);margin:0;max-width:26ch}
+.cover .sotto .servizi{font:500 clamp(12px,1vw,13.5px)/1.6 var(--m);margin:12px 0 0;max-width:60ch}
 /* il timbro dell'opera aperta: battuto sopra la frase, un attimo dopo */
 .sticker{text-decoration:none;color:var(--ink);justify-self:end;background:var(--ice);font:400 clamp(24px,3.2vw,40px)/.95 var(--d);text-transform:uppercase;padding:14px 18px;transform:rotate(-5deg);box-shadow:6px 6px 0 var(--ink);max-width:360px;animation:dondola 3.4s ease-in-out infinite}
 .sticker small{display:block;font:500 12px var(--m);text-transform:none;margin-top:8px}
@@ -144,7 +154,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .volanti span{position:absolute;width:calc(clamp(56px,8vw,120px) * var(--k,1));animation:vola var(--v,9s) ease-in-out infinite alternate}
 @keyframes vola{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(14deg)}}
 /* il mirino termico: una telecamera di sorveglianza che prova a riconoscermi e non ci riesce; le facce passano una nell'altra e la tavolozza cambia */
-.mirino{position:relative;justify-self:end;width:clamp(230px,25vw,340px);aspect-ratio:1;background:#0d0630;overflow:hidden;cursor:crosshair;box-shadow:6px 6px 0 var(--ink);font:500 11px/1 var(--m);color:#f2f0ff}
+.mirino{position:relative;justify-self:end;width:clamp(210px,min(25vw,36svh),340px);aspect-ratio:1;background:#0d0630;overflow:hidden;cursor:crosshair;box-shadow:6px 6px 0 var(--ink);font:500 11px/1 var(--m);color:#f2f0ff}
 .mirino canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mi-ang{position:absolute;width:22px;height:22px;border:2px solid currentColor;opacity:.85}
 .mi-ang.a1{left:10px;top:10px;border-right:0;border-bottom:0}.mi-ang.a2{right:10px;top:10px;border-left:0;border-bottom:0}
@@ -165,7 +175,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .mi-id b{display:block;font-weight:500}
 .mi-id span{display:block;color:#ffcf5a}
 @media(prefers-reduced-motion:reduce){.mi-scan,.mi-rec{animation:none}}
-@media(max-width:760px){.mirino{width:min(64vw,260px)}}
+@media(max-width:760px){.mirino{width:min(64vw,260px)}.cover .w{grid-template-columns:minmax(0,1fr)}.cover .w > .mirino{grid-column:1;grid-row:auto;justify-self:end;margin-top:22px}}
 @media(max-width:760px){.cover .sotto{grid-template-columns:minmax(0,1fr)}.sticker{justify-self:start}}
 /* sul telefono la frase prende tutta la larghezza: i guanti e il tavolino scendono sotto, in una fascia loro */
 @media(max-width:700px){.cover .w{padding-bottom:92px}}
@@ -174,20 +184,69 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
   <div class="volanti" id="volanti" aria-hidden="true"></div>
   <div class="w">
     <h1><span data-scivola="1">Gianlivio</span><span class="out" data-scivola="-1">Iemolo</span></h1>
+    <p class="ipa" aria-hidden="true">[dʒanˈliːvjo ˈjɛːmolo]</p>
     <div class="sotto">
-      <p>Desarrollador web full stack y semiólogo. Diseño, desarrollo y mantengo sitios web, tiendas online y software de gestión: integraciones y API, seguimiento y análisis de datos, SEO y GEO, textos y contenidos. En remoto, como nómada digital, en italiano, inglés y español.</p>
-      <div class="mirino" id="mirino" role="img" aria-label="Una cámara térmica de vigilancia que intenta reconocerme y no lo consigue">
-        <canvas width="300" height="300" aria-hidden="true"></canvas>
-        <span class="mi-ang a1"></span><span class="mi-ang a2"></span><span class="mi-ang a3"></span><span class="mi-ang a4"></span>
-        <span class="mi-croce" aria-hidden="true"></span><span class="mi-scan" aria-hidden="true"></span>
-        <span class="mi-rec" aria-hidden="true">● REC</span><span class="mi-ora" aria-hidden="true">00:00:00</span>
-        <span class="mi-temp" aria-hidden="true">36,8 °C</span><span class="mi-pal" aria-hidden="true">IRONBOW</span>
-        <span class="mi-scala" aria-hidden="true"></span>
-        <div class="mi-id" aria-hidden="true"><b></b><span></span></div>
-      </div>
+      <p class="frase">Programo sitios web y leo los signos. También los que el cliente no dice.</p>
+      <p class="servizi">Desarrollador web full stack y semiólogo · sitios web · tiendas online · software de gestión · integraciones y API · automatizaciones · seguimiento y análisis de datos · SEO y GEO · accesibilidad · RGPD y cookies · rendimiento · textos y contenidos · en remoto, como nómada digital · IT · EN · ES</p>
+    </div>
+    <div class="mirino" id="mirino" role="img" aria-label="Una cámara térmica de vigilancia que intenta reconocerme y no lo consigue">
+      <canvas width="300" height="300" aria-hidden="true"></canvas>
+      <span class="mi-ang a1"></span><span class="mi-ang a2"></span><span class="mi-ang a3"></span><span class="mi-ang a4"></span>
+      <span class="mi-croce" aria-hidden="true"></span><span class="mi-scan" aria-hidden="true"></span>
+      <span class="mi-rec" aria-hidden="true">● REC</span><span class="mi-ora" aria-hidden="true">00:00:00</span>
+      <span class="mi-temp" aria-hidden="true">36,8 °C</span><span class="mi-pal" aria-hidden="true">IRONBOW</span>
+      <span class="mi-scala" aria-hidden="true"></span>
+      <div class="mi-id" aria-hidden="true"><b></b><span></span></div>
     </div>
   </div>
 </section>
+<script>
+// IEMOLO come immagine termica viva: macchie di calore che vagano dentro le lettere, il puntatore che le scalda; la tavolozza è quella del mirino
+(() => {
+  const cover = document.querySelector(".cover"), out = cover && cover.querySelector("h1 .out"); if (!out || !document.fonts) return;
+  const cv = document.createElement("canvas"); cv.className = "calore-c"; cv.setAttribute("aria-hidden", "true"); out.appendChild(cv);
+  const cx = cv.getContext("2d"), FW = 160, FH = 40, hf = document.createElement("canvas"); hf.width = FW; hf.height = FH;
+  const hx = hf.getContext("2d"), img = hx.createImageData(FW, FH);
+  const lutDa = punti => { const l = new Uint8ClampedArray(768); for (let v = 0; v < 256; v++) { const q = v / 255; let i = 1; while (i < punti.length - 1 && q > punti[i][0]) i++;
+    const [a, ...ca] = punti[i - 1], [b, ...cb] = punti[i], t = Math.min(1, Math.max(0, (q - a) / (b - a))); for (let c = 0; c < 3; c++) l[v * 3 + c] = ca[c] + (cb[c] - ca[c]) * t; } return l; };
+  let lut = lutDa([[0, 4, 2, 24], [.25, 70, 10, 120], [.5, 200, 24, 90], [.7, 255, 110, 0], [.88, 255, 235, 90], [1, 255, 255, 255]]), prima = lut, dopo = lut, cambio = 1;
+  addEventListener("tavolozza", e => { prima = lut.slice(); dopo = e.detail; cambio = 0; });
+  let fs = 100, base = 80, tw = 400, dpr = 1, larg = 0, alt = 0, parola = "", pronto = false;
+  const misura = () => {
+    const r = out.getBoundingClientRect(), st = getComputedStyle(out); fs = parseFloat(st.fontSize); dpr = Math.min(2, devicePixelRatio || 1);
+    const sonda = document.createElement("i"); sonda.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; out.insertBefore(sonda, cv);
+    base = sonda.getBoundingClientRect().top - r.top; sonda.remove();
+    larg = r.width + 12; alt = r.height + 12; parola = out.firstChild.textContent.toUpperCase();
+    Object.assign(cv.style, { left: "-6px", top: "-6px", width: larg + "px", height: alt + "px" }); cv.width = larg * dpr; cv.height = alt * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.font = `400 ${fs}px Anton`; if ("letterSpacing" in cx) cx.letterSpacing = st.letterSpacing;
+    tw = cx.measureText(parola).width;
+  };
+  let mu = -1, mv = -1, mcal = 0;
+  cover.addEventListener("pointermove", e => { const r = out.getBoundingClientRect(); mu = (e.clientX - r.left - 6) / tw; mv = (e.clientY - r.top) / r.height; mcal = 1; }, { passive: true });
+  const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = 0, prec = performance.now(), visibile = true;
+  new IntersectionObserver(e => { visibile = e[0].isIntersecting; }).observe(cover);
+  const disegna = () => {
+    if (cambio < 1) { cambio = Math.min(1, cambio + 0.03); lut = prima.map((v, i) => v + (dopo[i] - v) * cambio); }
+    const d = img.data, asp = tw / Math.max(1, fs * 0.8);
+    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+      const u = x / FW, v = y / FH; let h = 0.2 + 0.18 * (1 - v);
+      for (let k = 0; k < 5; k++) { const bu = 0.5 + 0.46 * Math.sin(t * (0.21 + k * 0.07) + k * 1.9), bv = 0.5 + 0.42 * Math.cos(t * (0.17 + k * 0.05) + k * 2.7);
+        const du = (u - bu) * asp, dv = v - bv; h += 0.5 * Math.exp(-(du * du + dv * dv) / 0.09); }
+      if (mcal > 0.01) { const du = (u - mu) * asp, dv = v - mv; h += 0.9 * mcal * Math.exp(-(du * du + dv * dv) / 0.05); }
+      const q = Math.round(Math.min(1, h) * 7) / 7 * 255 | 0, i = (y * FW + x) * 4;
+      d[i] = lut[q * 3]; d[i + 1] = lut[q * 3 + 1]; d[i + 2] = lut[q * 3 + 2]; d[i + 3] = 255;
+    }
+    hx.putImageData(img, 0, 0);
+    cx.clearRect(0, 0, larg, alt); cx.globalCompositeOperation = "source-over"; cx.fillStyle = "#fff"; cx.fillText(parola, 6, base + 6);
+    cx.globalCompositeOperation = "source-in"; cx.drawImage(hf, 6, base + 6 - fs * 0.8, tw, fs * 0.86);
+    cx.globalCompositeOperation = "source-over"; cx.lineWidth = 2; cx.strokeStyle = "#121212"; cx.lineJoin = "round"; cx.strokeText(parola, 6, base + 6);
+  };
+  const giro = now => { const dt = Math.max(0, Math.min(100, now - prec)) / 1000; prec = now; if (visibile) { t += dt; mcal = Math.max(0, mcal - dt * 0.55); disegna(); } requestAnimationFrame(giro); };
+  document.fonts.load("400 100px Anton").then(() => { misura(); out.classList.add("calda"); pronto = true; if (fermo) disegna(); else requestAnimationFrame(giro); });
+  addEventListener("resize", () => { if (pronto) { misura(); if (fermo) disegna(); } });
+})();
+</script>
 <script>
 // il mirino termico: le facce (un solo file, una griglia 8 per 8 di riquadri da 240 px in toni di grigio) passano una nell'altra senza fermarsi;
 // i grigi diventano colori con la tavolozza del momento, che cambia ogni 12 secondi come sul display di una termocamera vera
@@ -248,7 +307,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
     const img = cx.getImageData(0, 0, S, S), d = img.data;
     for (let i = 0; i < d.length; i += 4) { const v = d[i] * 3; d[i] = mix[v]; d[i + 1] = mix[v + 1]; d[i + 2] = mix[v + 2]; }
     cx.putImageData(img, 0, 0);
-    if (ti !== ultimaTav) { ultimaTav = ti; pal.textContent = P.nome; scala.style.background = P.grad; }
+    if (ti !== ultimaTav) { ultimaTav = ti; pal.textContent = P.nome; scala.style.background = P.grad; dispatchEvent(new CustomEvent("tavolozza", { detail: P.lut })); }
     // chi è: le tre percentuali più alte, che scivolano da una faccia all'altra
     const qa = quote(a), qb = quote(b), m = qa.map((v, i) => [v + (qb[i] - v) * w, T.ruoli[i]]).sort((x, y) => y[0] - x[0]).slice(0, 3);
     idS.textContent = m.map(([v, r]) => `${Math.round(v)}% ${r}`).join(" · ");
