@@ -452,7 +452,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
 <div class="comparsa sx" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img src="foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
-<div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,rosa:.85,carretto,olio,fico,pirandello:.95,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
+<div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,rosa:.85,carretto,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
 <div class="comparsa dx" data-effetto="materia" data-corsa=".45" aria-hidden="true"><img class="cmp testa" src="foto/comparsa-liotru.webp" alt="" style="--w:clamp(150px,19vw,310px);--r:0deg;--ty:-100%;right:clamp(8px,6vw,110px)"></div>
 <svg class="vh" aria-hidden="true"><filter id="materia" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7"/><feComponentTransfer result="soglia"><feFuncA id="materia-a" type="linear" slope="10" intercept="-7.5"/></feComponentTransfer><feComposite in="SourceGraphic" in2="soglia" operator="in"/></filter></svg>
 <section class="indice" aria-labelledby="indice-t">
@@ -1613,12 +1613,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* l'ensaimada in basso a sinistra di Estrella Morente; l'insegna della Panadería María dietro al jamón */
 .f-granada .scorre img[src*="fila-ensaimada"]{z-index:3;margin-right:calc(var(--alt) * -.4)}
 .f-granada .scorre img[src*="fila-panaderia"]{align-self:flex-start;margin-top:calc(var(--alt) * .16);z-index:1;margin-left:calc(var(--alt) * -.2);margin-right:calc(var(--alt) * -.95);transform:rotate(-2deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.3))}
+/* chi si affaccia: sta dietro a un pezzo (Alhambra, carretto), ogni tanto sale, si guarda intorno e torna giù */
+.fascia-v .scorre .sbuca{position:relative;flex:none;height:100%;display:flex;align-items:flex-end;isolation:isolate}
+.fascia-v .scorre .sbuca > img{margin:0;position:relative;z-index:1}
+.fascia-v .scorre .sbuca > .chi{position:absolute;z-index:0;transform-origin:50% 70%;animation:affaccia 10s ease-in-out infinite}
+@keyframes affaccia{0%,46%{translate:0 0;rotate:0deg}55%{translate:0 var(--su);rotate:0deg}61%{rotate:-6deg}69%{rotate:5deg}75%{rotate:0deg;translate:0 var(--su)}84%,100%{translate:0 0;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.fascia-v .scorre .sbuca > .chi{animation:none}}
+/* Pirandello dietro la sponda del carretto, a sinistra del carrettiere */
+.f-sicilia .scorre > *{position:relative}
+.f-sicilia .scorre .sbuca{--ch:calc(var(--alt) * 1.05);margin-right:clamp(-96px,-9vh,-44px)}
+.f-sicilia .scorre .sbuca > .chi{--su:-82%;left:35.3%;bottom:calc(var(--ch) * .391);height:calc(var(--ch) * .38);margin-left:calc(var(--ch) * -.132);animation-delay:-3s}
 .f-granada .scorre .alh{position:relative;z-index:1;flex:none;height:100%;display:flex;align-items:flex-end;--ah:calc(var(--alt) * 1.05);margin-left:clamp(-260px,-26vh,-110px);margin-right:clamp(-300px,-30vh,-130px)}
-.f-granada .scorre .alh img{margin:0;z-index:1}
-/* Lorca sta dietro le mura dell'Alhambra, fra le due torri: ogni tanto si affaccia, si guarda intorno e torna giù */
-.f-granada .scorre .alh .lorca{position:absolute;z-index:0;left:49.8%;bottom:calc(var(--ah) * .0095);height:calc(var(--ah) * .59);margin-left:calc(var(--ah) * -.2414);transform-origin:50% 70%;animation:affaccia 10s ease-in-out infinite}
-@keyframes affaccia{0%,46%{translate:0 0;rotate:0deg}55%{translate:0 -54%;rotate:0deg}61%{rotate:-6deg}69%{rotate:5deg}75%{rotate:0deg;translate:0 -54%}84%,100%{translate:0 0;rotate:0deg}}
-@media(prefers-reduced-motion:reduce){.f-granada .scorre .alh .lorca{animation:none}}
+/* Lorca sta dietro le mura dell'Alhambra, fra le due torri */
+.f-granada .scorre .alh > .chi{--su:-54%;left:49.8%;bottom:calc(var(--ah) * .0095);height:calc(var(--ah) * .59);margin-left:calc(var(--ah) * -.2414)}
 /* sul telefono le fasce si abbassano e corrono più svelte: in una discesa passano tutti */
 @media(max-width:700px){
   .f-sicilia{--alt:clamp(160px,24vh,210px)}
@@ -1626,7 +1633,8 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
   .f-bologna{--alt:clamp(130px,19vh,170px)}
   .f-stanza{--alt:clamp(140px,20vh,180px)}
   .fascia-v .scorre img{margin-right:-22px}
-  .f-sicilia .scorre img{margin-right:-30px}
+  .f-sicilia .scorre img,.f-sicilia .scorre .sbuca{margin-right:-30px}
+  .f-sicilia .scorre .sbuca > img{margin:0}
   .f-granada .scorre img{margin-right:-46px}
   .f-granada .scorre .alh{height:78%;--ah:calc(var(--alt) * 1.05 * .78);margin-left:-60px;margin-right:-80px}
 }
@@ -1639,7 +1647,8 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     const riga = f.querySelector(".scorre");
     const serie = f.dataset.oggetti.split(",").map(o => { const [n, k] = o.split(":"); const [w, h] = DIM[n];
       const im = `<img src="${piccola(`foto/fila-${n}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" draggable="false"${k ? ` style="--k:${k}"` : ""}>`;
-      return n === "alhambra" ? `<span class="alh"><img class="lorca" src="foto/fila-lorca.webp" alt="" width="521" height="637" loading="lazy" draggable="false">${im}</span>` : im; }).join("");
+      const chi = { alhambra: ["lorca", 521, 637, "alh"], carretto: ["pirandello", 625, 900, ""] }[n];
+      return chi ? `<span class="sbuca ${chi[3]}"><img class="chi" src="${piccola(`foto/fila-${chi[0]}.webp`)}" alt="" width="${chi[1]}" height="${chi[2]}" loading="lazy" draggable="false">${im}</span>` : im; }).join("");
     riga.innerHTML = serie.repeat(f.dataset.oggetti.includes(",") ? 8 : 16);
     return { f, riga, verso: +f.dataset.verso || -1, n: f.dataset.oggetti.split(",").length, passo: 0 };
   });
