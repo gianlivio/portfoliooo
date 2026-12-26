@@ -531,6 +531,12 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .pl .duo .riga{font-size:16px;line-height:1.45;max-width:46ch;margin:4px 0 0}
 .pl .duo .int-riga{margin-top:14px}
 .pl .duo .int-riga .visita{margin:0 0 0 auto;align-self:flex-end}
+@media(max-width:700px){
+  #shop > .nastro{display:none}
+  .pl .duo .testa > div.cifre{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 10px 32px 0;margin-right:calc(clamp(16px,4vw,40px) * -1);scrollbar-width:none}
+  .pl .duo .testa > div.cifre::-webkit-scrollbar{display:none}
+  .pl .duo .cifra{flex:0 0 76%;scroll-snap-align:start}
+}
 .pl .duo .testa > div:not(.colonna-v):not(.cifre){padding-block:clamp(26px,3vw,44px) clamp(14px,1.6vw,24px)}
 .pl .duo .grande{font-size:clamp(84px,9vw,150px)}
 .pl .duo .interruttore{width:clamp(130px,11vw,165px)}
@@ -822,6 +828,22 @@ section.pl:has(.dime){overflow:clip visible}
 .apertura-g .cifra-g b{font-size:clamp(56px,6.4vw,104px)}
 .apertura-g .sbarchi-g{max-width:none;margin-bottom:0}
 @media(max-width:820px){.apertura-g{grid-template-columns:minmax(0,1fr);gap:8px}.gi .occhiello{font-size:19px}}
+/* il paragrafo tecnico: al computer aperto e senza titolo; al telefono chiuso sotto «Come l'ho costruito» */
+.tecnico summary{display:none}
+@media(max-width:700px){
+  .tecnico summary{display:inline-flex;font:500 13px var(--m);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px;list-style:none}
+  .tecnico summary::-webkit-details-marker{display:none}
+  .tecnico summary::after{content:" ↓"}
+  .tecnico[open] summary::after{content:" ↑"}
+  /* al telefono l'Osservatorio si stringe: collage più basso, numeri più compatti */
+  .decoupage{height:400px!important}
+  .apertura-g .cifra-g{margin-bottom:0}
+  .apertura-g .cifra-g b{font-size:48px}
+  .gi .nota-gi{margin:2px 0 8px}
+  .sb-riga{margin:4px 0 6px}
+  .sb-riga b{font-size:32px}
+  .sb-barre{height:38px}
+}
 .colonne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);border-top:1px solid #151515;padding-top:18px}
 @media(max-width:820px){.colonne{grid-template-columns:minmax(0,1fr)}}
 .colonne .testo{columns:2 240px;column-gap:28px;column-rule:1px solid #ccc;font-size:17px;line-height:1.55}
@@ -898,6 +920,11 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     </style>
     <script>
     {
+      // il paragrafo arriva più giù nella pagina: lo apro quando il documento è pronto
+      const apri = () => { const tec = document.getElementById("tecnico-g"); if (tec && !matchMedia("(max-width:700px)").matches) tec.open = true; };
+      if (document.readyState === "loading") addEventListener("DOMContentLoaded", apri); else apri();
+    }
+    {
       const blocco = document.getElementById("sbarchi"), barre = [...document.querySelectorAll("#sbarchi .sb-barre i")];
       const anno = document.getElementById("sb-anno"), num = document.getElementById("sb-num");
       let ultimo = -1, attesa = false;
@@ -921,7 +948,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <div class="testo">
         <p>As an educator of unaccompanied foreign minors I saw that integration succeeds or fails mostly through how the facilities run it. The causes lie there; looking only at the symptoms, petty crime and marginalisation, feeds extremism instead of improving reception.</p>
         <p>A caveat on the data: in 2024 direct awards seem to explode, but from that year ANAC also records contracts under €40,000, almost all of them direct. The site shows both series, with and without those contracts.</p>
-        <p>A Python pipeline joins the three datasets by CIG code; a filter on CPV codes and text isolates reception services, corrected after a tip from a social worker in the sector. A parser reads about 90 ministry reports on minors. The site is static, in Next.js: LCP down from 11 seconds to 1.</p>
+        <details class="tecnico" id="tecnico-g"><summary>How I built it</summary><p>A Python pipeline joins the three datasets by CIG code; a filter on CPV codes and text isolates reception services, corrected after a tip from a social worker in the sector. A parser reads about 90 ministry reports on minors. The site is static, in Next.js: LCP down from 11 seconds to 1.</p></details>
         <a class="visita" href="https://osservatorioaccoglienza.org">Read the Osservatorio ↗</a>
       </div>
       <figure>
