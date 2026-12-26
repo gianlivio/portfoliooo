@@ -657,6 +657,8 @@ section.pl:has(.dime){overflow:clip visible}
 /* sul telefono sta più su, a destra di «Visita il sito», e non arriva alla fascia di Granada; al tocco non deve coprire il bottone */
 @media(max-width:700px){.comparsa .dime{--ty:-48%!important;right:-2%!important;pointer-events:none!important}}
 .comparsa .dime img{filter:drop-shadow(0 0 7px #2b7bff) drop-shadow(0 0 16px rgba(10,60,255,.7))}
+/* sul telefono le copie blu gli finiscono sopra: resta un alone blu più forte, fisso */
+@media(max-width:700px){.comparsa .dime.testa img{filter:drop-shadow(0 0 4px #6aa8ff) drop-shadow(0 0 13px #2b7bff) drop-shadow(0 0 28px rgba(20,90,255,.95))}}
 .comparsa .dime.eco{opacity:0;transition:none}
 .comparsa .dime.eco img{filter:grayscale(1) brightness(.9) sepia(1) hue-rotate(178deg) saturate(7) drop-shadow(0 0 10px #2b7bff) drop-shadow(0 0 22px rgba(20,90,255,.85))}
 .scia-dime{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:9;pointer-events:none;display:none}
