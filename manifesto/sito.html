@@ -800,6 +800,13 @@ section.pl:has(.dime){overflow:clip visible}
 .testata-g{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:4px double #151515;padding-bottom:10px;font:500 13px var(--m)}
 .gi h2{font:700 clamp(46px,8vw,112px)/.95 var(--gi);letter-spacing:-.02em;margin:18px 0 10px}
 .gi .occhiello{font:italic 400 clamp(20px,2.2vw,26px)/1.35 var(--gi);max-width:52ch;margin:0 0 18px}
+/* l'apertura in due colonne: il testo a sinistra, i numeri a destra, dove prima restava carta vuota */
+.apertura-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-bottom:18px}
+.apertura-g .occhiello{margin:0}
+.apertura-g .cifra-g{margin-top:0}
+.apertura-g .cifra-g b{font-size:clamp(56px,6.4vw,104px)}
+.apertura-g .sbarchi-g{max-width:none;margin-bottom:0}
+@media(max-width:820px){.apertura-g{grid-template-columns:minmax(0,1fr);gap:8px}.gi .occhiello{font-size:19px}}
 .colonne{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);border-top:1px solid #151515;padding-top:18px}
 @media(max-width:820px){.colonne{grid-template-columns:minmax(0,1fr)}}
 .colonne .testo{columns:2 240px;column-gap:28px;column-rule:1px solid #ccc;font-size:17px;line-height:1.55}
@@ -818,7 +825,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .gi .ticker{background:#151515;color:#FBFAF6;margin-top:22px}
 .gi .visita{background:#151515}
 /* il decoupage: foto e titoli veri che si incollano uno sull'altro, senza fermarsi */
-.decoupage{position:relative;height:clamp(560px,86vh,860px);margin:18px 0 26px;overflow:hidden;background:#E6DFCF;border:3px solid #151515;
+.decoupage{position:relative;height:clamp(460px,64vh,660px);margin:18px 0 26px;overflow:hidden;background:#E6DFCF;border:3px solid #151515;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E")}
 .pz{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z,1);transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s,1));transition:left 2.6s cubic-bezier(.55,0,.2,1),top 2.6s cubic-bezier(.55,0,.2,1),transform 2.6s cubic-bezier(.55,0,.2,1)}
 .pz .foglio{display:block;animation:deriva-c var(--d) ease-in-out var(--rit) infinite alternate;filter:drop-shadow(5px 8px 0 rgba(21,21,21,.28))}
@@ -835,7 +842,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .titolo-collage{position:absolute;left:50%;top:50%;z-index:9999;transform:translate(-50%,-50%) rotate(-1.5deg);width:min(92%,880px);pointer-events:none;text-align:center}
 .titolo-collage h2{display:inline;background:#FBFAF6;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .22em;font:700 clamp(28px,4.6vw,68px)/1.22 var(--gi);letter-spacing:-.02em;box-shadow:8px 8px 0 #151515}
 .titolo-collage h2 em{font-style:normal;background:linear-gradient(transparent 55%,#FF3B1F 55% 90%,transparent 90%)}
-@media(max-width:820px){.decoupage{height:640px}}
+@media(max-width:820px){.decoupage{height:520px}}
 /* il collage è un livello a sé: i suoi z-index (il titolo a 9999) restano dentro e non passano sopra la barra in alto */
 .decoupage{isolation:isolate}
 /* il ritaglio sotto il mouse o col fuoco viene in primo piano, così ogni titolo si può aprire */
@@ -849,13 +856,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <div class="decoupage" id="decoupage" aria-label="Collage di foto e titoli di giornale: sbarchi, politici, turisti">
       <div class="titolo-collage"><h2>Non ci danno fastidio gli immigrati: ci danno fastidio <em>i poveri</em></h2></div>
     </div>
+    <div class="apertura-g">
     <p class="occhiello">Ogni giorno arrivano in Italia decine di migliaia di stranieri: in aereo, in treno, in nave da crociera, per lavoro, per studio, in vacanza. Nessuno la chiama emergenza. Lo diventa quando chi arriva è povero. Il discorso populista si accanisce su un fenomeno, lo sbarco, e lo mette al posto delle cause, che sono molte e sincroniche: prima che di numeri, è un problema di interpretazione. Per chi arriva povero c'è l'accoglienza, pagata con soldi pubblici: l'Osservatorio Accoglienza mostra come si spendono, dal 2015 al 2025.</p>
+    <div class="dati-g">
     <div class="cifra-g"><b id="contratti">18 058</b><span>contratti pubblici, dal 2015 al 2025, da tre dataset ANAC</span></div>
     <span class="nota-a nota-gi">ognuno con la sua fonte</span>
     <div class="sbarchi-g" id="sbarchi">
       <div class="sb-testa"><span>Sbarchi in Italia, anno per anno</span><span>fonte: Dipartimento della Pubblica Sicurezza</span></div>
       <div class="sb-riga"><b id="sb-anno">2015</b><b id="sb-num">153 842</b><span>persone arrivate via mare</span></div>
       <div class="sb-barre" aria-hidden="true"><i data-a="2015" data-n="153842" style="--v:0.848"></i><i data-a="2016" data-n="181436" style="--v:1.000"></i><i data-a="2017" data-n="119369" style="--v:0.658"></i><i data-a="2018" data-n="23370" style="--v:0.129"></i><i data-a="2019" data-n="11471" style="--v:0.063"></i><i data-a="2020" data-n="34154" style="--v:0.188"></i><i data-a="2021" data-n="67477" style="--v:0.372"></i><i data-a="2022" data-n="105131" style="--v:0.579"></i><i data-a="2023" data-n="157651" style="--v:0.869"></i><i data-a="2024" data-n="66617" style="--v:0.367"></i><i data-a="2025" data-n="66316" style="--v:0.366"></i></div>
+    </div>
+    </div>
     </div>
     <style>
     /* gli sbarchi scorrono con la pagina: un anno alla volta, dal 2015 al 2025 */
