@@ -1629,19 +1629,17 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* l'ensaimada in basso a sinistra di Estrella Morente; l'insegna della Panadería María dietro al jamón */
 .f-granada .scorre img[src*="fila-ensaimada"]{z-index:3;margin-right:calc(var(--alt) * -.4)}
 .f-granada .scorre img[src*="fila-panaderia"]{align-self:flex-start;margin-top:calc(var(--alt) * .16);z-index:1;margin-left:calc(var(--alt) * -.2);margin-right:calc(var(--alt) * -.95);transform:rotate(-2deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.3))}
-/* chi si affaccia: sta dietro a un pezzo (Alhambra, carretto), ogni tanto sale, si guarda intorno e torna giù */
+/* chi si affaccia: sta dietro a un pezzo (Alhambra, carretto) e sale quando, scorrendo, il pezzo passa in mezzo allo schermo */
 .fascia-v .scorre .sbuca{position:relative;flex:none;height:100%;display:flex;align-items:flex-end;isolation:isolate}
 .fascia-v .scorre .sbuca > img{margin:0;position:relative;z-index:1}
-.fascia-v .scorre .sbuca > .chi{position:absolute;z-index:0;transform-origin:50% 70%;animation:affaccia 10s ease-in-out infinite}
-@keyframes affaccia{0%,46%{translate:0 0;rotate:0deg}55%{translate:0 var(--su);rotate:0deg}61%{rotate:-6deg}69%{rotate:5deg}75%{rotate:0deg;translate:0 var(--su)}84%,100%{translate:0 0;rotate:0deg}}
-@media(prefers-reduced-motion:reduce){.fascia-v .scorre .sbuca > .chi{animation:none}}
+/* quanto sale (--s, 0..1) e dove guarda (--g, gradi) li decide lo scorrimento: si affaccia quando il suo pezzo passa in mezzo allo schermo */
+.fascia-v .scorre .sbuca > .chi{position:absolute;z-index:0;transform-origin:50% 70%;translate:0 calc(var(--su) * var(--s, 0));rotate:calc(var(--g, 0) * 1deg)}
 /* Pirandello dietro la sponda del carretto, a sinistra del carrettiere */
 .f-sicilia .scorre > *{position:relative}
 .f-sicilia .scorre .sbuca{--ch:calc(var(--alt) * 1.05);margin-right:clamp(-96px,-9vh,-44px)}
-.f-sicilia .scorre .sbuca > .chi{--su:-82%;left:35.3%;bottom:calc(var(--ch) * .391);height:calc(var(--ch) * .38);margin-left:calc(var(--ch) * -.132);animation-delay:-3s}
+.f-sicilia .scorre .sbuca > .chi{--su:-82%;left:35.3%;bottom:calc(var(--ch) * .391);height:calc(var(--ch) * .38);margin-left:calc(var(--ch) * -.132)}
 /* Pirandello non si guarda intorno: sale, ti guarda e fa di no con la testa */
-.fascia-v .scorre .sbuca > .chi.nega{animation-name:nega}
-@keyframes nega{0%,46%{translate:0 0;transform:none}54%{translate:0 var(--su);transform:perspective(400px) rotateY(0)}57%{transform:perspective(400px) translateX(6%) rotateY(34deg)}60%{transform:perspective(400px) translateX(-6%) rotateY(-34deg)}63%{transform:perspective(400px) translateX(6%) rotateY(34deg)}66%{transform:perspective(400px) translateX(-5%) rotateY(-28deg)}69%{transform:perspective(400px) rotateY(0)}75%{translate:0 var(--su)}84%,100%{translate:0 0;transform:none}}
+.fascia-v .scorre .sbuca > .chi.nega{rotate:0deg;transform:perspective(400px) translateX(calc(var(--g, 0) * .18%)) rotateY(calc(var(--g, 0) * 1deg))}
 .f-granada .scorre .alh{position:relative;z-index:1;flex:none;height:100%;display:flex;align-items:flex-end;--ah:calc(var(--alt) * 1.05);margin-left:clamp(-260px,-26vh,-110px);margin-right:clamp(-300px,-30vh,-130px)}
 /* Lorca sta dietro le mura dell'Alhambra, fra le due torri */
 .f-granada .scorre .alh > .chi{--su:-54%;left:49.8%;bottom:calc(var(--ah) * .0095);height:calc(var(--ah) * .59);margin-left:calc(var(--ah) * -.2414)}
@@ -1671,7 +1669,12 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     riga.innerHTML = serie.repeat(f.dataset.oggetti.includes(",") ? 8 : 16);
     return { f, riga, verso: +f.dataset.verso || -1, n: f.dataset.oggetti.split(",").length, passo: 0 };
   });
-  const misura = x => { const im = x.riga.children; x.passo = im[x.n].getBoundingClientRect().left - im[0].getBoundingClientRect().left; };
+  const misura = x => { const im = x.riga.children; x.passo = im[x.n].getBoundingClientRect().left - im[0].getBoundingClientRect().left;
+    // nelle fasce con chi si affaccia, la serie è sfasata in modo che, a fascia in mezzo allo schermo, il suo pezzo stia al centro
+    x.fase = 0; const sb = x.riga.querySelector(".sbuca");
+    if (sb && x.passo) { const a = sb.getBoundingClientRect(), sx = a.left + a.width / 2 - x.riga.getBoundingClientRect().left;
+      const k = innerWidth < 700 ? 1.8 : 0.9, d0 = (innerHeight + x.f.offsetHeight) / 2 * k, P = x.passo, mod = v => ((v % P) + P) % P;
+      x.fase = x.verso > 0 ? mod(innerWidth / 2 - sx - d0) : mod(sx - innerWidth / 2 - d0 - P); } };
   let attesa = false;
   const muovi = () => {
     attesa = false;
@@ -1680,8 +1683,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (r.bottom < -200 || r.top > innerHeight + 200) continue;
       if (!x.passo) misura(x);
       if (!x.passo) continue;
-      const d = ((innerHeight - r.top) * (innerWidth < 700 ? 1.8 : 0.9)) % x.passo;
+      const d = ((((innerHeight - r.top) * (innerWidth < 700 ? 1.8 : 0.9) + (x.fase || 0)) % x.passo) + x.passo) % x.passo;
       x.riga.style.transform = `translateX(${x.verso > 0 ? -x.passo + d : -x.passo - d}px)`;
+      // chi si affaccia (Lorca, Pirandello): sale mentre il suo pezzo attraversa il centro dello schermo, poi riscende
+      if (!x.sb) x.sb = [...x.riga.querySelectorAll(".sbuca > .chi")];
+      const W = innerWidth;
+      for (const c of x.sb) {
+        const q = c.parentNode.getBoundingClientRect(), m = (q.left + q.width / 2) / W - .5;
+        if (q.right < -50 || q.left > W + 50) { if (c._s) { c._s = 0; c.style.setProperty("--s", 0); } continue; }
+        const v = Math.max(0, Math.min(1, (.3 - Math.abs(m)) / .18)), s = v * v * (3 - 2 * v);
+        // Lorca gira la testa verso dove sta andando; Pirandello fa di no, sempre più in fretta mentre passa
+        const g = c.classList.contains("nega") ? Math.sin(m * Math.PI * 9) * 30 * s : -m * 22 * s;
+        c._s = s; c.style.setProperty("--s", s.toFixed(3)); c.style.setProperty("--g", g.toFixed(2));
+      }
     }
   };
   if (!fermo) {
