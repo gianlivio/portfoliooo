@@ -193,6 +193,7 @@ IT = {
                  "20+ integrazioni REST/webhook: Brevo (decine di migliaia di contatti e 23.550 prodotti in tempo reale), Feedaty, Doofinder, DocFinance, Facebook Graph API, Google Identity Services",
                  "Tracciamento GTM: GA4 e-commerce, Meta Pixel, Microsoft UET, Clarity; Cookiebot e Consent Mode v2; partita IVA verificata con Cerved e VIES in 28 paesi UE",
                  "Performance: LCP da 12 s a 4 s, TBT −40%; audit di accessibilità WAVE/axe",
+                 "Blog tecnico «Come fare» (puntoluce.net/comefare) su WordPress: linea editoriale, testi, SEO e GEO con Search Console e DataForSEO, articoli richiamati nelle pagine dello shop",
              ]},
             {"titolo": "Boolean — Junior Web Developer Trainee",
              "meta": "feb – lug 2024 · tempo pieno · 700 ore",
@@ -275,6 +276,10 @@ IT = {
              "meta": "mag – nov 2023 · Lucca",
              "testo": "Gestione editoriale dei blog di 30+ realtà, tra cui la Nazionale Italiana Rugby: articoli SEO e analisi su Google Search Console.",
              },
+            {"titolo": "JoinToYou — web developer e contenuti",
+             "meta": "2021/2022 · jointoyou.it",
+             "testo": "Il blog di jointoyou.it, creato da zero su WordPress: scrittura degli articoli, caricamento e pulizia dei dati.",
+             },
         ]),
         ("Dati pubblici", [
             {"titolo": "Osservatorio Accoglienza — web developer, dati",
@@ -297,7 +302,7 @@ IT = {
             {"titolo": "Laurea Magistrale in Semiotica", "meta": "Università di Bologna · 2020 · Erasmus+ all'Universidad de Granada, 2019"},
             {"titolo": "Laurea Triennale in Filosofia", "meta": "Università di Bologna · 2017"},
             {"titolo": "Certificazione Google Analytics", "meta": "Google Skillshop · 2025"},
-            {"titolo": "Digital Copywriting", "meta": "corso · 2022"},
+            {"titolo": "Master in Digital Copywriting", "meta": "2022"},
         ]),
     ],
 }
@@ -327,6 +332,7 @@ EN = {
                  "20+ REST/webhook integrations: Brevo (tens of thousands of contacts and 23,550 products in real time), Feedaty, Doofinder, DocFinance, Facebook Graph API, Google Identity Services",
                  "GTM tracking: GA4 e-commerce, Meta Pixel, Microsoft UET, Clarity; Cookiebot and Consent Mode v2; VAT numbers checked with Cerved and VIES in 28 EU countries",
                  "Performance: LCP from 12 s to 4 s, TBT −40%; WAVE/axe accessibility audit",
+                 "Technical blog «Come fare» (puntoluce.net/comefare) on WordPress: editorial line, copy, SEO and GEO with Search Console and DataForSEO, articles featured on the shop's pages",
              ]},
             {"titolo": "Boolean — Junior Web Developer Trainee",
              "meta": "Feb – Jul 2024 · full time · 700 hours",
@@ -409,6 +415,10 @@ EN = {
              "meta": "May – Nov 2023 · Lucca",
              "testo": "Editorial management of the blogs of 30+ organisations, including the Italian National Rugby Team: SEO articles and Google Search Console analysis.",
              },
+            {"titolo": "JoinToYou — web developer and content",
+             "meta": "2021/2022 · jointoyou.it",
+             "testo": "The jointoyou.it blog, built from scratch on WordPress: article writing, data upload and cleaning.",
+             },
         ]),
         ("Public data", [
             {"titolo": "Osservatorio Accoglienza — web developer, data",
@@ -431,7 +441,7 @@ EN = {
             {"titolo": "Master's Degree in Semiotics", "meta": "University of Bologna · 2020 · Erasmus+ at the University of Granada, 2019"},
             {"titolo": "Bachelor's Degree in Philosophy", "meta": "University of Bologna · 2017"},
             {"titolo": "Google Analytics Certification", "meta": "Google Skillshop · 2025"},
-            {"titolo": "Digital Copywriting", "meta": "course · 2022"},
+            {"titolo": "Master's in Digital Copywriting", "meta": "2022"},
         ]),
     ],
 }
@@ -461,6 +471,7 @@ ES = {
                  "20+ integraciones REST/webhook: Brevo (decenas de miles de contactos y 23.550 productos en tiempo real), Feedaty, Doofinder, DocFinance, Facebook Graph API, Google Identity Services",
                  "Seguimiento GTM: GA4 e-commerce, Meta Pixel, Microsoft UET, Clarity; Cookiebot y Consent Mode v2; NIF-IVA verificado con Cerved y VIES en 28 países de la UE",
                  "Rendimiento: LCP de 12 s a 4 s, TBT −40%; auditoría de accesibilidad WAVE/axe",
+                 "Blog técnico «Come fare» (puntoluce.net/comefare) en WordPress: línea editorial, textos, SEO y GEO con Search Console y DataForSEO, artículos destacados en las páginas de la tienda",
              ]},
             {"titolo": "Boolean — Junior Web Developer Trainee",
              "meta": "feb – jul 2024 · jornada completa · 700 horas",
@@ -475,11 +486,11 @@ ES = {
              "testo": "E-commerce Open2B de sillas, taburetes, mesas y sillones de diseño, en italiano, francés y alemán.",
              "punti": [
                  "Fichas de productos afines enlazadas («Disponible también en») sin tocar el catálogo; datos estructurados JSON-LD, versión móvil, nuevos bloques en la home",
-                 "Google Merchant Center: categorías de Google para 392 productos en tres idiomas, datos del feed controlados para Shopping",
+                 "Merchant Center: categorías de Google para 392 productos en tres idiomas, feed revisado para Shopping",
              ]},
             {"titolo": "8FLY — web developer, SEO y GEO",
              "meta": "nov 2026 – actualidad · 8fly.it",
-             "testo": "E-commerce Open2B (plantilla 2018) de aeromodelismo radiocontrolado: unos 1.300 productos en más de 200 secciones.",
+             "testo": "E-commerce Open2B (plantilla 2018) de aeromodelismo: unos 1.300 productos en 200+ secciones.",
              "punti": [
                  "660 fichas reordenadas con una importación de Excel para poner a la vista los productos disponibles; 129 secciones ordenadas",
                  "SEO y GEO de la home y de 16 secciones en italiano e inglés; JSON-LD Product y OnlineStore, prueba de resultados enriquecidos superada",
@@ -490,13 +501,13 @@ ES = {
              "testo": "E-commerce Open2B de ropa, para particulares y revendedores.",
              "punti": [
                  "Análisis del sitio y plan de intervenciones por orden de prioridad",
-                 "Checkout: código fiscal solicitado solo a empresas, umbral de envío gratuito, gestión de las direcciones de envío",
+                 "Checkout: código fiscal solicitado solo a empresas, umbral de envío gratuito, direcciones de envío",
              ]},
             {"titolo": "Ghigo Miranda — web developer",
              "meta": "nov 2026 – actualidad · ghigomiranda.it",
              "testo": "Tienda WordPress de una empresa agrícola del Piamonte, productos a base de miel.",
              "punti": [
-                 "Feed para Google Shopping y productos rechazados desbloqueados en Merchant Center; tarifas de envío por provincia",
+                 "Feed de Google Shopping, productos rechazados desbloqueados en Merchant Center, envíos por provincia",
                  "Rediseño, adaptación a móvil y tablet, velocidad en móvil",
              ]},
             {"titolo": "Sanires — web developer",
@@ -508,7 +519,7 @@ ES = {
              ]},
             {"titolo": "ALLSTUDIA (GOAT YOU S.R.L.) — full stack developer, copy y naming",
              "meta": "jun 2026 – actualidad · remoto · allstudia.com",
-             "testo": "Plataforma web para producir contenidos con IA: drive compartido y canvas de nodos, con créditos, planes y marketplace.",
+             "testo": "Plataforma web para crear contenidos con IA: drive compartido, canvas de nodos, créditos, planes y marketplace.",
              "punti": [
                  "Modelos OpenAI GPT Image 2.6 en el nodo de imágenes: costes medidos por token, tabla de créditos, panel con coste y margen por concepto",
                  "Marketplace de proyectos: Prisma/PostgreSQL, compra con créditos reservados y devueltos si la entrega falla, emails transaccionales, pruebas end-to-end",
@@ -523,7 +534,7 @@ ES = {
              ]},
             {"titolo": "AuctoRank — full stack developer, editor, copywriter SEO/GEO",
              "meta": "jun 2026 – actualidad · remoto",
-             "testo": "Plataforma editorial con agentes de IA, diseñada y desarrollada con un colega desde la idea hasta el lanzamiento: desarrollo en Next.js/TypeScript, prompts de los agentes, revisión editorial y SEO/GEO, Search Console.",
+             "testo": "Plataforma editorial con agentes de IA, diseñada y desarrollada con un colega desde la idea hasta el lanzamiento: desarrollo en Next.js/TypeScript, prompts de agentes, revisión editorial, SEO/GEO, Search Console.",
              },
             {"titolo": "NDN Luxury, ESH – Erasmus Student Housing — web developer, SEO y línea editorial",
              "meta": "may 2026 – actualidad · remoto",
@@ -537,11 +548,15 @@ ES = {
              ]},
             {"titolo": "COPYSTUDIO — copywriting e identidad de marca",
              "meta": "nov 2023 – jul 2024",
-             "testo": "Copy e identidad de marca para sitios corporativos, tras entrevistas con el cliente sobre tono de voz, público y posicionamiento.",
+             "testo": "Copy e identidad de marca para webs corporativas, tras entrevistas sobre tono, público y posicionamiento.",
              },
             {"titolo": "Hetaweb — Web Content Manager",
              "meta": "may – nov 2023 · Lucca",
              "testo": "Gestión editorial de los blogs de más de 30 entidades, entre ellas la Selección Italiana de Rugby: artículos SEO y análisis en Google Search Console.",
+             },
+            {"titolo": "JoinToYou — web developer y contenidos",
+             "meta": "2021/2022 · jointoyou.it",
+             "testo": "El blog de jointoyou.it, creado desde cero en WordPress: artículos, carga y limpieza de datos.",
              },
         ]),
         ("Datos públicos", [
@@ -549,7 +564,7 @@ ES = {
              "meta": "2026 · osservatorioaccoglienza.org",
              "testo": "Archivo público sobre los contratos de acogida de migrantes en Italia.",
              "punti": [
-                 "18.000 registros de tres datasets de ANAC limpiados en Python; 90 PDF ministeriales leídos con pdfplumber",
+                 "18.000 registros de tres datasets de ANAC limpiados en Python; 90 PDF ministeriales con pdfplumber",
                  "Sitio estático en Next.js/TypeScript en Vercel, datos actualizados con GitHub Actions",
              ]},
             {"titolo": "Violenza contro gli uomini — web developer, datos",
@@ -562,10 +577,10 @@ ES = {
              "meta": "Open Group, cooperativa social · Bolonia · 2022 y 2024"},
         ]),
         ("Formación", [
-            {"titolo": "Máster Universitario en Semiótica", "meta": "Universidad de Bolonia · 2020 · Erasmus+ en la Universidad de Granada, 2019"},
+            {"titolo": "Máster Universitario en Semiótica", "meta": "Universidad de Bolonia · 2020 · Erasmus+ en Granada, 2019"},
             {"titolo": "Grado en Filosofía", "meta": "Universidad de Bolonia · 2017"},
             {"titolo": "Certificación Google Analytics", "meta": "Google Skillshop · 2025"},
-            {"titolo": "Digital Copywriting", "meta": "curso · 2022"},
+            {"titolo": "Máster en Digital Copywriting", "meta": "2022"},
         ]),
     ],
 }
@@ -573,7 +588,8 @@ ES = {
 # Il controllo con il sito: i lavori di manifesto/lavori.json devono comparire nel CV scritti allo stesso modo
 # e con gli stessi anni («→» sul sito vuol dire «in corso» nel CV). I ruoli non si confrontano: vanno riletti a mano.
 SITO = json.load(open(os.path.join(QUI, "..", "manifesto", "lavori.json")))
-SOLO_SITO = {"jointoyou", "blog"}            # sul sito ma non nel CV
+SOLO_SITO = set()                            # sul sito ma non nel CV: nessuno
+DENTRO = {"blog": "puntoluce.net/comefare"}  # lavori che nel CV stanno dentro un'altra voce: basta trovarne l'indirizzo
 NOME_CV = {"shop": "Punto Luce / EDIF"}      # nel CV quel lavoro porta il nome dell'azienda
 IN_CORSO = ("in corso", "present", "actualidad")
 
@@ -583,6 +599,10 @@ def controlla(sigla, d):
     errori = []
     for l in SITO:
         if l["id"] in SOLO_SITO:
+            continue
+        if l["id"] in DENTRO:
+            if not any(DENTRO[l["id"]] in json.dumps(v, ensure_ascii=False) for v in voci):
+                errori.append(f"{sigla}: «{l['titolo']}» ({DENTRO[l['id']]}) manca nel CV")
             continue
         nome = NOME_CV.get(l["id"], l["titolo"])
         v = next((v for v in voci if v["titolo"].startswith(nome) or f", {nome} —" in v["titolo"]), None)

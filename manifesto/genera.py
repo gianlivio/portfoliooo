@@ -210,3 +210,23 @@ for lingua in ("en", "es"):
     rimaste = sorted(t for t in italiane & frasi(pagine[lingua]) if t not in citazioni)
     assert not rimaste, f"{lingua}: frasi rimaste in italiano:\n  " + "\n  ".join(r[:100] for r in rimaste)
 print("traduzioni: nessuna frase italiana rimasta in inglese e spagnolo")
+
+
+# llms.txt: chi sono e cosa faccio, per gli assistenti e i motori che rispondono con l'AI (GEO). Scritto dai dati
+# delle pagine (descrizione, lavori in lavori.json), così non si stacca dal sito.
+descrizione = re.search(r'<meta name="description" content="([^"]*)"', pagine["it"])[1]
+righe = ["# Gianlivio Iemolo", "", f"> {html.unescape(descrizione)}", "",
+         "Sviluppatore web full stack freelance, con partita IVA. Lavora da remoto in italiano, inglese e spagnolo. "
+         "Laurea magistrale in Semiotica e triennale in Filosofia all'Università di Bologna.", "",
+         "## Pagine", "",
+         f"- [Portfolio in italiano]({SITO}/it)", f"- [Portfolio in English]({SITO}/en)", f"- [Portfolio en español]({SITO}/es)",
+         f"- [CV in italiano (PDF)]({SITO}/cv/Gianlivio-Iemolo-CV-IT.pdf)", f"- [CV in English (PDF)]({SITO}/cv/Gianlivio-Iemolo-CV-EN.pdf)",
+         f"- [CV en español (PDF)]({SITO}/cv/Gianlivio-Iemolo-CV-ES.pdf)", "", "## Lavori", ""]
+for l in lavori_in("it"):
+    link = f"https://{l['link'][1]}" if l.get("link") else ""
+    nome = f"[{l['titolo']}]({link})" if link else l["titolo"]
+    righe.append(f"- {nome} ({l['anno'] or 's.d.'}) — {l['ruolo']}. {l['riga']}")
+righe += ["", "## Contatti", "", "- Email: gianlivioiemolo@gmail.com", "- LinkedIn: https://www.linkedin.com/in/gianlivio-iemolo/",
+          "- GitHub: https://github.com/gianlivio", ""]
+(RADICE / "public" / "llms.txt").write_text("\n".join(righe))
+print("public/llms.txt", len(righe), "righe")

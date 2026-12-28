@@ -1,0 +1,40 @@
+# Gianlivio Iemolo
+
+> Sviluppatore web full stack. Progetto, sviluppo e mantengo siti, e-commerce e gestionali: integrazioni e API, tracciamento e analisi dei dati, SEO e GEO, testi e contenuti. Da remoto, da nomade digitale, in italiano, inglese e spagnolo.
+
+Sviluppatore web full stack freelance, con partita IVA. Lavora da remoto in italiano, inglese e spagnolo. Laurea magistrale in Semiotica e triennale in Filosofia all'Università di Bologna.
+
+## Pagine
+
+- [Portfolio in italiano](https://gianlivioiemolo.com/it)
+- [Portfolio in English](https://gianlivioiemolo.com/en)
+- [Portfolio en español](https://gianlivioiemolo.com/es)
+- [CV in italiano (PDF)](https://gianlivioiemolo.com/cv/Gianlivio-Iemolo-CV-IT.pdf)
+- [CV in English (PDF)](https://gianlivioiemolo.com/cv/Gianlivio-Iemolo-CV-EN.pdf)
+- [CV en español (PDF)](https://gianlivioiemolo.com/cv/Gianlivio-Iemolo-CV-ES.pdf)
+
+## Lavori
+
+- [shop.puntoluce.net](https://shop.puntoluce.net) (2024–2026) — Full stack developer · Punto Luce / EDIF · dipendente. E-commerce B2B e B2C di materiale elettrico e termoidraulico su Open2B, in quattro lingue (IT/EN/ES/FR). Ho costruito da zero il tema del negozio e per quasi due anni ne ho curato sviluppo e manutenzione.
+- [Bellelli Linea Ufficio](https://bellelliufficio.it) (2026 →) — Sviluppatore Open2B · freelance. E-commerce di sedie, sgabelli, tavoli e poltrone di design su Open2B, in italiano, francese e tedesco. Interventi sul tema del negozio e sui dati dei prodotti per Google, preventivati uno per uno.
+- [8FLY](https://8fly.it) (2026 →) — Sviluppatore Open2B, SEO e GEO · freelance. Negozio di aeromodellismo di Corciano, distributore esclusivo T-ONE Models e in Italia delle turbine KingTech: circa 1.300 prodotti in oltre 200 reparti, su un Open2B del 2018. Prima i dati, poi la vetrina, poi la grafica: il template si tocca per ultimo.
+- [Sanires](https://sanires.com) (2026) — Sviluppatore Open2B · freelance. E-commerce di guanti monouso e prodotti per l'igiene professionale su Open2B. Dopo una ricognizione del negozio, interventi su SEO tecnica, velocità, accessibilità e grafica.
+- [Ghigo Miranda](https://ghigomiranda.it) (2026 →) — Sviluppatore web · freelance. Negozio online di un'azienda agricola piemontese, prodotti a base di miele. Google Shopping, restyling del sito e versione per telefono e tablet.
+- [Osservatorio Accoglienza](https://osservatorioaccoglienza.org) (2026) — Progetto personale · ideato e sviluppato da me · open source. Da educatore con i minori stranieri non accompagnati ho visto che l'integrazione riesce o fallisce soprattutto per come la gestiscono le strutture. Le cause stanno lì; guardare solo i sintomi, cioè microcriminalità e marginalità, nutre l'estremismo invece di migliorare l'accoglienza.
+- [Livello Zero](https://livellozero.games) (2026 →) — Full stack developer · freelance. Sito editoriale sui videogiochi, sviluppato da zero, con un gestionale su misura con cui il committente pubblica da solo.
+- [AuctoRank](https://auctorank.it) (2026 →) — Sviluppo web, strategia editoriale e prompt engineering · con un collega. Piattaforma che produce e pubblica contenuti pensati per la ricerca su Google e sui motori generativi, scritti da agenti AI e rivisti da persone. Progetto in proprio, sviluppato con un collega, ora online.
+- [NDN Luxury](https://ndnluxury.com) (2026 →) — Sviluppatore web, linea editoriale, SEO e GEO · freelance. Sito Next.js di un'azienda di pavimenti in resina e microcemento dell'Alto Milanese. SEO tecnica, dati strutturati, accessibilità e blog: Lighthouse da 96 a 100 sull'accessibilità e da 92 a 100 sulla SEO.
+- [ESH – Erasmus Student Housing](https://eshousing.com) (2026 →) — Sviluppatore, linea editoriale, SEO e GEO · freelance. Piattaforma europea di alloggi per studenti in mobilità, con host verificati in 26 città. Sviluppo sul codice Next.js e coordinamento del blog in tre lingue: articoli generati con l'AI, verificati e corretti a mano.
+- [Beauty Broker World](https://beautybrokerworld.com) (2025–2026) — Sviluppatore web · test · team distribuito. Sviluppo e test da utente della piattaforma prima del lancio, sui flussi più delicati.
+- [ALLSTUDIA](https://allstudia.com) (2026 →) — Sviluppo full-stack, copy e naming · con il CTO della società. Piattaforma di GOAT YOU S.R.L. per produrre contenuti con l'AI nel browser: un drive condiviso e un canvas a nodi. Ho riscritto il sito, dato un nome alle cose, costruito il marketplace dei progetti e portato nel nodo delle immagini i modelli di OpenAI.
+- [Violenza contro gli uomini](https://violenzacontrogliuomini.org) (2026) — Sviluppatore web · dati. Osservatorio sulla violenza subita dagli uomini in Italia, che oggi nessuno misura in modo sistematico: dati pubblici verificati e il loro contesto, una guida per chi la subisce o è accusato, i servizi di aiuto. Non commerciale.
+- [JoinToYou](https://jointoyou.it) (2021/2022) — Web developer e contenuti · freelance. Il blog di jointoyou.it, creato da zero su WordPress.
+- [Come fare — Punto Luce](https://puntoluce.net/comefare) (2024–2026) — Sviluppo, linea editoriale e SEO · Punto Luce / EDIF · dipendente. Il blog tecnico di Punto Luce: costruito su WordPress, con la linea editoriale, i testi, la SEO e la GEO.
+- [COPYSTUDIO](https://copystudio.it) (2023–2024) — Copywriter · brand identity. Testi e identità di marca per i siti dei clienti dell'agenzia.
+- [Hetaweb](https://hetaweb.it) (2023) — Web Content Manager · Lucca. Gestione editoriale e SEO dei blog dei clienti dell'agenzia, tutti su WordPress.
+
+## Contatti
+
+- Email: gianlivioiemolo@gmail.com
+- LinkedIn: https://www.linkedin.com/in/gianlivio-iemolo/
+- GitHub: https://github.com/gianlivio
