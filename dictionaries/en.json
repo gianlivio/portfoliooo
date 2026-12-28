@@ -105,10 +105,10 @@
       "strumenti": "Python · pdfplumber · Next.js 16 · React 19 · TypeScript · GitHub Actions · Vercel"
     },
     "violenza": {
-      "tipo": "Public data · personal project",
+      "tipo": "Public data · website",
       "titolo": "Violence against men",
       "riga": "An observatory on violence against men in Italy, which nobody measures systematically today: verified public data and its context, a guide for those who suffer it or are accused, and support services. Non-commercial.",
-      "ruolo": "Personal project · conceived, designed and built by me",
+      "ruolo": "Web developer · data",
       "compiti": [
         "ISTAT SDI-SSD table 2014-2024, ISTAT regional boundaries and a hand-compiled CSV of services, versioned in the repository; three Python scripts using only the standard library turn them into JSON (the xlsx read with zipfile and XML, the shapefile simplified into SVG paths).",
         "The services script runs before every build and stops it if a required field, an https source or a valid verification date is missing; it warns when a service has not been rechecked for over six months. Two GitHub Actions workflows open an issue every three months for the services and once a year for the new ISTAT table.",

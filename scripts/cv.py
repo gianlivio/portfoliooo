@@ -16,36 +16,49 @@ from weasyprint import HTML
 QUI = os.path.dirname(os.path.abspath(__file__))
 USCITA = os.path.join(QUI, "..", "public", "cv")
 
+FONT = os.path.join(QUI, "..", "public", "manifesto", "font")
+
+# Lo stile del sito manifesto, in sobrio: la testata nera con il nome in Anton, il nastro giallo dei servizi,
+# date e dettagli in IBM Plex Mono, i titoli delle sezioni in Anton con la riga gialla, i punti rossi.
+# Il corpo resta in Inter, piccolo e leggibile: chi seleziona deve trovare le date dove se le aspetta.
 CSS = """
-@page { size: A4; margin: 34pt 36.85pt 34pt;
-  @bottom-right { content: counter(page) " / " counter(pages); font: 7pt Inter; color: #8A8B85; } }
+@font-face { font-family: Anton; src: url(FONT/anton-latin-400-normal.woff2), url(FONT/anton-latin-ext-400-normal.woff2); }
+@font-face { font-family: Plex; font-weight: 400; src: url(FONT/ibm-plex-mono-latin-400-normal.woff2), url(FONT/ibm-plex-mono-latin-ext-400-normal.woff2); }
+@font-face { font-family: Plex; font-weight: 500; src: url(FONT/ibm-plex-mono-latin-500-normal.woff2), url(FONT/ibm-plex-mono-latin-ext-500-normal.woff2); }
+@page { size: A4; margin: 30pt 34pt 32pt;
+  @bottom-left { content: "GIANLIVIO IEMOLO · CV"; font: 400 6.6pt Plex; letter-spacing: .08em; color: #8A8B85; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 400 6.6pt Plex; color: #8A8B85; } }
+@page :first { margin-top: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Inter; color: #16171A; font-size: 7.9pt; line-height: 1.3; }
-header { border-bottom: 1.2pt solid #16171A; padding-bottom: 7.5pt; margin-bottom: 8.7pt; }
-h1 { font-size: 19pt; font-weight: 700; letter-spacing: .04em; line-height: 1.33; }
-.titolo { font-size: 10pt; color: #1B3FD1; margin-top: 2.2pt; }
-h2 { font-size: 7.6pt; font-weight: 700; color: #1B3FD1; text-transform: uppercase; letter-spacing: .12em;
-  line-height: 1.2; padding-bottom: 3pt; border-bottom: .6pt solid #E2E0D8; margin-bottom: 4pt; }
-aside { float: left; width: 151.2pt; font-size: 7.6pt; line-height: 1.33; }
-aside section { margin-bottom: 12.8pt; }
-.elenco { line-height: 1.6; margin-bottom: -3.3pt; }
+body { font-family: Inter; color: #151515; font-size: 7.9pt; line-height: 1.3; }
+header { margin: 0 -34pt 11pt; background: #151515; color: #F1ECE0; padding: 20pt 34pt 0; }
+h1 { font: 400 31pt/1 Anton; letter-spacing: .015em; }
+.titolo { font: 500 8.6pt Plex; color: #FFD23F; letter-spacing: .02em; margin-top: 4pt; padding-bottom: 11pt; }
+.nastro { margin: 0 -34pt; padding: 3.6pt 34pt 3.2pt; background: #FFD23F; color: #151515;
+  font: 500 6.6pt Plex; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; overflow: hidden;
+  border-bottom: 1.6pt solid #FF3B1F; }
+h2 { display: inline-block; font: 400 10.4pt/1 Anton; text-transform: uppercase; letter-spacing: .04em; color: #151515;
+  padding: 0 1pt 1.6pt; border-bottom: 2.6pt solid #FFD23F; margin-bottom: 5pt; }
+aside { float: left; width: 151.2pt; font-size: 7.5pt; line-height: 1.33; }
+aside section { margin-bottom: 11.5pt; }
+.elenco { line-height: 1.6; margin-bottom: -3.3pt; font: 400 7pt/1.62 Plex; }
 aside dt { font-weight: 600; margin-top: 3.9pt; }
 aside dt:first-child { margin-top: 0; }
-aside dd { margin-top: 2pt; }
+aside dd { margin-top: 1.6pt; font: 400 6.8pt/1.38 Plex; color: #4A4A45; }
 main { margin-left: 169.5pt; }
-main h2 { margin-bottom: 4.6pt; }
-main section { margin-bottom: 9pt; }
+main section { margin-bottom: 8pt; }
 main > section > p { margin-bottom: 4pt; }
+main > section:first-child > p:first-of-type { font-size: 8.5pt; line-height: 1.32; }
 b { font-weight: 600; }
 a { color: inherit; text-decoration: none; }
 .voce { margin-bottom: 4.6pt; page-break-inside: avoid; }
-.voce h3 { font-size: 8.8pt; font-weight: 700; line-height: 1.3; }
-.meta { font-size: 7.6pt; color: #77786F; margin: 1.2pt 0 2pt; }
+.voce h3 { font-size: 8.7pt; font-weight: 700; line-height: 1.3; }
+.meta { font: 400 6.8pt/1.3 Plex; color: #7A1E38; margin: 1.2pt 0 2pt; }
 .voce ul { list-style: none; margin-top: 2pt; }
-.voce li { padding-left: 10pt; text-indent: -6.8pt; margin-top: 1.5pt; }
-.voce li::before { content: "•"; display: inline-block; width: 6.8pt; text-indent: 0; }
+.voce li { padding-left: 9pt; text-indent: -6.8pt; margin-top: 1.5pt; }
+.voce li::before { content: ""; display: inline-block; width: 3pt; height: 3pt; margin: 0 3.8pt 0.9pt 0; background: #FF3B1F; text-indent: 0; }
 .voce.breve { margin-bottom: 4.2pt; }
-"""
+""".replace("FONT/", "file://" + os.path.abspath(FONT) + "/")
 
 
 def e(s):
@@ -105,7 +118,7 @@ def pagina(d):
 
     return f"""<!doctype html><html lang="{d['lang']}"><head><meta charset="utf-8"><title>Gianlivio Iemolo — CV</title><meta name="author" content="Gianlivio Iemolo">
 <style>{CSS}</style></head><body>
-<header><h1>GIANLIVIO IEMOLO</h1><p class="titolo">Full Stack Web Developer · Freelance</p></header>
+<header><h1>GIANLIVIO IEMOLO</h1><p class="titolo">Full Stack Web Developer · Freelance</p><p class="nastro">{d['nastro']}</p></header>
 <aside>{''.join(lato)}</aside><main>{''.join(corpo)}</main></body></html>"""
 
 
@@ -129,6 +142,7 @@ LINK = ["linkedin.com/in/gianlivio-iemolo", "github.com/gianlivio", "gianlivioie
 
 IT = {
     "lang": "it",
+    "nastro": "Siti · E-commerce · Gestionali · Integrazioni e API · Dati · SEO e GEO · Testi · Aperto anche di notte",
     "lato": {
         "contatti": "Contatti", "lingue": "Lingue",
         "recapiti": RECAPITI + ["Italia · lavoro da remoto"], "link": LINK,
@@ -262,6 +276,7 @@ IT = {
 
 EN = {
     "lang": "en",
+    "nastro": "Websites · E-commerce · Management software · Integrations and APIs · Data · SEO and GEO · Copy · Open at night too",
     "lato": {
         "contatti": "Contact", "lingue": "Languages",
         "recapiti": RECAPITI + ["Based in Italy · working remotely"], "link": LINK,
@@ -395,6 +410,7 @@ EN = {
 
 ES = {
     "lang": "es",
+    "nastro": "Webs · E-commerce · Software de gestión · Integraciones y API · Datos · SEO y GEO · Textos · Abierto también de noche",
     "lato": {
         "contatti": "Contacto", "lingue": "Idiomas",
         "recapiti": RECAPITI + ["Con base en Italia · trabajo en remoto"], "link": LINK,

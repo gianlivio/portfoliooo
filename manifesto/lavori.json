@@ -243,7 +243,7 @@
  {
   "id": "allstudios",
   "sezione": "sviluppo",
-  "anno": "2026",
+  "anno": "2026 →",
   "motivo": "app",
   "link": [
    "https://www.allstudia.com",
@@ -273,8 +273,8 @@
    "violenzacontrogliuomini.org"
   ],
   "titolo": "Violenza contro gli uomini",
-  "tipo": "Dati pubblici · progetto personale",
-  "ruolo": "Progetto personale · ideato, progettato e sviluppato da me",
+  "tipo": "Dati pubblici · sito web",
+  "ruolo": "Sviluppatore web · dati",
   "riga": "Osservatorio sulla violenza subita dagli uomini in Italia, che oggi nessuno misura in modo sistematico: dati pubblici verificati e il loro contesto, una guida per chi la subisce o è accusato, i servizi di aiuto. Non commerciale.",
   "compiti": [
    "Tavola ISTAT SDI-SSD 2014-2024, confini ISTAT delle regioni e un CSV dei servizi compilato a mano, versionati nel repository; tre script Python con la sola libreria standard li trasformano in JSON (l'xlsx letto con zipfile e XML, lo shapefile semplificato in percorsi SVG).",

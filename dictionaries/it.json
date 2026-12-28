@@ -105,10 +105,10 @@
       "strumenti": "Python · pdfplumber · Next.js 16 · React 19 · TypeScript · GitHub Actions · Vercel"
     },
     "violenza": {
-      "tipo": "Dati pubblici · progetto personale",
+      "tipo": "Dati pubblici · sito web",
       "titolo": "Violenza contro gli uomini",
       "riga": "Osservatorio sulla violenza subita dagli uomini in Italia, che oggi nessuno misura in modo sistematico: dati pubblici verificati e il loro contesto, una guida per chi la subisce o è accusato, i servizi di aiuto. Non commerciale.",
-      "ruolo": "Progetto personale · ideato, progettato e sviluppato da me",
+      "ruolo": "Sviluppatore web · dati",
       "compiti": [
         "Tavola ISTAT SDI-SSD 2014-2024, confini ISTAT delle regioni e un CSV dei servizi compilato a mano, versionati nel repository; tre script Python con la sola libreria standard li trasformano in JSON (l'xlsx letto con zipfile e XML, lo shapefile semplificato in percorsi SVG).",
         "Lo script dei servizi gira prima di ogni build e la ferma se manca un campo obbligatorio, una fonte https o una data di verifica valida; avvisa se un servizio non è stato riverificato da oltre sei mesi. Due workflow GitHub Actions aprono una issue ogni tre mesi per i servizi e una volta l'anno per la nuova tavola ISTAT.",
