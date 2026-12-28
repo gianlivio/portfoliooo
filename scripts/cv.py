@@ -6,7 +6,9 @@ Il curriculum in tre lingue, da HTML a PDF con WeasyPrint (font Inter installato
     python3 scripts/cv.py            # scrive public/cv/GianlivioIemolo_CV_{IT,EN,ES}.pdf
 """
 import html
+import json
 import os
+import re
 import sys
 
 from weasyprint import HTML
@@ -18,7 +20,7 @@ CSS = """
 @page { size: A4; margin: 34pt 36.85pt 34pt;
   @bottom-right { content: counter(page) " / " counter(pages); font: 7pt Inter; color: #8A8B85; } }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Inter; color: #16171A; font-size: 8.1pt; line-height: 1.333; }
+body { font-family: Inter; color: #16171A; font-size: 7.9pt; line-height: 1.3; }
 header { border-bottom: 1.2pt solid #16171A; padding-bottom: 7.5pt; margin-bottom: 8.7pt; }
 h1 { font-size: 19pt; font-weight: 700; letter-spacing: .04em; line-height: 1.33; }
 .titolo { font-size: 10pt; color: #1B3FD1; margin-top: 2.2pt; }
@@ -32,10 +34,11 @@ aside dt:first-child { margin-top: 0; }
 aside dd { margin-top: 2pt; }
 main { margin-left: 169.5pt; }
 main h2 { margin-bottom: 4.6pt; }
-main section { margin-bottom: 10.5pt; }
+main section { margin-bottom: 9pt; }
 main > section > p { margin-bottom: 4pt; }
 b { font-weight: 600; }
-.voce { margin-bottom: 5.5pt; page-break-inside: avoid; }
+a { color: inherit; text-decoration: none; }
+.voce { margin-bottom: 4.6pt; page-break-inside: avoid; }
 .voce h3 { font-size: 8.8pt; font-weight: 700; line-height: 1.3; }
 .meta { font-size: 7.6pt; color: #77786F; margin: 1.2pt 0 2pt; }
 .voce ul { list-style: none; margin-top: 2pt; }
@@ -52,10 +55,30 @@ def e(s):
     return "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parti))
 
 
+DOMINIO = re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/[\w./-]*)?")
+
+
+def collega(x):
+    """Un recapito o un indirizzo come link cliccabile nel PDF."""
+    t = html.escape(x, quote=False)
+    if "@" in x:
+        return f'<a href="mailto:{x}">{t}</a>'
+    if x.startswith("+"):
+        return f'<a href="tel:{x.replace(" ", "")}">{t}</a>'
+    if DOMINIO.fullmatch(x):
+        return f'<a href="https://{x}">{t}</a>'
+    return t
+
+
+def con_link(s):
+    """Il testo di una riga di dettaglio, con gli indirizzi dei siti cliccabili."""
+    return DOMINIO.sub(lambda m: f'<a href="https://{m[0]}">{m[0]}</a>', e(s))
+
+
 def voce(v, breve=False):
     out = ['<div class="voce%s">' % (" breve" if breve else "")]
     out.append(f"<h3>{e(v['titolo'])}</h3>")
-    out.append(f'<p class="meta">{e(v["meta"])}</p>')
+    out.append(f'<p class="meta">{con_link(v["meta"])}</p>')
     if v.get("testo"):
         out.append(f"<p>{e(v['testo'])}</p>")
     if v.get("punti"):
@@ -67,18 +90,20 @@ def voce(v, breve=False):
 def pagina(d):
     a = d["lato"]
     lato = [f"<section><h2>{a['contatti']}</h2>"]
-    lato.append('<p class="elenco">' + "<br>".join(e(x) for x in a["recapiti"] + a["link"]) + "</p></section>")
+    lato.append('<p class="elenco">' + "<br>".join(collega(x) for x in a["recapiti"] + a["link"]) + "</p></section>")
     lato.append(f"<section><h2>{a['lingue']}</h2><p class=\"elenco\">" + "<br>".join(e(x) for x in a["idiomi"]) + "</p></section>")
     lato.append("<section><h2>Stack</h2><dl>" + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in a["stack"]) + "</dl></section>")
     # la formazione, l'ultima sezione, sta nella colonna di lato: così il CV resta di due pagine
-    *principali, (titolo_f, voci_f) = d["sezioni"]
-    lato.append(f"<section><h2>{titolo_f}</h2><dl>" + "".join(f"<dt>{e(v['titolo'])}</dt><dd>{e(v['meta'])}</dd>" for v in voci_f) + "</dl></section>")
+    # così anche «Fuori dal codice», la penultima, breve
+    *principali, (titolo_x, voci_x), (titolo_f, voci_f) = d["sezioni"]
+    for titolo, voci in ((titolo_f, voci_f), (titolo_x, voci_x)):
+        lato.append(f"<section><h2>{titolo}</h2><dl>" + "".join(f"<dt>{e(v['titolo'])}</dt><dd>{e(v['meta'])}</dd>" for v in voci) + "</dl></section>")
 
     corpo = [f"<section><h2>{d['profilo'][0]}</h2>" + "".join(f"<p>{e(p)}</p>" for p in d["profilo"][1:]) + "</section>"]
     for titolo, voci in principali:
         corpo.append(f"<section><h2>{titolo}</h2>" + "".join(voce(v) for v in voci) + "</section>")
 
-    return f"""<!doctype html><html lang="{d['lang']}"><head><meta charset="utf-8"><title>Gianlivio Iemolo — CV</title>
+    return f"""<!doctype html><html lang="{d['lang']}"><head><meta charset="utf-8"><title>Gianlivio Iemolo — CV</title><meta name="author" content="Gianlivio Iemolo">
 <style>{CSS}</style></head><body>
 <header><h1>GIANLIVIO IEMOLO</h1><p class="titolo">Full Stack Web Developer · Freelance</p></header>
 <aside>{''.join(lato)}</aside><main>{''.join(corpo)}</main></body></html>"""
@@ -101,7 +126,6 @@ STACK_VALORI = [
 ]
 RECAPITI = ["gianlivioiemolo@gmail.com", "+39 331 946 2396"]
 LINK = ["linkedin.com/in/gianlivio-iemolo", "github.com/gianlivio", "gianlivioiemolo.com"]
-OSSERVATORIO_META = "2026 · osservatorioaccoglienza.org · github.com/gianlivio/osservatorio-accoglienza"
 
 IT = {
     "lang": "it",
@@ -195,13 +219,13 @@ IT = {
              "meta": "mag 2026 – in corso · remoto",
              "testo": "Per un marchio di pavimenti in resina e microcemento e per una piattaforma di alloggi per studenti Erasmus: linea editoriale del blog e delle pagine di servizio, testi, SEO e GEO con Search Console e DataForSEO, nuove pagine e manutenzione; per NDN anche animazioni 3D e il piano delle campagne Meta e Google Ads.",
              },
-            {"titolo": "Beauty Broker World — QA",
+            {"titolo": "Beauty Broker World — web developer, test",
              "meta": "nov 2025 – apr 2026 · remoto",
              "punti": [
                  "22+ scenari di test end-to-end su flussi critici (OTP, inviti, IBAN, referral, checkout); issue su GitHub con riproduzione degli errori, regression testing dopo ogni fix",
                  "Team distribuito fra Italia, Brasile e USA: branch, PR e code review",
              ]},
-            {"titolo": "Copystudio — copywriting e brand identity",
+            {"titolo": "COPYSTUDIO — copywriting e brand identity",
              "meta": "nov 2023 – lug 2024",
              "testo": "Copy e identità di brand per siti aziendali, dopo interviste con la committenza su tono di voce, target e posizionamento.",
              },
@@ -210,14 +234,22 @@ IT = {
              "testo": "Gestione editoriale dei blog di 30+ realtà, tra cui la Nazionale Italiana Rugby: articoli SEO e analisi su Google Search Console.",
              },
         ]),
-        ("Progetto personale", [
-            {"titolo": "Osservatorio Accoglienza — open source",
-             "meta": OSSERVATORIO_META,
-             "testo": "Archivio pubblico sui contratti per l'accoglienza dei migranti in Italia, costruito da zero.",
+        ("Dati pubblici", [
+            {"titolo": "Osservatorio Accoglienza — web developer, dati",
+             "meta": "2026 · osservatorioaccoglienza.org",
+             "testo": "Archivio pubblico sui contratti per l'accoglienza dei migranti in Italia.",
              "punti": [
                  "18.000 record da tre dataset ANAC puliti in Python; 90 PDF ministeriali letti con pdfplumber",
                  "Sito statico in Next.js/TypeScript su Vercel, dati aggiornati in automatico con GitHub Actions",
              ]},
+            {"titolo": "Violenza contro gli uomini — web developer, dati",
+             "meta": "2026 · violenzacontrogliuomini.org",
+             "testo": "Osservatorio sui dati pubblici della violenza subita dagli uomini in Italia.",
+             "punti": ["Dati ISTAT in JSON con script Python, mappa SVG, controlli automatici con GitHub Actions"]},
+        ]),
+        ("Fuori dal codice", [
+            {"titolo": "Educatore per minori stranieri non accompagnati e per maggiorenni",
+             "meta": "Open Group, cooperativa sociale · Bologna · 2022 e 2024"},
         ]),
         ("Formazione", [
             {"titolo": "Laurea Magistrale in Semiotica", "meta": "Università di Bologna · 2020 · Erasmus+ all'Universidad de Granada, 2019"},
@@ -320,13 +352,13 @@ EN = {
              "meta": "May 2026 – present · remote",
              "testo": "For a resin and microcement flooring brand and a housing platform for Erasmus students: editorial line of the blog and service pages, copy, SEO and GEO with Search Console and DataForSEO, new pages and maintenance; for NDN also 3D animations and the Meta and Google Ads campaign plan.",
              },
-            {"titolo": "Beauty Broker World — QA",
+            {"titolo": "Beauty Broker World — web developer, testing",
              "meta": "Nov 2025 – Apr 2026 · remote",
              "punti": [
                  "22+ end-to-end test scenarios on critical flows (OTP, invites, IBAN, referral, checkout); GitHub issues reproducing the errors, regression testing after every fix",
                  "Team distributed across Italy, Brazil and the USA: branches, PRs and code reviews",
              ]},
-            {"titolo": "Copystudio — copywriting and brand identity",
+            {"titolo": "COPYSTUDIO — copywriting and brand identity",
              "meta": "Nov 2023 – Jul 2024",
              "testo": "Copy and brand identity for corporate websites, after client interviews on tone of voice, target and positioning.",
              },
@@ -335,14 +367,22 @@ EN = {
              "testo": "Editorial management of the blogs of 30+ organisations, including the Italian National Rugby Team: SEO articles and Google Search Console analysis.",
              },
         ]),
-        ("Personal project", [
-            {"titolo": "Osservatorio Accoglienza — open source",
-             "meta": OSSERVATORIO_META,
-             "testo": "Public archive of migrant reception contracts in Italy, built from scratch.",
+        ("Public data", [
+            {"titolo": "Osservatorio Accoglienza — web developer, data",
+             "meta": "2026 · osservatorioaccoglienza.org",
+             "testo": "Public archive of migrant reception contracts in Italy.",
              "punti": [
                  "18,000 records from three ANAC datasets cleaned in Python; 90 ministerial PDFs read with pdfplumber",
                  "Static site in Next.js/TypeScript on Vercel, data updated automatically with GitHub Actions",
              ]},
+            {"titolo": "Violenza contro gli uomini — web developer, data",
+             "meta": "2026 · violenzacontrogliuomini.org",
+             "testo": "Observatory of public data on violence against men in Italy.",
+             "punti": ["ISTAT data to JSON with Python scripts, SVG map, automated checks with GitHub Actions"]},
+        ]),
+        ("Beyond code", [
+            {"titolo": "Educator for unaccompanied foreign minors and for adults",
+             "meta": "Open Group, social cooperative · Bologna · 2022 and 2024"},
         ]),
         ("Education", [
             {"titolo": "Master's Degree in Semiotics", "meta": "University of Bologna · 2020 · Erasmus+ at the University of Granada, 2019"},
@@ -445,13 +485,13 @@ ES = {
              "meta": "may 2026 – actualidad · remoto",
              "testo": "Para una marca de pavimentos de resina y una plataforma de alojamientos Erasmus: línea editorial del blog y de las páginas de servicio, textos, SEO y GEO (Search Console, DataForSEO), nuevas páginas y mantenimiento; para NDN, también animaciones 3D y plan de campañas Meta y Google Ads.",
              },
-            {"titolo": "Beauty Broker World — QA",
+            {"titolo": "Beauty Broker World — web developer, pruebas",
              "meta": "nov 2025 – abr 2026 · remoto",
              "punti": [
                  "22+ escenarios end-to-end en flujos críticos (OTP, invitaciones, IBAN, referral, checkout); issues en GitHub con los pasos para reproducir cada error, regression testing",
                  "Equipo distribuido entre Italia, Brasil y EE. UU.: branches, PR y code review",
              ]},
-            {"titolo": "Copystudio — copywriting e identidad de marca",
+            {"titolo": "COPYSTUDIO — copywriting e identidad de marca",
              "meta": "nov 2023 – jul 2024",
              "testo": "Copy e identidad de marca para sitios corporativos, tras entrevistas con el cliente sobre tono de voz, público y posicionamiento.",
              },
@@ -460,14 +500,22 @@ ES = {
              "testo": "Gestión editorial de los blogs de más de 30 entidades, entre ellas la Selección Italiana de Rugby: artículos SEO y análisis en Google Search Console.",
              },
         ]),
-        ("Proyecto personal", [
-            {"titolo": "Osservatorio Accoglienza — código abierto",
-             "meta": OSSERVATORIO_META,
-             "testo": "Archivo público sobre los contratos de acogida de migrantes en Italia, construido desde cero.",
+        ("Datos públicos", [
+            {"titolo": "Osservatorio Accoglienza — web developer, datos",
+             "meta": "2026 · osservatorioaccoglienza.org",
+             "testo": "Archivo público sobre los contratos de acogida de migrantes en Italia.",
              "punti": [
                  "18.000 registros de tres datasets de ANAC limpiados en Python; 90 PDF ministeriales leídos con pdfplumber",
-                 "Sitio estático en Next.js/TypeScript en Vercel, datos actualizados automáticamente con GitHub Actions",
+                 "Sitio estático en Next.js/TypeScript en Vercel, datos actualizados con GitHub Actions",
              ]},
+            {"titolo": "Violenza contro gli uomini — web developer, datos",
+             "meta": "2026 · violenzacontrogliuomini.org",
+             "testo": "Observatorio de datos públicos sobre la violencia que sufren los hombres en Italia.",
+             "punti": ["Datos ISTAT en JSON con scripts Python, mapa SVG, controles con GitHub Actions"]},
+        ]),
+        ("Fuera del código", [
+            {"titolo": "Educador de menores extranjeros no acompañados y de mayores de edad",
+             "meta": "Open Group, cooperativa social · Bolonia · 2022 y 2024"},
         ]),
         ("Formación", [
             {"titolo": "Máster Universitario en Semiótica", "meta": "Universidad de Bolonia · 2020 · Erasmus+ en la Universidad de Granada, 2019"},
@@ -478,10 +526,44 @@ ES = {
     ],
 }
 
+# Il controllo con il sito: i lavori di manifesto/lavori.json devono comparire nel CV scritti allo stesso modo
+# e con gli stessi anni («→» sul sito vuol dire «in corso» nel CV). I ruoli non si confrontano: vanno riletti a mano.
+SITO = json.load(open(os.path.join(QUI, "..", "manifesto", "lavori.json")))
+SOLO_SITO = {"jointoyou", "blog"}            # sul sito ma non nel CV
+NOME_CV = {"shop": "Punto Luce / EDIF"}      # nel CV quel lavoro porta il nome dell'azienda
+IN_CORSO = ("in corso", "present", "actualidad")
+
+
+def controlla(sigla, d):
+    voci = [v for _, vv in d["sezioni"] for v in vv]
+    errori = []
+    for l in SITO:
+        if l["id"] in SOLO_SITO:
+            continue
+        nome = NOME_CV.get(l["id"], l["titolo"])
+        v = next((v for v in voci if v["titolo"].startswith(nome) or f", {nome} —" in v["titolo"]), None)
+        if v is None:
+            simile = next((v["titolo"] for v in voci if nome.lower() in v["titolo"].lower()), None)
+            errori.append(f"{sigla}: «{nome}» " + (f"scritto diversamente nel CV: «{simile}»" if simile else "manca nel CV"))
+            continue
+        anni_sito, anni_cv = set(re.findall(r"\d{4}", l["anno"])), set(re.findall(r"\b20\d\d\b", v["meta"]))
+        corso_sito, corso_cv = "→" in l["anno"], any(w in v["meta"].lower() for w in IN_CORSO)
+        if anni_sito != anni_cv or corso_sito != corso_cv:
+            errori.append(f"{sigla}: «{nome}» sul sito «{l['anno']}», nel CV «{v['meta']}»")
+    return errori
+
+
 if __name__ == "__main__":
-    dove = sys.argv[1] if len(sys.argv) > 1 else USCITA
+    argomenti = [a for a in sys.argv[1:] if a != "--forza"]
+    errori = [x for sigla, d in (("IT", IT), ("EN", EN), ("ES", ES)) for x in controlla(sigla, d)]
+    if errori:
+        print("CV e sito non coincidono:\n  " + "\n  ".join(errori))
+        if "--forza" not in sys.argv:
+            sys.exit("PDF non scritti (python3 scripts/cv.py --forza per scriverli lo stesso)")
+    dove = argomenti[0] if argomenti else USCITA
     os.makedirs(dove, exist_ok=True)
     for sigla, d in (("IT", IT), ("EN", EN), ("ES", ES)):
         f = os.path.join(dove, f"GianlivioIemolo_CV_{sigla}.pdf")
-        HTML(string=pagina(d)).write_pdf(f)
+        # pdf/ua-1: PDF taggato, leggibile dai lettori di schermo (titoli, elenchi, ordine di lettura, lingua)
+        HTML(string=pagina(d)).write_pdf(f, pdf_variant="pdf/ua-1")
         print(f)
