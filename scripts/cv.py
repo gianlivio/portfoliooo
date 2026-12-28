@@ -38,8 +38,9 @@ h1 { font: 400 31pt/1 Anton; letter-spacing: .015em; }
 .nastro { margin: 0 -36pt; padding: 3.6pt 36pt 3.2pt; background: #FFD23F; color: #151515;
   font: 500 6.6pt Plex; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; overflow: hidden; }
 section { margin-bottom: 0; }
-h2 { display: table; margin-top: 5pt; font: 400 10.4pt/1 Anton; text-transform: uppercase; letter-spacing: .04em;
-  padding: 0 1pt 1.6pt; border-bottom: 2.6pt solid #FFD23F; margin-bottom: 5pt; page-break-after: avoid; }
+h2 { margin: 5pt 0 7.5pt; font: 400 10.4pt/1 Anton; text-transform: uppercase; letter-spacing: .04em; page-break-after: avoid; }
+/* la riga gialla sta su uno span dentro il titolo: con display:table il PDF taggato annidava più titoli H2 uno nell'altro */
+h2 span { padding: 0 1pt 1.6pt; border-bottom: 2.6pt solid #FFD23F; }
 /* ogni riga: il margine a sinistra, il testo a destra */
 .riga { position: relative; padding-left: 124pt; margin-bottom: 3.9pt; }
 /* un lavoro lungo può continuare nella pagina dopo, ma mai il solo titolo in fondo né un punto spezzato */
@@ -136,13 +137,13 @@ def pagina(d):
     corpo = ['<section class="intro">',
              etichetta(a["contatti"], " · ".join(collega(x) for x in a["recapiti"]) + "<br>" + " · ".join(collega(x) for x in a["link"])),
              etichetta(a["lingue"], " · ".join(e(x) for x in a["idiomi"]), " ultima"),
-             f"<h2>{d['profilo'][0]}</h2>",
+             f"<h2><span>{d['profilo'][0]}</span></h2>",
              '<div class="riga">' + margine([]) + "".join(f"<p>{e(p)}</p>" for p in d["profilo"][1:]) + "</div></section>",
-             "<section><h2>Stack</h2>" + "".join(etichetta(k, e(v), " valori") for k, v in a["stack"]) + "</section>"]
+             "<section><h2><span>Stack</span></h2>" + "".join(etichetta(k, e(v), " valori") for k, v in a["stack"]) + "</section>"]
     for titolo, voci in principali:
-        corpo.append(f"<section><h2>{titolo}</h2>" + "".join(voce(v) for v in voci) + "</section>")
+        corpo.append(f"<section><h2><span>{titolo}</span></h2>" + "".join(voce(v) for v in voci) + "</section>")
     for titolo, voci in ((titolo_f, voci_f), (titolo_x, voci_x)):
-        corpo.append(f"<section><h2>{titolo}</h2>" + "".join(breve(v) for v in voci) + "</section>")
+        corpo.append(f"<section><h2><span>{titolo}</span></h2>" + "".join(breve(v) for v in voci) + "</section>")
 
     return f"""<!doctype html><html lang="{d['lang']}"><head><meta charset="utf-8"><title>Gianlivio Iemolo — CV</title><meta name="author" content="Gianlivio Iemolo">
 <style>{CSS}</style></head><body>
