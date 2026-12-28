@@ -13,9 +13,9 @@ export const recapiti = {
 
 /** I PDF in public/cv/. */
 export const curriculum = {
-  it: "/cv/GianlivioIemolo_CV_IT.pdf",
-  en: "/cv/GianlivioIemolo_CV_EN.pdf",
-  es: "/cv/GianlivioIemolo_CV_ES.pdf",
+  it: "/cv/Gianlivio-Iemolo-CV-IT.pdf",
+  en: "/cv/Gianlivio-Iemolo-CV-EN.pdf",
+  es: "/cv/Gianlivio-Iemolo-CV-ES.pdf",
 } as const;
 
 /** Semeiosis, l'album di Juan Lee (Livio), sulle piattaforme dove LANDR l'ha distribuito; per ultima la pagina LANDR, coi download. */

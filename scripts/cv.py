@@ -3,7 +3,7 @@
 Il curriculum in tre lingue, da HTML a PDF con WeasyPrint (font Inter installato nel sistema).
 
     pip install weasyprint
-    python3 scripts/cv.py            # scrive public/cv/GianlivioIemolo_CV_{IT,EN,ES}.pdf
+    python3 scripts/cv.py            # scrive public/cv/Gianlivio-Iemolo-CV-{IT,EN,ES}.pdf
 """
 import html
 import json
@@ -18,46 +18,52 @@ USCITA = os.path.join(QUI, "..", "public", "cv")
 
 FONT = os.path.join(QUI, "..", "public", "manifesto", "font")
 
-# Lo stile del sito manifesto, in sobrio: la testata nera con il nome in Anton, il nastro giallo dei servizi,
-# date e dettagli in IBM Plex Mono, i titoli delle sezioni in Anton con la riga gialla, i punti rossi.
-# Il corpo resta in Inter, piccolo e leggibile: chi seleziona deve trovare le date dove se le aspetta.
+# Lo stile del sito manifesto, in sobrio, su una colonna sola con il margine dell'edizione critica:
+# a sinistra, in IBM Plex Mono, date, luoghi ed etichette; a destra, in Inter, il lavoro. La testata nera
+# con il nome in Anton e il nastro giallo dei servizi; due soli accenti: il giallo per la struttura
+# (nastro, titoli delle sezioni), il rosso per i punti degli elenchi.
 CSS = """
 @font-face { font-family: Anton; src: url(FONT/anton-latin-400-normal.woff2), url(FONT/anton-latin-ext-400-normal.woff2); }
 @font-face { font-family: Plex; font-weight: 400; src: url(FONT/ibm-plex-mono-latin-400-normal.woff2), url(FONT/ibm-plex-mono-latin-ext-400-normal.woff2); }
 @font-face { font-family: Plex; font-weight: 500; src: url(FONT/ibm-plex-mono-latin-500-normal.woff2), url(FONT/ibm-plex-mono-latin-ext-500-normal.woff2); }
-@page { size: A4; margin: 30pt 34pt 32pt;
+@page { size: A4; margin: 26pt 36pt 30pt;
   @bottom-left { content: "GIANLIVIO IEMOLO · CV"; font: 400 6.6pt Plex; letter-spacing: .08em; color: #8A8B85; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 400 6.6pt Plex; color: #8A8B85; } }
 @page :first { margin-top: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Inter; color: #151515; font-size: 7.9pt; line-height: 1.3; }
-header { margin: 0 -34pt 11pt; background: #151515; color: #F1ECE0; padding: 20pt 34pt 0; }
+body { font-family: Inter; color: #151515; font-size: 7.9pt; line-height: 1.31; }
+header { margin: 0 -36pt 12pt; background: #151515; color: #F1ECE0; padding: 18pt 36pt 0; }
 h1 { font: 400 31pt/1 Anton; letter-spacing: .015em; }
-.titolo { font: 500 8.6pt Plex; color: #FFD23F; letter-spacing: .02em; margin-top: 4pt; padding-bottom: 11pt; }
-.nastro { margin: 0 -34pt; padding: 3.6pt 34pt 3.2pt; background: #FFD23F; color: #151515;
-  font: 500 6.6pt Plex; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; overflow: hidden;
-  border-bottom: 1.6pt solid #FF3B1F; }
-h2 { display: inline-block; font: 400 10.4pt/1 Anton; text-transform: uppercase; letter-spacing: .04em; color: #151515;
-  padding: 0 1pt 1.6pt; border-bottom: 2.6pt solid #FFD23F; margin-bottom: 5pt; }
-aside { float: left; width: 151.2pt; font-size: 7.5pt; line-height: 1.33; }
-aside section { margin-bottom: 11.5pt; }
-.elenco { line-height: 1.6; margin-bottom: -3.3pt; font: 400 7pt/1.62 Plex; }
-aside dt { font-weight: 600; margin-top: 3.9pt; }
-aside dt:first-child { margin-top: 0; }
-aside dd { margin-top: 1.6pt; font: 400 6.8pt/1.38 Plex; color: #4A4A45; }
-main { margin-left: 169.5pt; }
-main section { margin-bottom: 8pt; }
-main > section > p { margin-bottom: 4pt; }
-main > section:first-child > p:first-of-type { font-size: 8.5pt; line-height: 1.32; }
+.titolo { font: 500 8.6pt Plex; color: #FFD23F; letter-spacing: .02em; margin-top: 4pt; padding-bottom: 10pt; }
+.nastro { margin: 0 -36pt; padding: 3.6pt 36pt 3.2pt; background: #FFD23F; color: #151515;
+  font: 500 6.6pt Plex; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; overflow: hidden; }
+section { margin-bottom: 0; }
+h2 { display: table; margin-top: 5pt; font: 400 10.4pt/1 Anton; text-transform: uppercase; letter-spacing: .04em;
+  padding: 0 1pt 1.6pt; border-bottom: 2.6pt solid #FFD23F; margin-bottom: 5pt; page-break-after: avoid; }
+/* ogni riga: il margine a sinistra, il testo a destra */
+.riga { position: relative; padding-left: 124pt; margin-bottom: 3.9pt; }
+/* un lavoro lungo può continuare nella pagina dopo, ma mai il solo titolo in fondo né un punto spezzato */
+.riga h3, .riga h3 + p { page-break-after: avoid; }
+li, .riga.breve { page-break-inside: avoid; }
+p, li { orphans: 2; widows: 2; }
+.margine { position: absolute; left: 0; top: .6pt; width: 112pt; font: 400 6.6pt/1.42 Plex; color: #6B6B66; }
+.margine .data { display: block; font-weight: 500; color: #151515; }
+.margine span { display: block; }
+.riga h3 { font-size: 8.7pt; font-weight: 700; line-height: 1.3; }
+.riga p + p, .riga h3 + p { margin-top: 1.6pt; }
+.sotto { color: #4A4A45; }
+.breve h3, .breve .sotto { display: inline; }
+.breve .sotto::before { content: " — "; }
+.riga.breve { margin-bottom: 1.2pt; }
+.riga.ultima { margin-bottom: 8pt; }
+.intro p { font-size: 8.5pt; line-height: 1.34; }
+.intro p + p { margin-top: 3pt; font-size: 8pt; }
 b { font-weight: 600; }
 a { color: inherit; text-decoration: none; }
-.voce { margin-bottom: 4.6pt; page-break-inside: avoid; }
-.voce h3 { font-size: 8.7pt; font-weight: 700; line-height: 1.3; }
-.meta { font: 400 6.8pt/1.3 Plex; color: #7A1E38; margin: 1.2pt 0 2pt; }
-.voce ul { list-style: none; margin-top: 2pt; }
-.voce li { padding-left: 9pt; text-indent: -6.8pt; margin-top: 1.5pt; }
-.voce li::before { content: ""; display: inline-block; width: 3pt; height: 3pt; margin: 0 3.8pt 0.9pt 0; background: #FF3B1F; text-indent: 0; }
-.voce.breve { margin-bottom: 4.2pt; }
+ul { list-style: none; margin-top: 2pt; }
+li { padding-left: 9pt; text-indent: -6.8pt; margin-top: 1.4pt; }
+li::before { content: ""; display: inline-block; width: 3pt; height: 3pt; margin: 0 3.8pt .9pt 0; background: #FF3B1F; text-indent: 0; }
+.valori { font-size: 7.8pt; }
 """.replace("FONT/", "file://" + os.path.abspath(FONT) + "/")
 
 
@@ -88,38 +94,60 @@ def con_link(s):
     return DOMINIO.sub(lambda m: f'<a href="https://{m[0]}">{m[0]}</a>', e(s))
 
 
-def voce(v, breve=False):
-    out = ['<div class="voce%s">' % (" breve" if breve else "")]
-    out.append(f"<h3>{e(v['titolo'])}</h3>")
-    out.append(f'<p class="meta">{con_link(v["meta"])}</p>')
+ANNO = re.compile(r"\d{4}")
+
+
+def margine(parti, data=True):
+    """La colonna di sinistra: la prima parte (la data) in evidenza, le altre sotto, una per riga."""
+    if not parti:
+        return '<div class="margine"></div>'
+    testa, *resto = parti
+    return ('<div class="margine">' + (f'<span class="data">{con_link(testa)}</span>' if data else f"<span>{con_link(testa)}</span>")
+            + "".join(f"<span>{con_link(x)}</span>" for x in resto) + "</div>")
+
+
+def voce(v):
+    """Un lavoro: date, luogo e sito nel margine; titolo, descrizione e punti a destra."""
+    out = ['<div class="riga">', margine(v["meta"].split(" · ")), f"<h3>{e(v['titolo'])}</h3>"]
     if v.get("testo"):
         out.append(f"<p>{e(v['testo'])}</p>")
     if v.get("punti"):
         out.append("<ul>" + "".join(f"<li>{e(p)}</li>" for p in v["punti"]) + "</ul>")
-    out.append("</div>")
-    return "".join(out)
+    return "".join(out) + "</div>"
+
+
+def breve(v):
+    """Un titolo di studio o un'esperienza breve: nel margine solo gli anni, ente e luogo sotto il titolo."""
+    parti = v["meta"].split(" · ")
+    anni = [x for x in parti if ANNO.fullmatch(x.strip()) or re.fullmatch(r"\d{4} (e|and|y) \d{4}", x)]
+    altro = [x for x in parti if x not in anni]
+    return (f'<div class="riga breve">{margine(anni)}<h3>{e(v["titolo"])}</h3>'
+            + (f'<p class="sotto">{con_link(" · ".join(altro))}</p>' if altro else "") + "</div>")
+
+
+def etichetta(nome, corpo, classe=""):
+    """Una riga con l'etichetta nel margine (contatti, lingue, voci dello stack)."""
+    return f'<div class="riga breve{classe}"><div class="margine"><span class="data">{e(nome)}</span></div><p>{corpo}</p></div>'
 
 
 def pagina(d):
     a = d["lato"]
-    lato = [f"<section><h2>{a['contatti']}</h2>"]
-    lato.append('<p class="elenco">' + "<br>".join(collega(x) for x in a["recapiti"] + a["link"]) + "</p></section>")
-    lato.append(f"<section><h2>{a['lingue']}</h2><p class=\"elenco\">" + "<br>".join(e(x) for x in a["idiomi"]) + "</p></section>")
-    lato.append("<section><h2>Stack</h2><dl>" + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in a["stack"]) + "</dl></section>")
-    # la formazione, l'ultima sezione, sta nella colonna di lato: così il CV resta di due pagine
-    # così anche «Fuori dal codice», la penultima, breve
     *principali, (titolo_x, voci_x), (titolo_f, voci_f) = d["sezioni"]
-    for titolo, voci in ((titolo_f, voci_f), (titolo_x, voci_x)):
-        lato.append(f"<section><h2>{titolo}</h2><dl>" + "".join(f"<dt>{e(v['titolo'])}</dt><dd>{e(v['meta'])}</dd>" for v in voci) + "</dl></section>")
-
-    corpo = [f"<section><h2>{d['profilo'][0]}</h2>" + "".join(f"<p>{e(p)}</p>" for p in d["profilo"][1:]) + "</section>"]
+    corpo = ['<section class="intro">',
+             etichetta(a["contatti"], " · ".join(collega(x) for x in a["recapiti"]) + "<br>" + " · ".join(collega(x) for x in a["link"])),
+             etichetta(a["lingue"], " · ".join(e(x) for x in a["idiomi"]), " ultima"),
+             f"<h2>{d['profilo'][0]}</h2>",
+             '<div class="riga">' + margine([]) + "".join(f"<p>{e(p)}</p>" for p in d["profilo"][1:]) + "</div></section>",
+             "<section><h2>Stack</h2>" + "".join(etichetta(k, e(v), " valori") for k, v in a["stack"]) + "</section>"]
     for titolo, voci in principali:
         corpo.append(f"<section><h2>{titolo}</h2>" + "".join(voce(v) for v in voci) + "</section>")
+    for titolo, voci in ((titolo_f, voci_f), (titolo_x, voci_x)):
+        corpo.append(f"<section><h2>{titolo}</h2>" + "".join(breve(v) for v in voci) + "</section>")
 
     return f"""<!doctype html><html lang="{d['lang']}"><head><meta charset="utf-8"><title>Gianlivio Iemolo — CV</title><meta name="author" content="Gianlivio Iemolo">
 <style>{CSS}</style></head><body>
 <header><h1>GIANLIVIO IEMOLO</h1><p class="titolo">Full Stack Web Developer · Freelance</p><p class="nastro">{d['nastro']}</p></header>
-<aside>{''.join(lato)}</aside><main>{''.join(corpo)}</main></body></html>"""
+<main>{''.join(corpo)}</main></body></html>"""
 
 
 STACK = {
@@ -579,7 +607,7 @@ if __name__ == "__main__":
     dove = argomenti[0] if argomenti else USCITA
     os.makedirs(dove, exist_ok=True)
     for sigla, d in (("IT", IT), ("EN", EN), ("ES", ES)):
-        f = os.path.join(dove, f"GianlivioIemolo_CV_{sigla}.pdf")
+        f = os.path.join(dove, f"Gianlivio-Iemolo-CV-{sigla}.pdf")
         # pdf/ua-1: PDF taggato, leggibile dai lettori di schermo (titoli, elenchi, ordine di lettura, lingua)
         HTML(string=pagina(d)).write_pdf(f, pdf_variant="pdf/ua-1")
         print(f)
