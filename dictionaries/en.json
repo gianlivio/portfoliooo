@@ -192,7 +192,7 @@
     },
     "jointoyou": {
       "tipo": "WordPress blog · content · data",
-      "titolo": "jointoyou.it",
+      "titolo": "JoinToYou",
       "riga": "The jointoyou.it blog, built from scratch on WordPress.",
       "ruolo": "Web developer and content · freelance",
       "compiti": [
@@ -204,7 +204,7 @@
     },
     "copystudio": {
       "tipo": "Copywriting · brand",
-      "titolo": "Copystudio",
+      "titolo": "COPYSTUDIO",
       "riga": "Copy and brand identity for the agency's client websites.",
       "ruolo": "Copywriter · brand identity",
       "compiti": [
@@ -244,7 +244,7 @@
       "tipo": "Software · development and testing",
       "titolo": "Beauty Broker World",
       "riga": "Development and user testing of the platform before launch, on its most delicate flows.",
-      "ruolo": "Development and QA · distributed team",
+      "ruolo": "Web developer · testing · distributed team",
       "compiti": [
         "22+ end-to-end test scenarios on critical flows: OTP, invites, IBAN, referral, checkout, account.",
         "GitHub issues reproducing server-side errors: 502, 409, duplicate invites failing silently.",

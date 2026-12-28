@@ -9,6 +9,7 @@ Uscita: public/manifesto/it.html, en.html, es.html, servite su /it, /en, /es (ve
 La stanza 3D sta su /it/stanza, /en/stanza, /es/stanza.
 Uso: python3 manifesto/genera.py (dalla radice del repository).
 """
+import html
 import json
 import re
 from pathlib import Path
@@ -95,6 +96,33 @@ def coppie_dai_lavori(lingua):
     return coppie
 
 
+PAROLE = {"it": ("Cosa ho fatto", "Visita il sito ↗"), "en": ("What I did", "Visit the site ↗"), "es": ("Qué hice", "Visita la web ↗")}
+IN_EVIDENZA = ("shop", "osservatorio")
+
+
+def voci_statiche(lingua):
+    return "".join(f'<li><a href="#{l["id"]}" data-id="{l["id"]}"><span class="n">{html.escape(l["titolo"])}</span>'
+                   f'<span class="t">{html.escape(l["tipo"])}{" · " + html.escape(l["anno"]) if l["anno"] else ""}</span></a></li>'
+                   for l in lavori_in(lingua))
+
+
+def schede_statiche(lingua):
+    cosa, visita = PAROLE[lingua]
+    out = []
+    for l in lavori_in(lingua):
+        if l["id"] in IN_EVIDENZA:
+            continue
+        e = html.escape
+        compiti = "".join(f"<li>{e(c)}</li>" for c in l.get("compiti", []))
+        out.append(f'<section class="slide" id="{l["id"]}" aria-label="{e(l["titolo"])}"><div class="testo">'
+                   f'<span class="tipo">{e(l["tipo"])}{" · " + e(l["anno"]) if l["anno"] else ""}</span><h3>{e(l["titolo"])}</h3>'
+                   f'<p class="ruolo">{e(l["ruolo"])}</p><p class="riga">{e(l["riga"])}</p>'
+                   + (f'<details><summary>{cosa}</summary><ul>{compiti}</ul>' + (f'<p class="str">{e(l["strumenti"])}</p>' if l.get("strumenti") else "") + '</details>' if compiti else "")
+                   + (f'<a class="visita" href="{e(l["link"][0])}">{visita}</a>' if l.get("link") else "")
+                   + '</div></section>')
+    return "".join(out)
+
+
 def genera(lingua):
     s = modello
     if lingua != "it":
@@ -109,6 +137,11 @@ def genera(lingua):
         assert all(len(CRONO[lingua][k]) == len(crono_it[k]) for k in crono_it), "cronoregistro: conti diversi"
     else:
         crono = crono_it
+    # i lavori scritti anche nell'HTML: chi legge senza JavaScript (i lettori delle intelligenze artificiali, molti crawler)
+    # trova nomi, ruoli, descrizioni e collegamenti; con JavaScript la pagina li riscrive uguali, con le scene
+    s = s.replace('<ol class="fasce" id="voci"></ol>', '<ol class="fasce" id="voci">' + voci_statiche(lingua) + '</ol>')
+    s, n = re.subn(r'(<div class="binario" id="binario"[^>]*>)(</div>)', lambda m: m.group(1) + schede_statiche(lingua) + m.group(2), s)
+    assert n == 1, "non trovo il binario dei lavori"
     s = (s.replace("__LAVORI__", json.dumps(lavori_in(lingua), ensure_ascii=False))
           .replace("__CRONO__", json.dumps(crono, ensure_ascii=False))
           .replace("__SCHERMATE__", json.dumps(schermate)))
@@ -152,5 +185,28 @@ def genera(lingua):
     print(f"public/manifesto/{lingua}.html", len(s))
 
 
+# il controllo delle traduzioni: se in inglese o in spagnolo resta una frase italiana (un testo cambiato senza la sua coppia
+# in lingue.py), la generazione si ferma e dice quale. Restano in italiano solo i titoli di giornale del collage, che sono citazioni.
+PAROLINE = re.compile(r"\b(il|la|le|gli|del|della|che|per|con|una|non|sono|alla|dei|delle|nel|nella)\b")
+
+
+def frasi(pagina):
+    pagina = re.sub(r"<style.*?</style>", "", pagina, flags=re.S)
+    script = " ".join(re.findall(r"<script[^>]*>(.*?)</script>", pagina, flags=re.S))
+    script = re.sub(r"(?<![:\"'`])//[^\n]*", "", script)
+    testi = re.split(r"<[^>]+>", re.sub(r"<script.*?</script>", "", pagina, flags=re.S))
+    for m in re.findall(r'"([^"\\\n]{6,400})"|`([^`]{6,600})`', script):
+        testi += re.split(r"<[^>]+>|\$\{[^}]*\}", next(x for x in m if x))
+    return {t for t in (re.sub(r"\s+", " ", html.unescape(p)).strip() for p in testi) if len(t) >= 12 and PAROLINE.search(t) and not t.startswith("http")}
+
+
+citazioni = set(re.findall(r'h: "([^"]+)"', modello))
+pagine = {}
 for lingua in ("it", "en", "es"):
     genera(lingua)
+    pagine[lingua] = (RADICE / "public" / "manifesto" / f"{lingua}.html").read_text()
+italiane = frasi(pagine["it"])
+for lingua in ("en", "es"):
+    rimaste = sorted(t for t in italiane & frasi(pagine[lingua]) if t not in citazioni)
+    assert not rimaste, f"{lingua}: frasi rimaste in italiano:\n  " + "\n  ".join(r[:100] for r in rimaste)
+print("traduzioni: nessuna frase italiana rimasta in inglese e spagnolo")

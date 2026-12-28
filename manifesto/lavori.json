@@ -177,7 +177,7 @@
  {
   "id": "ndnluxury",
   "sezione": "sviluppo",
-  "anno": "2026",
+  "anno": "2026 →",
   "motivo": "sito",
   "link": [
    "https://www.ndnluxury.com",
@@ -199,7 +199,7 @@
  {
   "id": "esh",
   "sezione": "sviluppo",
-  "anno": "2026",
+  "anno": "2026 →",
   "motivo": "sito",
   "link": [
    "https://www.eshousing.com",
@@ -230,7 +230,7 @@
   ],
   "titolo": "Beauty Broker World",
   "tipo": "Software · sviluppo e test",
-  "ruolo": "Sviluppo e QA · team distribuito",
+  "ruolo": "Sviluppatore web · test · team distribuito",
   "riga": "Sviluppo e test da utente della piattaforma prima del lancio, sui flussi più delicati.",
   "compiti": [
    "Oltre 22 scenari di test end-to-end sui flussi critici: OTP, inviti, IBAN, referral, checkout, account.",
@@ -295,7 +295,7 @@
    "https://jointoyou.it",
    "jointoyou.it"
   ],
-  "titolo": "jointoyou.it",
+  "titolo": "JoinToYou",
   "tipo": "Blog WordPress · contenuti · dati",
   "ruolo": "Web developer e contenuti · freelance",
   "riga": "Il blog di jointoyou.it, creato da zero su WordPress.",
@@ -337,7 +337,7 @@
    "https://www.copystudio.it",
    "copystudio.it"
   ],
-  "titolo": "Copystudio",
+  "titolo": "COPYSTUDIO",
   "tipo": "Copywriting · brand",
   "ruolo": "Copywriter · brand identity",
   "riga": "Testi e identità di marca per i siti dei clienti dell'agenzia.",

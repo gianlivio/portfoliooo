@@ -192,7 +192,7 @@
     },
     "jointoyou": {
       "tipo": "Blog WordPress · contenuti · dati",
-      "titolo": "jointoyou.it",
+      "titolo": "JoinToYou",
       "riga": "Il blog di jointoyou.it, creato da zero su WordPress.",
       "ruolo": "Web developer e contenuti · freelance",
       "compiti": [
@@ -204,7 +204,7 @@
     },
     "copystudio": {
       "tipo": "Copywriting · brand",
-      "titolo": "Copystudio",
+      "titolo": "COPYSTUDIO",
       "riga": "Testi e identità di marca per i siti dei clienti dell'agenzia.",
       "ruolo": "Copywriter · brand identity",
       "compiti": [
@@ -244,7 +244,7 @@
       "tipo": "Software · sviluppo e test",
       "titolo": "Beauty Broker World",
       "riga": "Sviluppo e test da utente della piattaforma prima del lancio, sui flussi più delicati.",
-      "ruolo": "Sviluppo e QA · team distribuito",
+      "ruolo": "Sviluppatore web · test · team distribuito",
       "compiti": [
         "Oltre 22 scenari di test end-to-end sui flussi critici: OTP, inviti, IBAN, referral, checkout, account.",
         "Issue su GitHub con la riproduzione degli errori lato server: 502, 409, inviti duplicati che fallivano senza avvisare.",
