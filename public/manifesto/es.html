@@ -107,15 +107,18 @@ const DOPO = new Promise(r => {
   const via = () => "requestIdleCallback" in window ? requestIdleCallback(() => r(), { timeout: 2500 }) : setTimeout(r, 400);
   if (document.readyState === "complete") via(); else addEventListener("load", via, { once: true });
 });
+// i caratteri rimandati cambiano la disposizione della pagina: prima si applicano quelli (a DOPO), poi, al successivo momento libero,
+// partono le animazioni, così i due lavori non si sommano in un unico blocco lungo
+const ANIMA = DOPO.then(() => new Promise(r => "requestIdleCallback" in window ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 200)));
 {
-  let libero = false; DOPO.then(() => { libero = true; });
+  let libero = false; ANIMA.then(() => { libero = true; });
   const raf = window.requestAnimationFrame.bind(window), si = window.setInterval.bind(window), ci = window.clearInterval.bind(window);
   const attesi = new Map(); let n = 0;
-  window.requestAnimationFrame = f => { if (libero) return raf(f); DOPO.then(() => raf(f)); return -1; };
+  window.requestAnimationFrame = f => { if (libero) return raf(f); ANIMA.then(() => raf(f)); return -1; };
   window.setInterval = (f, ms, ...a) => {
     if (libero) return si(f, ms, ...a);
     const id = "i" + (++n); attesi.set(id, 0);
-    DOPO.then(() => { if (attesi.has(id)) attesi.set(id, si(f, ms, ...a)); });
+    ANIMA.then(() => { if (attesi.has(id)) attesi.set(id, si(f, ms, ...a)); });
     return id;
   };
   window.clearInterval = id => { if (attesi.has(id)) { ci(attesi.get(id)); attesi.delete(id); } else ci(id); };
