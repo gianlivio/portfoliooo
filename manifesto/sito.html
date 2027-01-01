@@ -934,6 +934,19 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .decoupage{isolation:isolate}
 /* il ritaglio sotto il mouse o col fuoco viene in primo piano, così ogni titolo si può aprire */
 .pz:hover,.pz:focus-within{z-index:9000!important}
+/* al telefono i titoli del collage non sono link (si coprono e il riquadro è piccolo): le fonti stanno in un elenco sotto, chiuso */
+.fonti-collage{display:none}
+@media(max-width:700px){
+  .fonti-collage:not([hidden]){display:block;margin:-12px 0 18px}
+  .fonti-collage summary{display:inline-flex;font:500 13px var(--m);text-transform:uppercase;letter-spacing:.06em;list-style:none;cursor:pointer;padding:6px 0}
+  .fonti-collage summary::-webkit-details-marker{display:none}
+  .fonti-collage summary::after{content:" ↓"}
+  .fonti-collage[open] summary::after{content:" ↑"}
+  .fonti-collage ol{margin:6px 0 0;padding-left:34px;font:400 15px/1.35 var(--m)}
+  .fonti-collage li{padding:5px 0}
+  .fonti-collage a{color:inherit}
+  .fonti-collage li span{display:block;font-size:13px;opacity:.75}
+}
 </style>
 <div class="comparsa sx nonno-stretto" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img loading="lazy" src="foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
 <div class="fascia-v f-granada" data-verso="1" data-oggetti="ensaimada:.4,estrella,tostada:.55,paco,panaderia:.17,jamon:.8,melograno:.67,alhambra" aria-hidden="true"><div class="scorre"></div></div>
@@ -944,6 +957,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     <div class="decoupage" id="decoupage" aria-label="Collage di foto e titoli di giornale: sbarchi, politici, turisti">
       <div class="titolo-collage"><h2>Chi arriva ricco è un turista; chi arriva povero, <em>un'emergenza</em></h2></div>
     </div>
+    <details class="fonti-collage" hidden><summary>Le fonti dei titoli</summary><ol id="fonti-collage"></ol></details>
     <div class="apertura-g">
     <p class="occhiello">Ogni giorno entrano in Italia decine di migliaia di stranieri. Arrivano in aereo, in treno, in nave da crociera; vengono a lavorare, a studiare o a vedere il Colosseo, e nessuno si sogna di parlare di emergenza. L'emergenza comincia quando lo straniero è povero e arriva su un barcone. Da quel momento il discorso populista parla quasi soltanto degli sbarchi, come se spiegassero tutto, e lascia in ombra quello che accade dopo, quando una persona entra nel sistema dell'accoglienza. Quel sistema lo paghiamo con denaro pubblico, e l'Osservatorio Accoglienza mostra come è stato speso dal 2015 al 2025.</p>
     <div class="dati-g">
@@ -2722,39 +2736,82 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     const st = `--x:${(8 + Math.random() * 84).toFixed(1)};--y:${(8 + Math.random() * 84).toFixed(1)};--w:${larghezza(o).toFixed(0)}px;--r:${(Math.random() * 16 - 8).toFixed(1)}deg;--z:${k + 1};--taglio:${strappa()};--d:${(5 + Math.random() * 6).toFixed(1)}s;--rit:-${(Math.random() * 6).toFixed(1)}s;--dx:${(Math.random() * 24 - 12).toFixed(0)}px;--dy:${(Math.random() * 20 - 10).toFixed(0)}px;--dr:${(Math.random() * 6 - 3).toFixed(1)}deg`;
     return o.f
       ? `<div class="pz${o.c ? " " + o.c : ""}" style="${st}"><span class="foglio"><img src="oss/${o.f}.webp" alt="${esc(o.a)}" loading="lazy"></span></div>`
-      : `<div class="pz giornale${o.n ? " nero" : ""}" style="${st}"><span class="foglio"><a href="${o.u}"><span class="testata-p"><span>${esc(o.t)}</span><span>${esc(o.d)}</span></span><b>${esc(o.h)}</b></a></span></div>`;
+      : `<div class="pz giornale${o.n ? " nero" : ""}" style="${st}"><span class="foglio"><a href="${o.u}" data-u="${o.u}"><span class="testata-p"><span>${esc(o.t)}</span><span>${esc(o.d)}</span></span><b>${esc(o.h)}</b></a></span></div>`;
   }).join(""));
   const pezziO = [...deco.querySelectorAll(".pz")];
-  // i titoli sono link: quello che sta sotto deve restare cliccabile per almeno 60 pixel in larghezza o in altezza (24 chiesti dalle regole
-  // di accessibilità, più il margine per la deriva e la rotazione dei pezzi). Lo spazio si misura sui rettangoli veri dei titoli
+  // i titoli sono link: di ogni titolo deve restare scoperto un rettangolo di almeno 36 x 36 pixel (24 chiesti dalle regole di
+  // accessibilità, più un margine). Il conto si fa su tutti i titoli che gli stanno sopra insieme, non a coppie:
+  // due titoli possono coprirne un terzo uno da destra e uno da sinistra. Ogni titolo che copre si allarga di 12 pixel per la deriva
   const titoliO = pezziO.filter(p => p.classList.contains("giornale"));
   const fotoO = pezziO.filter(p => !p.classList.contains("giornale"));
   const pos = el => [+el.style.getPropertyValue("--x"), +el.style.getPropertyValue("--y")];
-  const margine = (el, x, y) => {
-    if (!el.classList.contains("giornale")) return 1e9;
-    const W = deco.clientWidth, H = deco.clientHeight, z = +el.style.getPropertyValue("--z");
-    let peggio = 1e9;
-    for (const g of titoliO) {
-      if (g === el) continue;
-      const [gx, gy] = pos(g), dx = Math.abs(x - gx) / 100 * W, dy = Math.abs(y - gy) / 100 * H;
-      const [sotto, sopra] = z < +g.style.getPropertyValue("--z") ? [el, g] : [g, el];
-      const vx = dx + (sotto.offsetWidth - sopra.offsetWidth) / 2, vy = dy + (sotto.offsetHeight - sopra.offsetHeight) / 2;
-      peggio = Math.min(peggio, Math.max(vx, vy));
+  const zz = el => +el.style.getPropertyValue("--z");
+  const GONFIA = 12, MIN = 36;
+  // il pezzo parte da (x, y) con il suo angolo in alto a sinistra: il transform della regola .pz non si applica, perché --s è già
+  // la variabile del carattere Archivo e scale(var(--s,1)) non vale; i pezzi quindi non ruotano e non si centrano sul punto
+  const rett = (el, x, y) => {
+    const l = x / 100 * deco.clientWidth, t = y / 100 * deco.clientHeight;
+    return [l, t, l + el.offsetWidth, t + el.offsetHeight];
+  };
+  // il lato minore del rettangolo scoperto più grande che resta a r dentro il riquadro, sotto i rettangoli sopra; 0 se non ne resta uno di MIN x MIN
+  const libero = (r, sopra) => {
+    // la parte fuori dal riquadro non si vede: il collage taglia i bordi
+    r = [Math.max(r[0], 0), Math.max(r[1], 0), Math.min(r[2], deco.clientWidth), Math.min(r[3], deco.clientHeight)];
+    if (r[2] - r[0] < MIN || r[3] - r[1] < MIN) return 0;
+    let pezzi = [r];
+    for (const o of sopra) {
+      const a = o[0] - GONFIA, b = o[1] - GONFIA, c = o[2] + GONFIA, d = o[3] + GONFIA, nuovi = [];
+      for (const p of pezzi) {
+        if (c <= p[0] || a >= p[2] || d <= p[1] || b >= p[3]) { nuovi.push(p); continue; }
+        for (const q of [[p[0], p[1], a, p[3]], [c, p[1], p[2], p[3]], [p[0], p[1], p[2], b], [p[0], d, p[2], p[3]]])
+          if (q[2] - q[0] >= MIN && q[3] - q[1] >= MIN) nuovi.push(q);
+      }
+      // via i pezzi che stanno dentro un altro pezzo
+      pezzi = nuovi.filter((p, k) => !nuovi.some((q, h) => h !== k && q[0] <= p[0] && q[1] <= p[1] && q[2] >= p[2] && q[3] >= p[3] && (h < k || q.some((v, n) => v !== p[n]))));
+      if (!pezzi.length) return 0;
     }
-    return peggio;
+    return Math.max(...pezzi.map(p => Math.min(p[2] - p[0], p[3] - p[1])));
+  };
+  // il punteggio di un titolo messo in (x, y): il peggior spazio libero fra lui e i titoli che sta sopra; sotto MIN conta quanti ne copre troppo
+  const punteggio = (el, x, y) => {
+    const R = g => g === el ? rett(el, x, y) : rett(g, ...pos(g));
+    let peggio = 1e9, troppi = 0;
+    for (const g of titoliO) {
+      if (g !== el && zz(g) > zz(el)) continue;
+      const m = libero(R(g), titoliO.filter(h => zz(h) > zz(g)).map(R));
+      if (m < MIN) troppi++;
+      peggio = Math.min(peggio, m);
+    }
+    return troppi ? -troppi : peggio;
   };
   const posa = (el, x0, x1) => {
+    if (!el.classList.contains("giornale")) {
+      el.style.setProperty("--x", (x0 + Math.random() * x1).toFixed(1)); el.style.setProperty("--y", (8 + Math.random() * 84).toFixed(1));
+      return;
+    }
     let migliore = null, mm = -1e9;
     for (let k = 0; k < 60; k++) {
-      const x = x0 + Math.random() * x1, y = 8 + Math.random() * 84, m = margine(el, x, y);
+      const x = x0 + Math.random() * x1, y = 8 + Math.random() * 84, m = punteggio(el, x, y);
       if (m > mm) { mm = m; migliore = [x, y]; }
       if (m >= 60) break;
     }
     el.style.setProperty("--x", migliore[0].toFixed(1)); el.style.setProperty("--y", migliore[1].toFixed(1));
   };
-  const sistemaTitoli = () => titoliO.forEach(el => { const [x, y] = pos(el); if (margine(el, x, y) < 60) posa(el, 8, 84); });
-  sistemaTitoli();
-  if (document.fonts) document.fonts.ready.then(sistemaTitoli);
+  // dal titolo più in basso a quello più in alto: chi si sposta controlla di non coprire troppo quelli già sistemati sotto di lui
+  const sistemaTitoli = () => [...titoliO].sort((a, b) => zz(a) - zz(b)).forEach(el => { if (punteggio(el, ...pos(el)) < MIN) posa(el, 8, 84); });
+  // al telefono i titoli restano testo, senza link, e non serve distanziarli (nel riquadro piccolo il conto costerebbe molto e
+  // non troverebbe posto per tutti); le stesse fonti vanno nell'elenco sotto il collage
+  const telefono = matchMedia("(max-width:700px)");
+  const linkTitoli = () => {
+    titoliO.forEach(p => { const a = p.querySelector("a"); if (telefono.matches) a.removeAttribute("href"); else a.setAttribute("href", a.dataset.u); });
+    if (!telefono.matches) sistemaTitoli();
+  };
+  linkTitoli();
+  if (document.fonts) document.fonts.ready.then(() => { if (!telefono.matches) sistemaTitoli(); });
+  if (telefono.addEventListener) telefono.addEventListener("change", linkTitoli);
+  const fonti = document.getElementById("fonti-collage");
+  fonti.innerHTML = OSS.filter(o => o.u).map(o => `<li><a href="${o.u}">${esc(o.h)}</a><span>${esc(o.t)}${o.d ? ", " + esc(o.d) : ""}</span></li>`).join("");
+  fonti.parentNode.hidden = false;
   // ogni tanto un pezzo si stacca e si incolla sopra gli altri, altrove
   if (!fermo) setInterval(() => {
     if (!vede.get(deco)) return;
