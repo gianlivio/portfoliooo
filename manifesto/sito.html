@@ -173,7 +173,7 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .cover .ipa{font:500 clamp(14px,1.5vw,18px)/1.2 var(--m);margin:14px 0 0;letter-spacing:.02em}
 /* IEMOLO come immagine termica viva: la tela ridisegna la parola, col contorno, sopra il testo vero (che resta per Google e gli screen reader) */
 .cover h1 .out{position:relative}
-.cover h1 .calore-c{position:absolute;pointer-events:none}
+.cover h1 .calore-c{position:absolute;pointer-events:none;left:-6px;top:-6px;visibility:hidden}.out.calda .calore-c{visibility:visible}/* nascosta finché non è misurata: prima aveva la misura predefinita di un canvas, e il cambio contava come spostamento del layout */
 .cover h1 .out.calda{-webkit-text-stroke:0}
 .cover .sotto .frase{font:600 clamp(22px,2.6vw,34px)/1.15 var(--s);margin:0;max-width:26ch}
 .cover .sotto .servizi{font:500 clamp(12px,1vw,13.5px)/1.6 var(--m);margin:12px 0 0;max-width:60ch}
@@ -2725,17 +2725,36 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       : `<div class="pz giornale${o.n ? " nero" : ""}" style="${st}"><span class="foglio"><a href="${o.u}"><span class="testata-p"><span>${esc(o.t)}</span><span>${esc(o.d)}</span></span><b>${esc(o.h)}</b></a></span></div>`;
   }).join(""));
   const pezziO = [...deco.querySelectorAll(".pz")];
-  // i titoli sono link: due titoli non devono coprirsi quasi del tutto, o quello sotto resta cliccabile per una striscia di pochi pixel.
-  // Il centro di ogni titolo sta ad almeno 9 punti di larghezza o 13 di altezza da quello degli altri titoli (le foto possono coprire)
+  // i titoli sono link: quello che sta sotto deve restare cliccabile per almeno 60 pixel in larghezza o in altezza (24 chiesti dalle regole
+  // di accessibilità, più il margine per la deriva e la rotazione dei pezzi). Lo spazio si misura sui rettangoli veri dei titoli
   const titoliO = pezziO.filter(p => p.classList.contains("giornale"));
   const fotoO = pezziO.filter(p => !p.classList.contains("giornale"));
-  const libero = (el, x, y) => !el.classList.contains("giornale") || titoliO.every(g => g === el || Math.abs(+g.style.getPropertyValue("--x") - x) >= 9 || Math.abs(+g.style.getPropertyValue("--y") - y) >= 13);
-  const posa = (el, x0, x1) => {
-    let x, y, k = 0;
-    do { x = x0 + Math.random() * x1; y = 8 + Math.random() * 84; } while (!libero(el, x, y) && ++k < 40);
-    el.style.setProperty("--x", x.toFixed(1)); el.style.setProperty("--y", y.toFixed(1));
+  const pos = el => [+el.style.getPropertyValue("--x"), +el.style.getPropertyValue("--y")];
+  const margine = (el, x, y) => {
+    if (!el.classList.contains("giornale")) return 1e9;
+    const W = deco.clientWidth, H = deco.clientHeight, z = +el.style.getPropertyValue("--z");
+    let peggio = 1e9;
+    for (const g of titoliO) {
+      if (g === el) continue;
+      const [gx, gy] = pos(g), dx = Math.abs(x - gx) / 100 * W, dy = Math.abs(y - gy) / 100 * H;
+      const [sotto, sopra] = z < +g.style.getPropertyValue("--z") ? [el, g] : [g, el];
+      const vx = dx + (sotto.offsetWidth - sopra.offsetWidth) / 2, vy = dy + (sotto.offsetHeight - sopra.offsetHeight) / 2;
+      peggio = Math.min(peggio, Math.max(vx, vy));
+    }
+    return peggio;
   };
-  titoliO.forEach((el, i) => { if (!libero(el, +el.style.getPropertyValue("--x"), +el.style.getPropertyValue("--y"))) posa(el, 8, 84); });
+  const posa = (el, x0, x1) => {
+    let migliore = null, mm = -1e9;
+    for (let k = 0; k < 60; k++) {
+      const x = x0 + Math.random() * x1, y = 8 + Math.random() * 84, m = margine(el, x, y);
+      if (m > mm) { mm = m; migliore = [x, y]; }
+      if (m >= 60) break;
+    }
+    el.style.setProperty("--x", migliore[0].toFixed(1)); el.style.setProperty("--y", migliore[1].toFixed(1));
+  };
+  const sistemaTitoli = () => titoliO.forEach(el => { const [x, y] = pos(el); if (margine(el, x, y) < 60) posa(el, 8, 84); });
+  sistemaTitoli();
+  if (document.fonts) document.fonts.ready.then(sistemaTitoli);
   // ogni tanto un pezzo si stacca e si incolla sopra gli altri, altrove
   if (!fermo) setInterval(() => {
     if (!vede.get(deco)) return;
