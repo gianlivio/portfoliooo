@@ -20,7 +20,7 @@ export type Supporto = "sedia" | "arnia" | "gommone";
  * Dove sta il lavoro nella scena. Tutti i lavori stanno sullo stesso anello, alla stessa distanza e con la stessa grandezza
  * (components/Esperienza.tsx, DISTANZA e GRANDEZZA), e fra l'uno e l'altro resta un varco per lo sfondo.
  * passo: la direzione, in passi da 0 a 14 (components/zona.ts). Restano liberi: la zona dello sviluppatore, a 12
- * (da 11,2 a 12,8, con lo studietto dei sintetizzatori); il cancello dell'uliveto a 5 e, accanto, il podere dell'ulivo
+ * (da 10,95 a 12,8, con Livio che si allena al Mook Jong a 11,1 e lo studietto dei sintetizzatori); il cancello dell'uliveto a 5 e, accanto, il podere dell'ulivo
  * (da 4,7 a 5,9); Umberto Eco alla lavagna, ai piedi di Bologna, da 9,8 a 10,55 (components/ospiti/aula.ts).
  * Un pannello occupa circa 0,17 passi per parte: due lavori vicini stanno a 0,55-0,6 passi l'uno dall'altro.
  * supporto: l'oggetto che accompagna il lavoro (components/lavori3d/supporti.ts), solo per alcuni.
@@ -108,7 +108,7 @@ const elenco: Lavoro[] = [
   {
     id: "osservatorio",
     sezione: "sviluppo",
-    posto: { passo: 10.98, supporto: "gommone" },
+    posto: { passo: 10.72, supporto: "gommone" },
     anno: "2026",
     motivo: "dati",
     tinta: "#D8D1C0",
