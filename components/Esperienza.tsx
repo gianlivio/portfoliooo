@@ -19,9 +19,9 @@ import { suono, type Modo } from "./audio";
 
 const Scena = dynamic(() => import("./Scena"), { ssr: false });
 
-/** I tre piani della scena: quanto stanno lontani dal centro e quanto sono grandi gli oggetti. */
-const DISTANZE = { 1: 4.6, 2: 5.7, 3: 6.8 } as const;
-const GRANDEZZE = { 1: 1, 2: 0.88, 3: 0.76 } as const;
+/** Tutti i lavori alla stessa distanza e con la stessa grandezza: nessuno conta più degli altri, e fra un pannello e l'altro si vede lo sfondo. */
+const DISTANZA = 5.0;
+const GRANDEZZA = 0.62;
 
 /** L'indice della carta più vicina alla direzione in cui guarda la camera (angolo sull'anello). */
 function cartaDavanti(carte: Carta[], sguardo: number) {
@@ -198,8 +198,8 @@ export default function Esperienza({
         id: l.id,
         posto: {
           a: l.posto.passo * PASSO,
-          r: DISTANZE[l.posto.piano],
-          s: GRANDEZZE[l.posto.piano] * (l.posto.scala ?? 1),
+          r: DISTANZA,
+          s: GRANDEZZA,
           supporto: l.posto.supporto ?? null,
         },
         immagine: (schermate as string[]).includes(l.id)

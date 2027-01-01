@@ -40,6 +40,12 @@ for pdf in report:
 archivio = unisci(anac_2015_2025)   # 18.058 contratti
 diretti = archivio[archivio.procedura == "diretto"]`,
 
+  canili: `# ANAC 2015–2025: ricovero e custodia dei cani
+scelti = [c for c in cig if c.cpv == "98380000" or parole(c.oggetto)]  # 4.982
+fuori = sola_cattura + senza_vincitore + generici + esclusi
+importo = riga.importo or "n.d."   # mai 0
+if pagina.importo != csv[cig].importo: ferma_build(cig)`,
+
   violenza: `# tavola ISTAT SDI-SSD, 2014–2024
 righe = leggi_xlsx(zipfile.ZipFile(tavola))  # niente pandas
 quota = uomini / vittime if vittime else None  # n.d., mai 0
@@ -125,6 +131,12 @@ for pdf in reports:
 archive = merge(anac_2015_2025)   # 18,058 contracts
 direct = archive[archive.procedure == "direct"]`,
 
+  canili: `# ANAC 2015–2025: sheltering and keeping dogs
+chosen = [c for c in cig if c.cpv == "98380000" or words(c.object)]  # 4,982
+outside = capture_only + no_winner + generic + excluded
+amount = row.amount or "n.d."   # never 0
+if page.amount != csv[cig].amount: stop_build(cig)`,
+
   violenza: `# ISTAT SDI-SSD table, 2014–2024
 rows = read_xlsx(zipfile.ZipFile(table))  # no pandas
 share = men / victims if victims else None  # n/a, never 0
@@ -209,6 +221,12 @@ for pdf in informes:
     series += leer_tablas(pdfplumber.open(pdf), "MSNA")
 archivo = unir(anac_2015_2025)   # 18.058 contratos
 directos = archivo[archivo.procedimiento == "directo"]`,
+
+  canili: `# ANAC 2015–2025: acogida y custodia de perros
+elegidos = [c for c in cig if c.cpv == "98380000" or palabras(c.objeto)]  # 4.982
+fuera = solo_captura + sin_adjudicatario + genericos + excluidos
+importe = fila.importe or "n.d."   # nunca 0
+if pagina.importe != csv[cig].importe: detener_build(cig)`,
 
   violenza: `# tabla ISTAT SDI-SSD, 2014–2024
 filas = leer_xlsx(zipfile.ZipFile(tabla))  # sin pandas

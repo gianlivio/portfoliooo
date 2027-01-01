@@ -17,18 +17,15 @@ export type Sezione = "sviluppo" | "editoria";
 export type Supporto = "sedia" | "arnia" | "gommone";
 
 /**
- * Dove sta il lavoro nella scena.
- * piano: 1 vicino e grande, 2 a metà, 3 lontano e piccolo (dove sta il Liotru).
- * passo: la direzione, in passi da 0 a 14 (components/zona.ts): la zona dello sviluppatore è a 12 (occupa da 11,4 a 12,6),
- * il cancello dell'uliveto a 5 (da 4,65 a 5,35), e a destra il podere dell'ulivo, da lasciare scoperto, il Liotru a 1,5 (lì davanti, un po' più vicino degli altri lavori
- * di editoria, il blog di Punto Luce).
- * Un pannello occupa 0,3 passi per parte se vicino, 0,2 a metà, 0,15 se lontano: due lavori non devono sovrapporsi,
- * e accanto alla zona va lasciato libero chi suona i sintetizzatori; fra Sanires e l'Osservatorio (da 9,8 a 10,55)
- * c'è Umberto Eco alla lavagna, ai piedi di Bologna (components/ospiti/aula.ts).
+ * Dove sta il lavoro nella scena. Tutti i lavori stanno sullo stesso anello, alla stessa distanza e con la stessa grandezza
+ * (components/Esperienza.tsx, DISTANZA e GRANDEZZA), e fra l'uno e l'altro resta un varco per lo sfondo.
+ * passo: la direzione, in passi da 0 a 14 (components/zona.ts). Restano liberi: la zona dello sviluppatore, a 12
+ * (da 11,2 a 12,8, con lo studietto dei sintetizzatori); il cancello dell'uliveto a 5 e, accanto, il podere dell'ulivo
+ * (da 4,7 a 5,9); Umberto Eco alla lavagna, ai piedi di Bologna, da 9,8 a 10,55 (components/ospiti/aula.ts).
+ * Un pannello occupa circa 0,17 passi per parte: due lavori vicini stanno a 0,55-0,6 passi l'uno dall'altro.
  * supporto: l'oggetto che accompagna il lavoro (components/lavori3d/supporti.ts), solo per alcuni.
- * scala: quanto rimpicciolire il pannello rispetto al suo piano (i lavori di solo copywriting, più piccoli degli altri).
  */
-export type Posto = { piano: 1 | 2 | 3; passo: number; supporto?: Supporto; scala?: number };
+export type Posto = { passo: number; supporto?: Supporto };
 
 export type Lavoro = {
   id: string;
@@ -66,7 +63,7 @@ const elenco: Lavoro[] = [
   {
     id: "shop",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 13.35 },
+    posto: { passo: 12.9 },
     anno: "2024–2026",
     motivo: "negozio",
     tinta: "#C7D2DA",
@@ -75,7 +72,7 @@ const elenco: Lavoro[] = [
   {
     id: "bellelli",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 14.15, supporto: "sedia" },
+    posto: { passo: 13.52, supporto: "sedia" },
     anno: "2026 →",
     motivo: "negozio",
     tinta: "#CDCBD6",
@@ -84,7 +81,7 @@ const elenco: Lavoro[] = [
   {
     id: "8fly",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 4.33 },
+    posto: { passo: 4.44 },
     anno: "2026 →",
     motivo: "negozio",
     tinta: "#C7D2DA",
@@ -93,7 +90,7 @@ const elenco: Lavoro[] = [
   {
     id: "sanires",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 9.35 },
+    posto: { passo: 8.97 },
     anno: "2026",
     motivo: "negozio",
     tinta: "#CBD6C9",
@@ -102,7 +99,7 @@ const elenco: Lavoro[] = [
   {
     id: "ghigomiranda",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 8.65, supporto: "arnia" },
+    posto: { passo: 8.41, supporto: "arnia" },
     anno: "2026 →",
     motivo: "negozio",
     tinta: "#D8D1C0",
@@ -111,16 +108,25 @@ const elenco: Lavoro[] = [
   {
     id: "osservatorio",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 10.6, supporto: "gommone" },
+    posto: { passo: 10.98, supporto: "gommone" },
     anno: "2026",
     motivo: "dati",
     tinta: "#D8D1C0",
     link: { href: "https://osservatorioaccoglienza.org", etichetta: "osservatorioaccoglienza.org" },
   },
   {
+    id: "canili",
+    sezione: "sviluppo",
+    posto: { passo: 9.52 },
+    anno: "2027",
+    motivo: "dati",
+    tinta: "#D8D1C0",
+    link: { href: "https://osservatoriocanili.org", etichetta: "osservatoriocanili.org" },
+  },
+  {
     id: "livellozero",
     sezione: "sviluppo",
-    posto: { piano: 1, passo: 8.0 },
+    posto: { passo: 7.85 },
     anno: "2026 →",
     motivo: "editoriale",
     tinta: "#DBCBD0",
@@ -129,7 +135,7 @@ const elenco: Lavoro[] = [
   {
     id: "futuraauthor",
     sezione: "sviluppo",
-    posto: { piano: 2, passo: 2.5 },
+    posto: { passo: 2.6 },
     anno: "2026 →",
     motivo: "sito",
     tinta: "#0E0E0E",
@@ -138,7 +144,7 @@ const elenco: Lavoro[] = [
   {
     id: "ndnluxury",
     sezione: "sviluppo",
-    posto: { piano: 2, passo: 7.35 },
+    posto: { passo: 7.3 },
     anno: "2026",
     motivo: "sito",
     tinta: "#D2CFBE",
@@ -147,7 +153,7 @@ const elenco: Lavoro[] = [
   {
     id: "esh",
     sezione: "sviluppo",
-    posto: { piano: 2, passo: 3.8 },
+    posto: { passo: 3.82 },
     anno: "2026",
     motivo: "sito",
     tinta: "#CBD6C9",
@@ -156,7 +162,7 @@ const elenco: Lavoro[] = [
   {
     id: "beautybroker",
     sezione: "sviluppo",
-    posto: { piano: 2, passo: 6.45 },
+    posto: { passo: 6.18 },
     anno: "2025–2026",
     motivo: "app",
     tinta: "#DBCBD0",
@@ -165,17 +171,17 @@ const elenco: Lavoro[] = [
   {
     id: "allstudios",
     sezione: "sviluppo",
-    posto: { piano: 2, passo: 3.15 },
+    posto: { passo: 3.2 },
     anno: "2026",
     motivo: "app",
     tinta: "#0E0E0E",
     link: { href: "https://www.allstudia.com", etichetta: "allstudia.com" },
   },
   {
-    // lontano, fra Beauty Broker e NDN Luxury, e ultimo dei lavori di sviluppo: da trovare, non da mettere in vetrina
+    // fra Beauty Broker e NDN Luxury, ultimo dei lavori di sviluppo
     id: "violenza",
     sezione: "sviluppo",
-    posto: { piano: 3, passo: 6.9 },
+    posto: { passo: 6.74 },
     anno: "2026",
     motivo: "dati",
     tinta: "#D8D1C0",
@@ -184,7 +190,7 @@ const elenco: Lavoro[] = [
   {
     id: "jointoyou",
     sezione: "editoria",
-    posto: { piano: 3, passo: 14.6 },
+    posto: { passo: 0.13 },
     anno: "",
     motivo: "editoriale",
     tinta: "#DBCBD0",
@@ -193,7 +199,7 @@ const elenco: Lavoro[] = [
   {
     id: "blog",
     sezione: "editoria",
-    posto: { piano: 2, passo: 1.5 },
+    posto: { passo: 1.36 },
     anno: "2024–2026",
     motivo: "editoriale",
     tinta: "#C7D2DA",
@@ -202,7 +208,7 @@ const elenco: Lavoro[] = [
   {
     id: "copystudio",
     sezione: "editoria",
-    posto: { piano: 3, passo: 15.0, scala: 0.8 },
+    posto: { passo: 0.75 },
     anno: "2023–2024",
     motivo: "testo",
     tinta: "#CDCBD6",
@@ -211,7 +217,7 @@ const elenco: Lavoro[] = [
   {
     id: "hetaweb",
     sezione: "editoria",
-    posto: { piano: 3, passo: 1.95, scala: 0.8 },
+    posto: { passo: 1.98 },
     anno: "2023",
     motivo: "testo",
     tinta: "#D2CFBE",
