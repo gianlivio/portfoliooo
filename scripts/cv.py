@@ -26,12 +26,12 @@ CSS = """
 @font-face { font-family: Anton; src: url(FONT/anton-latin-400-normal.woff2), url(FONT/anton-latin-ext-400-normal.woff2); }
 @font-face { font-family: Plex; font-weight: 400; src: url(FONT/ibm-plex-mono-latin-400-normal.woff2), url(FONT/ibm-plex-mono-latin-ext-400-normal.woff2); }
 @font-face { font-family: Plex; font-weight: 500; src: url(FONT/ibm-plex-mono-latin-500-normal.woff2), url(FONT/ibm-plex-mono-latin-ext-500-normal.woff2); }
-@page { size: A4; margin: 26pt 36pt 30pt;
+@page { size: A4; margin: 26pt 36pt 26pt;
   @bottom-left { content: "GIANLIVIO IEMOLO · CV"; font: 400 6.6pt Plex; letter-spacing: .08em; color: #8A8B85; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 400 6.6pt Plex; color: #8A8B85; } }
 @page :first { margin-top: 0; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Inter; color: #151515; font-size: 7.9pt; line-height: 1.31; }
+body { font-family: Inter; color: #151515; font-size: 7.9pt; line-height: 1.28; }
 header { margin: 0 -36pt 12pt; background: #151515; color: #F1ECE0; padding: 18pt 36pt 0; }
 h1 { font: 400 31pt/1 Anton; letter-spacing: .015em; }
 .titolo { font: 500 8.6pt Plex; color: #FFD23F; letter-spacing: .02em; margin-top: 4pt; padding-bottom: 10pt; }
@@ -42,7 +42,7 @@ h2 { margin: 5pt 0 7.5pt; font: 400 10.4pt/1 Anton; text-transform: uppercase; l
 /* la riga gialla sta su uno span dentro il titolo: con display:table il PDF taggato annidava più titoli H2 uno nell'altro */
 h2 span { padding: 0 1pt 1.6pt; border-bottom: 2.6pt solid #FFD23F; }
 /* ogni riga: il margine a sinistra, il testo a destra */
-.riga { position: relative; padding-left: 124pt; margin-bottom: 3.9pt; }
+.riga { position: relative; padding-left: 124pt; margin-bottom: 3.2pt; }
 /* un lavoro lungo può continuare nella pagina dopo, ma mai il solo titolo in fondo né un punto spezzato */
 .riga h3, .riga h3 + p { page-break-after: avoid; }
 li, .riga.breve { page-break-inside: avoid; }
@@ -288,8 +288,12 @@ IT = {
              "testo": "Archivio pubblico sui contratti per l'accoglienza dei migranti in Italia.",
              "punti": [
                  "18.000 record da tre dataset ANAC puliti in Python; 90 PDF ministeriali letti con pdfplumber",
-                 "Sito statico in Next.js/TypeScript su Vercel, dati aggiornati in automatico con GitHub Actions",
+                 "Sito statico in Next.js/TypeScript su Cloudflare Pages, dati aggiornati in automatico con GitHub Actions",
              ]},
+            {"titolo": "Osservatorio Canili — ideazione, dati e sviluppo",
+             "meta": "2027 · osservatoriocanili.org",
+             "testo": "I contratti pubblici per il ricovero dei cani randagi, Comune per Comune, dal 2015 al 2025.",
+             "punti": ["4.982 contratti ANAC puliti in Python, dati personali omessi in automatico, sito statico su Cloudflare Pages"]},
             {"titolo": "Violenza contro gli uomini — web developer, dati",
              "meta": "2026 · violenzacontrogliuomini.org",
              "testo": "Osservatorio sui dati pubblici della violenza subita dagli uomini in Italia.",
@@ -427,8 +431,12 @@ EN = {
              "testo": "Public archive of migrant reception contracts in Italy.",
              "punti": [
                  "18,000 records from three ANAC datasets cleaned in Python; 90 ministerial PDFs read with pdfplumber",
-                 "Static site in Next.js/TypeScript on Vercel, data updated automatically with GitHub Actions",
+                 "Static site in Next.js/TypeScript on Cloudflare Pages, data updated automatically with GitHub Actions",
              ]},
+            {"titolo": "Osservatorio Canili — concept, data and development",
+             "meta": "2027 · osservatoriocanili.org",
+             "testo": "Public contracts for the care of stray dogs in Italy, town by town, from 2015 to 2025.",
+             "punti": ["4,982 ANAC contracts cleaned in Python, personal data removed by an automated check, static site on Cloudflare Pages"]},
             {"titolo": "Violenza contro gli uomini — web developer, data",
              "meta": "2026 · violenzacontrogliuomini.org",
              "testo": "Observatory of public data on violence against men in Italy.",
@@ -566,8 +574,12 @@ ES = {
              "testo": "Archivo público sobre los contratos de acogida de migrantes en Italia.",
              "punti": [
                  "18.000 registros de tres datasets de ANAC limpiados en Python; 90 PDF ministeriales con pdfplumber",
-                 "Sitio estático en Next.js/TypeScript en Vercel, datos actualizados con GitHub Actions",
+                 "Sitio estático en Next.js/TypeScript en Cloudflare Pages, datos actualizados con GitHub Actions",
              ]},
+            {"titolo": "Osservatorio Canili — idea, datos y desarrollo",
+             "meta": "2027 · osservatoriocanili.org",
+             "testo": "Los contratos públicos para la acogida de perros callejeros en Italia, municipio por municipio, de 2015 a 2025.",
+             "punti": ["4.982 contratos de ANAC limpiados en Python, datos personales omitidos automáticamente, sitio en Cloudflare Pages"]},
             {"titolo": "Violenza contro gli uomini — web developer, datos",
              "meta": "2026 · violenzacontrogliuomini.org",
              "testo": "Observatorio de datos públicos sobre la violencia que sufren los hombres en Italia.",
