@@ -132,6 +132,28 @@
   "strumenti": "Python · pdfplumber · Next.js 16 · React 19 · TypeScript · GitHub Actions · Vercel"
  },
  {
+  "id": "canili",
+  "sezione": "sviluppo",
+  "anno": "2027",
+  "motivo": "dati",
+  "link": [
+   "https://osservatoriocanili.org",
+   "osservatoriocanili.org"
+  ],
+  "titolo": "Osservatorio Canili",
+  "tipo": "Dati pubblici · open source",
+  "ruolo": "Progetto personale · ideato e sviluppato da me · open source",
+  "riga": "Un cane trovato per strada resta in canile finché qualcuno lo adotta, e a mantenerlo provvede il Comune, spesso con un contratto pubblico. L'Osservatorio raccoglie quei contratti dai dati aperti dell'ANAC, dal 2015 al 2025, Comune per Comune e gestore per gestore.",
+  "compiti": [
+   "Pipeline Python sugli archivi mensili dell'ANAC: 4.982 contratti per il ricovero e la custodia dei cani, firmati da 1.781 amministrazioni, di cui 1.580 Comuni, con 461 gestori.",
+   "Sola cattura, gare senza vincitore e oggetti troppo generici restano fuori dai totali, in quattro elenchi a parte che chiunque può controllare.",
+   "Nomi e codici fiscali di persone e ditte individuali omessi; uno script li cerca prima di ogni pubblicazione.",
+   "Dove un dato manca il sito scrive «n.d.», mai zero; nessuna somma degli importi, perché i contratti durano da nove giorni a dieci anni.",
+   "Pagine in HTML statico scritte da funzioni TypeScript in Next.js, senza React nel browser, su Cloudflare Pages; la build le rilegge e si ferma se una data, un importo o una procedura non coincide con i dati, o se un collegamento porta a vuoto."
+  ],
+  "strumenti": "Python · Next.js 16 · TypeScript · Cloudflare Pages"
+ },
+ {
   "id": "livellozero",
   "sezione": "sviluppo",
   "anno": "2026 →",

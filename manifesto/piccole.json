@@ -186,5 +186,41 @@
 "/manifesto/scacchi/torre-nero.webp": {
 "M": 26,
 "m": 68
+},
+"/manifesto/foto/cane-affaccia.webp": {
+"M": 144,
+"m": 360
+},
+"/manifesto/foto/cane-linguetta.webp": {
+"M": 106,
+"m": 266
+},
+"/manifesto/foto/cane-cuccia.webp": {
+"M": 144,
+"m": 360
+},
+"/manifesto/foto/cane-dogue.webp": {
+"M": 144,
+"m": 360
+},
+"/manifesto/foto/cane-sonno.webp": {
+"M": 144,
+"m": 360
+},
+"/manifesto/foto/cane-naso.webp": {
+"M": 144,
+"m": 360
+},
+"/manifesto/foto/cane-romero-dorme.webp": {
+"M": 144,
+"m": 360
+},
+"/manifesto/foto/cane-tre.webp": {
+"M": 80,
+"m": 201
+},
+"/manifesto/foto/cane-attesa.webp": {
+"M": 82,
+"m": 207
 }
 }

@@ -104,6 +104,20 @@
       ],
       "strumenti": "Python · pdfplumber · Next.js 16 · React 19 · TypeScript · GitHub Actions · Vercel"
     },
+    "canili": {
+      "tipo": "Public data · open source",
+      "titolo": "Osservatorio Canili",
+      "riga": "A dog found on the street stays in a shelter until someone adopts it, and the town pays for its keep, often through a public contract. The Osservatorio gathers those contracts from ANAC open data, from 2015 to 2025, town by town and operator by operator.",
+      "ruolo": "Personal project · conceived and built by me · open source",
+      "compiti": [
+        "Python pipeline over ANAC's monthly archives: 4,982 contracts for sheltering and keeping dogs, signed by 1,781 public bodies, 1,580 of them towns, with 461 operators.",
+        "Capture only, tenders with no winner and objects too vague to classify stay out of the totals, in four separate lists anyone can check.",
+        "Names and tax codes of private persons and sole traders are left out; a script looks for them before every release.",
+        "Where a figure is missing the site writes «n.d.», never zero; no sum of amounts, because the contracts last from nine days to ten years.",
+        "Static HTML pages written by TypeScript functions in Next.js, with no React in the browser, on Cloudflare Pages; the build rereads them and stops if a date, an amount or a procedure does not match the data, or if a link leads nowhere."
+      ],
+      "strumenti": "Python · Next.js 16 · TypeScript · Cloudflare Pages"
+    },
     "violenza": {
       "tipo": "Public data · website",
       "titolo": "Violence against men",

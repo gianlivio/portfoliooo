@@ -104,6 +104,20 @@
       ],
       "strumenti": "Python · pdfplumber · Next.js 16 · React 19 · TypeScript · GitHub Actions · Vercel"
     },
+    "canili": {
+      "tipo": "Datos públicos · open source",
+      "titolo": "Osservatorio Canili",
+      "riga": "Un perro encontrado en la calle se queda en la perrera hasta que alguien lo adopta, y su manutención corre a cargo del ayuntamiento, a menudo mediante un contrato público. El Osservatorio reúne esos contratos a partir de los datos abiertos de ANAC, de 2015 a 2025, municipio por municipio y gestor por gestor.",
+      "ruolo": "Proyecto personal · ideado y desarrollado por mí · open source",
+      "compiti": [
+        "Pipeline en Python sobre los archivos mensuales de ANAC: 4.982 contratos para la acogida y custodia de perros, firmados por 1.781 administraciones, 1.580 de ellas municipios, con 461 gestores.",
+        "La sola captura, las licitaciones sin adjudicatario y los objetos demasiado genéricos quedan fuera de los totales, en cuatro listas aparte que cualquiera puede comprobar.",
+        "Los nombres y códigos fiscales de personas y empresarios individuales se omiten; un script los busca antes de cada publicación.",
+        "Donde falta un dato el sitio escribe «n.d.», nunca cero; no hay suma de importes, porque los contratos duran de nueve días a diez años.",
+        "Páginas en HTML estático escritas por funciones TypeScript en Next.js, sin React en el navegador, en Cloudflare Pages; la build las relee y se detiene si una fecha, un importe o un procedimiento no coincide con los datos, o si un enlace no lleva a ninguna parte."
+      ],
+      "strumenti": "Python · Next.js 16 · TypeScript · Cloudflare Pages"
+    },
     "violenza": {
       "tipo": "Datos públicos · sitio web",
       "titolo": "Violencia contra los hombres",

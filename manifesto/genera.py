@@ -24,7 +24,7 @@ LOCALE = {"it": "it_IT", "en": "en_GB", "es": "es_ES"}
 modello = (QUI / "sito.html").read_text()
 lavori_it = json.loads((QUI / "lavori.json").read_text())
 crono_it = json.loads((QUI / "cronoregistro.json").read_text())
-schermate = ["bellelli", "8fly", "sanires", "ghigomiranda", "osservatorio", "violenza", "livellozero", "ndnluxury", "esh",
+schermate = ["bellelli", "8fly", "sanires", "ghigomiranda", "osservatorio", "canili", "violenza", "livellozero", "ndnluxury", "esh",
              "beautybroker", "allstudios", "jointoyou", "copystudio", "hetaweb", "shop", "blog", "futuraauthor"]
 dizionari = {l: json.loads((RADICE / "dictionaries" / f"{l}.json").read_text()) for l in ("it", "en", "es")}
 # le versioni piccole per il telefono (nome-m.webp): M è la larghezza massima mostrata fra 360 e 430 px, m quella del file
@@ -42,7 +42,7 @@ def misure_webp(percorso):
     return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
 
 
-SENZA_MISURE = {"/manifesto/aerei/aereo-0.webp", "/manifesto/lavori/osservatorio.webp"}
+SENZA_MISURE = {"/manifesto/aerei/aereo-0.webp", "/manifesto/lavori/osservatorio.webp", "/manifesto/lavori/canili.webp"}
 
 
 def immagini_scritte(s):
@@ -97,7 +97,7 @@ def coppie_dai_lavori(lingua):
 
 
 PAROLE = {"it": ("Cosa ho fatto", "Visita il sito ↗"), "en": ("What I did", "Visit the site ↗"), "es": ("Qué hice", "Visita la web ↗")}
-IN_EVIDENZA = ("shop", "osservatorio")
+IN_EVIDENZA = ("shop", "osservatorio", "canili")
 
 
 def voci_statiche(lingua):
