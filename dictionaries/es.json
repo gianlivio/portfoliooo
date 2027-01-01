@@ -93,7 +93,7 @@
     "osservatorio": {
       "tipo": "Datos públicos · open source",
       "titolo": "Osservatorio Accoglienza",
-      "riga": "Como educador con menores extranjeros no acompañados vi que la integración sale bien o mal sobre todo según cómo la gestionan los centros. Las causas están ahí; mirar solo los síntomas, la pequeña delincuencia y la marginación, alimenta el extremismo en lugar de mejorar la acogida.",
+      "riga": "Trabajando como educador con menores extranjeros no acompañados, vi que la integración sale bien o mal sobre todo por la manera en que la gestionan los centros. Quien mira solo los síntomas, la pequeña delincuencia y la marginación, acaba alimentando el extremismo y deja la acogida como está.",
       "ruolo": "Proyecto personal · ideado y desarrollado por mí · código abierto",
       "compiti": [
         "Pipeline en Python sobre 18.058 contratos de 2015 a 2025, de tres conjuntos de datos de ANAC unidos por el código CIG.",
