@@ -11,6 +11,7 @@ import { precaricaUliveto } from "./precaricaUliveto";
 import { frammenti } from "@/content/frammenti";
 import { curriculum, musica } from "@/content/collegamenti";
 import schermate from "@/content/schermate.json";
+import filmati from "@/content/video.json";
 import type { Carta, Tema } from "./Scena";
 import Modulo from "./Modulo";
 import Lettore from "./Lettore";
@@ -205,6 +206,7 @@ export default function Esperienza({
         immagine: (schermate as string[]).includes(l.id)
           ? `/lavori/${l.id}.webp`
           : null,
+        video: (filmati as string[]).includes(l.id) ? `/lavori/${l.id}.mp4` : null,
         frammento: frammenti[lingua][l.id] ?? "",
         dati: {
           numero: String(i + 1).padStart(2, "0"),
@@ -225,6 +227,7 @@ export default function Esperienza({
       id: ID_CONTATTO,
       posto: { a: ANGOLO_ZONA, r: RAGGIO_ZONA, s: 1, supporto: null },
       immagine: null,
+      video: null,
       frammento: "",
       dati: {
         numero: String(totale + 1).padStart(2, "0"),
@@ -242,6 +245,7 @@ export default function Esperienza({
       id: ID_ULIVETO,
       posto: { a: ANGOLO_ULIVETO, r: RAGGIO_ULIVETO, s: 1, supporto: null },
       immagine: null,
+      video: null,
       frammento: "",
       dati: {
         numero: String(totale + 2).padStart(2, "0"),

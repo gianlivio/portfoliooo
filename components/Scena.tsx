@@ -40,6 +40,8 @@ export type Carta = {
   posto: { a: number; r: number; s: number; supporto: Supporto | null };
   dati: Omit<DatiCopertina, "immagine" | "finestraVuota">;
   immagine: string | null;
+  /** un video della pagina, al posto della schermata che scorre (la schermata resta come locandina) */
+  video: string | null;
   frammento: string;
 };
 
@@ -258,6 +260,9 @@ function Carte({
   carte, selezionato, focale, onSeleziona, ridotto, onPronta, tema, conIngresso, moduloAperto, attiva, lingua,
 }: Omit<Props, "onInteragisci" | "stretto" | "testiMusica" | "testiEco" | "testoUlivo" | "onOlio"> & { attiva: React.MutableRefObject<string | null> }) {
   const [grafica, setGrafica] = useState<Grafica | null>(null);
+  // i video degli schermi: partono quando la stanza è pronta; finché non girano, lo schermo mostra la schermata
+  const filmati = useRef<(HTMLVideoElement | null)[]>([]);
+  const inVideo = useRef<boolean[]>([]);
   const [sopra, setSopra] = useState<string | null>(null);
   const gruppi = useRef<(THREE.Group | null)[]>([]);
   const lastre = useRef<(THREE.Mesh | null)[]>([]);
@@ -365,6 +370,33 @@ function Carte({
         if (t) gl.initTexture(t);
       });
       onPronta();
+      // chi ha un video lo mostra intero nello schermo, senza il giro della pagina; con il movimento ridotto resta la schermata
+      if (!ridotto)
+        carte.forEach((c, i) => {
+          const m = schermi[i];
+          if (!c.video || !m) return;
+          const v = document.createElement("video");
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.preload = "auto";
+          v.src = c.video;
+          v.addEventListener(
+            "playing",
+            () => {
+              if (annullato) return;
+              const vt = new THREE.VideoTexture(v);
+              vt.colorSpace = THREE.SRGBColorSpace;
+              const vecchia = m.uniforms.uPagina.value;
+              m.uniforms.uPagina.value = vt;
+              vecchia.dispose();
+              inVideo.current[i] = true;
+            },
+            { once: true }
+          );
+          v.play().catch(() => undefined);
+          filmati.current[i] = v;
+        });
       // gli ospiti che arrivano dopo (modelli scaricati con calma): altri passaggi nei primi venti secondi
       for (let i = 0; i < 8 && !annullato; i++) {
         await new Promise((r) => setTimeout(r, 2500));
@@ -373,6 +405,14 @@ function Carte({
     })();
     return () => {
       annullato = true;
+      filmati.current.forEach((v) => {
+        if (!v) return;
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+      });
+      filmati.current = [];
+      inVideo.current = [];
     };
     // la grafica dipende da lingua e tema: quando cambiano la scena si rimonta
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -496,7 +536,8 @@ function Carte({
       const schermo = grafica.schermi[i];
       if (schermo) {
         schermo.uniforms.uOpacita.value = m.opacity;
-        if (!ridotto) {
+        if (inVideo.current[i]) schermo.uniforms.uRett.value.set(0, 0, 1, 1);
+        else if (!ridotto) {
           const passo = 0.085 + ((i * 37) % 7) * 0.012;
           giroPagina(stato.clock.elapsedTime + i * 2.7, grafica.rapporti[i], accesa ? passo * 1.6 : passo, schermo.uniforms.uRett.value);
         } else giroPagina(0, grafica.rapporti[i], 1, schermo.uniforms.uRett.value, true);
