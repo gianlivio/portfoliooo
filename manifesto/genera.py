@@ -123,6 +123,18 @@ def schede_statiche(lingua):
     return "".join(out)
 
 
+def ferma_deboli(s):
+    copie = []
+    for m in re.finditer(r"@media ?\(prefers-reduced-motion: ?reduce\) ?\{", s):
+        i, prof = m.end(), 1
+        while prof:
+            prof += {"{": 1, "}": -1}.get(s[i], 0); i += 1
+        dentro = s[m.end():i - 1]
+        regole = re.findall(r"([^{}]+)\{([^{}]*)\}", dentro)
+        copie.append("".join(",".join("html.fermo " + x.strip() for x in sel.split(",")) + "{" + dec + "}" for sel, dec in regole))
+    return s.replace("</head>", "<style>" + "".join(copie) + "</style>\n</head>", 1) if copie else s
+
+
 def genera(lingua):
     s = modello
     if lingua != "it":
@@ -139,6 +151,13 @@ def genera(lingua):
         crono = crono_it
     # i lavori scritti anche nell'HTML: chi legge senza JavaScript (i lettori delle intelligenze artificiali, molti crawler)
     # trova nomi, ruoli, descrizioni e collegamenti; con JavaScript la pagina li riscrive uguali, con le scene
+    # la versione ferma per i dispositivi deboli (html.fermo, deciso dal primo script) è la stessa di chi chiede meno movimento:
+    # ogni blocco @media(prefers-reduced-motion:reduce) viene ricopiato con i selettori preceduti da html.fermo
+    s = ferma_deboli(s)
+    # chi non ha JavaScript non vedrebbe mai arrivare i caratteri rimandati: per lui la stessa regola, in <noscript>
+    m = re.search(r'<style id="font-dopo" media="not all">(.*?)</style>', s, flags=re.S)
+    if m:
+        s = s.replace(m.group(0), m.group(0) + "\n<noscript><style>" + m.group(1) + "</style></noscript>", 1)
     s = s.replace('<ol class="fasce" id="voci"></ol>', '<ol class="fasce" id="voci">' + voci_statiche(lingua) + '</ol>')
     s, n = re.subn(r'(<div class="binario" id="binario"[^>]*>)(</div>)', lambda m: m.group(1) + schede_statiche(lingua) + m.group(2), s)
     assert n == 1, "non trovo il binario dei lavori"
