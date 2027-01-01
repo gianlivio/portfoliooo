@@ -288,7 +288,7 @@ IT = {
              "testo": "Archivio pubblico sui contratti per l'accoglienza dei migranti in Italia.",
              "punti": [
                  "18.000 record da tre dataset ANAC puliti in Python; 90 PDF ministeriali letti con pdfplumber",
-                 "Sito statico in Next.js/TypeScript su Cloudflare Pages, dati aggiornati in automatico con GitHub Actions",
+                 "Sito statico in Next.js/TypeScript su Cloudflare Pages; ogni mese GitHub Actions apre un promemoria per l'aggiornamento",
              ]},
             {"titolo": "Osservatorio Canili — ideazione, dati e sviluppo",
              "meta": "2027 · osservatoriocanili.org",
@@ -431,7 +431,7 @@ EN = {
              "testo": "Public archive of migrant reception contracts in Italy.",
              "punti": [
                  "18,000 records from three ANAC datasets cleaned in Python; 90 ministerial PDFs read with pdfplumber",
-                 "Static site in Next.js/TypeScript on Cloudflare Pages, data updated automatically with GitHub Actions",
+                 "Static site in Next.js/TypeScript on Cloudflare Pages; GitHub Actions opens a monthly reminder for the update",
              ]},
             {"titolo": "Osservatorio Canili — concept, data and development",
              "meta": "2027 · osservatoriocanili.org",
@@ -574,7 +574,7 @@ ES = {
              "testo": "Archivo público sobre los contratos de acogida de migrantes en Italia.",
              "punti": [
                  "18.000 registros de tres datasets de ANAC limpiados en Python; 90 PDF ministeriales con pdfplumber",
-                 "Sitio estático en Next.js/TypeScript en Cloudflare Pages, datos actualizados con GitHub Actions",
+                 "Sitio estático en Next.js/TypeScript en Cloudflare Pages; cada mes GitHub Actions abre un recordatorio para actualizarlo",
              ]},
             {"titolo": "Osservatorio Canili — idea, datos y desarrollo",
              "meta": "2027 · osservatoriocanili.org",
