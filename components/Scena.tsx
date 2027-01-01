@@ -260,9 +260,12 @@ function Carte({
   carte, selezionato, focale, onSeleziona, ridotto, onPronta, tema, conIngresso, moduloAperto, attiva, lingua,
 }: Omit<Props, "onInteragisci" | "stretto" | "testiMusica" | "testiEco" | "testoUlivo" | "onOlio"> & { attiva: React.MutableRefObject<string | null> }) {
   const [grafica, setGrafica] = useState<Grafica | null>(null);
-  // i video degli schermi: partono quando la stanza è pronta; finché non girano, lo schermo mostra la schermata
+  // i video degli schermi: nulla si scarica all'apertura; il video si chiede solo quando la sua carta
+  // entra nell'inquadratura, e si ferma quando ne esce. Finché non gira, lo schermo mostra la schermata
   const filmati = useRef<(HTMLVideoElement | null)[]>([]);
   const inVideo = useRef<boolean[]>([]);
+  const videoPronti = useRef(false);
+  const vista = useMemo(() => ({ punto: new THREE.Vector3() }), []);
   const [sopra, setSopra] = useState<string | null>(null);
   const gruppi = useRef<(THREE.Group | null)[]>([]);
   const lastre = useRef<(THREE.Mesh | null)[]>([]);
@@ -370,33 +373,8 @@ function Carte({
         if (t) gl.initTexture(t);
       });
       onPronta();
-      // chi ha un video lo mostra intero nello schermo, senza il giro della pagina; con il movimento ridotto resta la schermata
-      if (!ridotto)
-        carte.forEach((c, i) => {
-          const m = schermi[i];
-          if (!c.video || !m) return;
-          const v = document.createElement("video");
-          v.muted = true;
-          v.loop = true;
-          v.playsInline = true;
-          v.preload = "auto";
-          v.src = c.video;
-          v.addEventListener(
-            "playing",
-            () => {
-              if (annullato) return;
-              const vt = new THREE.VideoTexture(v);
-              vt.colorSpace = THREE.SRGBColorSpace;
-              const vecchia = m.uniforms.uPagina.value;
-              m.uniforms.uPagina.value = vt;
-              vecchia.dispose();
-              inVideo.current[i] = true;
-            },
-            { once: true }
-          );
-          v.play().catch(() => undefined);
-          filmati.current[i] = v;
-        });
+      // da qui i video possono partire, uno per volta, quando la camera arriva alla loro carta
+      videoPronti.current = true;
       // gli ospiti che arrivano dopo (modelli scaricati con calma): altri passaggi nei primi venti secondi
       for (let i = 0; i < 8 && !annullato; i++) {
         await new Promise((r) => setTimeout(r, 2500));
@@ -405,6 +383,7 @@ function Carte({
     })();
     return () => {
       annullato = true;
+      videoPronti.current = false;
       filmati.current.forEach((v) => {
         if (!v) return;
         v.pause();
@@ -534,6 +513,37 @@ function Carte({
 
       // la pagina nel suo giro: scorre, si allontana intera, torna in cima; ogni pannello col suo passo
       const schermo = grafica.schermi[i];
+      // il video: si crea la prima volta che la carta sta nell'inquadratura, poi gira solo finché ci resta
+      if (schermo && c.video && videoPronti.current && !ridotto) {
+        const ndc = vista.punto.setFromMatrixPosition(g.matrixWorld).project(stato.camera);
+        const inQuadro = g.visible && ndc.z < 1 && Math.abs(ndc.x) < 0.85 && Math.abs(ndc.y) < 1;
+        let v = filmati.current[i];
+        if (inQuadro && !v) {
+          v = document.createElement("video");
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.preload = "none";
+          v.src = c.video;
+          const film = v;
+          film.addEventListener(
+            "playing",
+            () => {
+              if (!videoPronti.current) return;
+              const vt = new THREE.VideoTexture(film);
+              vt.colorSpace = THREE.SRGBColorSpace;
+              const vecchia = schermo.uniforms.uPagina.value;
+              schermo.uniforms.uPagina.value = vt;
+              vecchia.dispose();
+              inVideo.current[i] = true;
+            },
+            { once: true }
+          );
+          filmati.current[i] = film;
+        }
+        if (v && inQuadro && v.paused) v.play().catch(() => undefined);
+        if (v && !inQuadro && !v.paused) v.pause();
+      }
       if (schermo) {
         schermo.uniforms.uOpacita.value = m.opacity;
         if (inVideo.current[i]) schermo.uniforms.uRett.value.set(0, 0, 1, 1);
