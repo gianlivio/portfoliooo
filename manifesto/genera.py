@@ -97,7 +97,7 @@ def coppie_dai_lavori(lingua):
 
 
 PAROLE = {"it": ("Cosa ho fatto", "Visita il sito ↗"), "en": ("What I did", "Visit the site ↗"), "es": ("Qué hice", "Visita la web ↗")}
-IN_EVIDENZA = ("shop", "osservatorio", "canili")
+IN_EVIDENZA = ("shop", "osservatorio")
 
 
 def voci_statiche(lingua):
