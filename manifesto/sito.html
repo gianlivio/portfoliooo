@@ -297,7 +297,8 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
   };
   // 30 fotogrammi al secondo bastano al calore, che si muove piano
   const giro = now => { const dt = Math.max(0, Math.min(100, now - prec)) / 1000; if (dt >= 0.03) { prec = now; if (visibile) { t += dt; mcal = Math.max(0, mcal - dt * 0.55); disegna(); } } requestAnimationFrame(giro); };
-  document.fonts.load("400 100px Anton").then(() => { misura(); out.classList.add("calda"); pronto = true; disegna(); if (!fermo) requestAnimationFrame(giro); });
+  // aspetta tutti i caratteri della prima schermata, non solo Anton: se uno arriva dopo, la testata si sposta e la termocamera con lei
+  Promise.all([document.fonts.load("400 100px Anton"), document.fonts.ready]).then(() => { misura(); out.classList.add("calda"); pronto = true; disegna(); if (!fermo) requestAnimationFrame(giro); });
   addEventListener("resize", () => { if (pronto) { misura(); if (fermo) disegna(); } });
 })();
 </script>
