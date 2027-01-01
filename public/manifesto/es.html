@@ -493,7 +493,6 @@ html.in-vetrina .giunto,html.in-vetrina .comparsa{display:none!important}
 .aperto-sala{overflow:hidden}
 </style>
 <div class="scacchiera" id="scacchiera" aria-hidden="true"><div class="caselle"></div></div>
-<div class="comparsa sx" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img width="781" height="1220" srcset="/manifesto/foto/comparsa-nonno-m.webp 585w, /manifesto/foto/comparsa-nonno.webp 781w" sizes="(max-width:480px) 195px, 781px" src="/manifesto/foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
 <div class="fascia-v f-sicilia" data-verso="1" data-oggetti="arancia,rosa:.85,carretto,olio,fico,moro1,moro2" aria-hidden="true"><div class="scorre"></div></div>
 <div class="comparsa dx" data-effetto="materia" data-corsa=".45" aria-hidden="true"><img width="381" height="417" class="cmp testa" src="/manifesto/foto/comparsa-liotru.webp" alt="" style="--w:clamp(150px,19vw,310px);--r:0deg;--ty:-100%;right:clamp(8px,6vw,110px)"></div>
 <svg class="vh" aria-hidden="true"><filter id="materia" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7"/><feComponentTransfer result="soglia"><feFuncA id="materia-a" type="linear" slope="10" intercept="-7.5"/></feComponentTransfer><feComposite in="SourceGraphic" in2="soglia" operator="in"/></filter></svg>
@@ -681,6 +680,12 @@ img.mul{filter:none!important}
 .comparsa .cmp{position:absolute;top:0;width:var(--w);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.22));transform:translate(var(--x,0%),calc(var(--ty,-45%) + var(--y,0%))) rotate(var(--rr,var(--r)))}
 .comparsa.sx .cmp{left:clamp(-24px,-1vw,0px)}
 .comparsa.dx .cmp{right:clamp(-24px,-1vw,0px)}
+/* il nonno: sugli schermi larghi sta nel margine vuoto a sinistra dell'Osservatorio, largo quanto il margine (il testo parte a (100vw - 1160px)/2);
+   dove il margine è troppo stretto, e sul telefono, esce invece prima della fascia di Granada */
+.nonno-largo .cmp{--w:clamp(120px,calc((100vw - 1160px) / 2 - 18px),330px)!important;left:calc(-1 * (100vw - 1240px) / 2 - 26px)!important}
+.comparsa.nonno-largo{overflow:visible}
+@media(max-width:1399px){.nonno-largo{display:none}}
+@media(min-width:1400px){.nonno-stretto{display:none}}
 .comparsa figure.cmp{margin:0}
 .comparsa figure.cmp img{width:100%;height:auto;display:block}
 .comparsa figcaption{position:absolute;left:5%;bottom:15%;font:500 clamp(12px,1.05vw,15px)/1 'Archivo',sans-serif;letter-spacing:.16em;color:rgba(255,255,255,.92);text-shadow:0 0 6px rgba(255,255,255,.75),0 0 16px rgba(190,225,255,.6),0 1px 3px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}
@@ -892,6 +897,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* il ritaglio sotto il mouse o col fuoco viene in primo piano, così ogni titolo si può aprire */
 .pz:hover,.pz:focus-within{z-index:9000!important}
 </style>
+<div class="comparsa sx nonno-stretto" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img width="781" height="1220" srcset="/manifesto/foto/comparsa-nonno-m.webp 585w, /manifesto/foto/comparsa-nonno.webp 781w" sizes="(max-width:480px) 195px, 781px" src="/manifesto/foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
 <div class="fascia-v f-granada" data-verso="1" data-oggetti="ensaimada:.4,estrella,tostada:.55,paco,panaderia:.17,jamon:.8,melograno:.67,alhambra" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-perfo" style="--dopo:#FBFAF6" aria-hidden="true"></div>
 <section class="gi" id="osservatorio">
@@ -951,6 +957,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       aggiorna();
     }
     </script>
+    <div class="comparsa sx nonno-largo" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:0%"><img width="781" height="1220" srcset="/manifesto/foto/comparsa-nonno-m.webp 585w, /manifesto/foto/comparsa-nonno.webp 781w" sizes="(max-width:480px) 195px, 781px" src="/manifesto/foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
     <div class="colonne">
       <div class="testo">
         <details class="tecnico" id="tecnico-g"><summary>Por qué lo hice, y cómo</summary>
