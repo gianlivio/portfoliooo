@@ -949,7 +949,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 }
 </style>
 <div class="comparsa sx nonno-stretto" data-effetto="scia" aria-hidden="true"><figure class="cmp testa" style="--w:clamp(150px,20vw,330px);--r:-4deg;--ty:-30%"><img loading="lazy" src="foto/comparsa-nonno.webp" alt=""><figcaption><span style="--i:0">n</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">n</span><span style="--i:4">o</span><span style="--i:5">&nbsp;</span><span style="--i:6">C</span><span style="--i:7">i</span><span style="--i:8">c</span><span style="--i:9">c</span><span style="--i:10">i</span><span style="--i:11">o</span></figcaption></figure></div>
-<div class="fascia-v f-granada" data-verso="1" data-oggetti="ensaimada:.4,estrella,tostada:.55,camaron:.8,paco,panaderia:.17,jamon:.8,melograno:.67,harbisson:.95,alhambra,pena:.88" aria-hidden="true"><div class="scorre"></div></div>
+<div class="fascia-v f-granada" data-verso="1" data-centro="-1.5" data-vel="1.6" data-sale=".56" data-oggetti="ensaimada:.4,estrella,tostada:.55,harbisson:.95,paco,panaderia:.17,jamon:.8,melograno:.67,camaron:.8,alhambra,pena:.88" aria-hidden="true"><div class="scorre"></div></div>
 <div class="giunto g-perfo" style="--dopo:#FBFAF6" aria-hidden="true"></div>
 <section class="gi" id="osservatorio">
   <div class="w">
@@ -1800,17 +1800,20 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* l'ensaimada in basso a sinistra di Estrella Morente; l'insegna della Panadería María dietro al jamón */
 .f-granada .scorre img[src*="fila-ensaimada"]{z-index:3;margin-right:calc(var(--alt) * -.4)}
 .f-granada .scorre img[src*="fila-panaderia"]{align-self:flex-start;margin-top:calc(var(--alt) * .16);z-index:1;margin-left:calc(var(--alt) * -.2);margin-right:calc(var(--alt) * -.95);transform:rotate(-2deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.3))}
-/* Estrella batte le palmas, Camarón canta verso Paco de Lucía: l'asta del microfono finisce dietro di lui */
-.fascia-v .scorre .canta{position:relative;z-index:1;flex:none;display:block;height:calc(100% * var(--k,1));margin-right:calc(var(--alt) * -.34)}
+/* Camarón, davanti alla torre di sinistra dell'Alhambra, canta verso Lorca che si affaccia (di Lorca cantò i versi in «La leyenda del tiempo»); l'asta del microfono sfuma */
+.fascia-v .scorre .canta{position:relative;z-index:2;flex:none;display:block;height:calc(100% * var(--k,1));margin-right:calc(var(--alt) * -.02)}
 .fascia-v .scorre .canta > img{height:100%;margin:0;z-index:auto}
 .canta .bocca{position:absolute;left:45.455%;top:52.957%;width:27.273%;height:32.258%;display:none;background:0 0/400% 100% no-repeat;pointer-events:none}
 .f-granada.in-vista .canta .bocca{display:block;background-image:var(--b);animation:canta 2.6s step-end infinite}
 /* i fotogrammi: 0% aperta come nella foto, 33% mezza, 67% chiusa, 100% spalancata; le note lunghe tengono la bocca spalancata */
 @keyframes canta{0%{background-position:0 0}6%{background-position:100% 0}30%{background-position:0 0}36%{background-position:33.333% 0}42%{background-position:66.667% 0}50%{background-position:33.333% 0}56%{background-position:100% 0}80%{background-position:0 0}86%{background-position:66.667% 0}92%{background-position:33.333% 0}}
 @media(prefers-reduced-motion:reduce){.canta .bocca{display:none!important}}
-/* Neil Harbisson, seduto sullo sgabello davanti alla torre di sinistra dell'Alhambra, indica Lorca che si affaccia; Paco Peña suona davanti alla torre di destra */
-.f-granada .scorre img[data-n="melograno"]{margin-right:calc(var(--alt) * -.1)}
-.f-granada .scorre img[data-n="harbisson"]{z-index:2;margin-right:calc(var(--alt) * -.2)}
+/* il prosciutto stretto fra Paco de Lucía e il melograno: la punta gli va dietro, così la serie è più corta e Paco de Lucía passa sullo schermo anche su desktop */
+.f-granada .scorre img[data-n="paco"]{margin-right:calc(var(--alt) * -.45)}
+.f-granada .scorre img[data-n="jamon"]{z-index:1;margin-right:calc(var(--alt) * -.75)}
+.f-granada .scorre img[data-n="melograno"]{margin-right:calc(var(--alt) * -.35)}
+/* Neil Harbisson, seduto sullo sgabello fra Estrella Morente e Paco de Lucía; Paco Peña suona davanti alla torre di destra dell'Alhambra */
+.f-granada .scorre img[data-n="harbisson"]{z-index:2;margin-right:calc(var(--alt) * -.12)}
 .f-granada .scorre img[data-n="pena"]{z-index:2}
 /* chi si affaccia: sta dietro a un pezzo (Alhambra, carretto) e sale quando, scorrendo, il pezzo passa in mezzo allo schermo */
 .fascia-v .scorre .sbuca{position:relative;flex:none;height:100%;display:flex;align-items:flex-end;isolation:isolate}
@@ -1852,15 +1855,21 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       const chi = { alhambra: ["lorca", 521, 637, "alh", ""], carretto: ["pirandello", 625, 900, "", " nega"] }[n];
       return chi ? `<span class="sbuca ${chi[3]}"><img class="chi${chi[4]}" src="${VUOTO(chi[1], chi[2])}" data-vicino="${piccola(`foto/fila-${chi[0]}.webp`)}" alt="" width="${chi[1]}" height="${chi[2]}" draggable="false">${im}</span>` : im; }).join("");
     riga.innerHTML = serie.repeat(f.dataset.oggetti.includes(",") ? 8 : 16); guarda(riga);
-    return { f, riga, verso: +f.dataset.verso || -1, n: f.dataset.oggetti.split(",").length, passo: 0 };
+    // data-vel: quanto corre la fascia rispetto allo scorrimento (Granada corre un po' di più, così in una discesa passano tutti)
+    // data-sale: quanto lontano dal centro dello schermo chi si affaccia comincia a salire (a Granada la scena è spostata verso Paco de Lucía, e Lorca sale già quando l'Alhambra entra)
+    const x = { f, riga, verso: +f.dataset.verso || -1, n: f.dataset.oggetti.split(",").length, passo: 0, vel: +f.dataset.vel || 1, sale: +f.dataset.sale || .3 };
+    // quando arriva una foto le misure della fila possono cambiare: si rifanno al prossimo movimento
+    riga.addEventListener("load", () => { x.passo = 0; }, true);
+    return x;
   });
   const misura = x => { const im = x.riga.children; x.passo = im[x.n].getBoundingClientRect().left - im[0].getBoundingClientRect().left;
     // nelle fasce con chi si affaccia, la serie è sfasata in modo che, a fascia in mezzo allo schermo, il suo pezzo stia al centro
     x.fase = 0; const sb = x.riga.querySelector(".sbuca");
     { const r0 = x.riga.getBoundingClientRect().left; x.sb = [...x.riga.querySelectorAll(".sbuca > .chi")];
       x.sb.forEach(c => { const q = c.parentNode.getBoundingClientRect(); c._x = q.left + q.width / 2 - r0; c._w = q.width / 2; }); }
-    if (sb && x.passo) { const a = sb.getBoundingClientRect(), sx = a.left + a.width / 2 - x.riga.getBoundingClientRect().left;
-      const k = innerWidth < 700 ? 1.8 : 0.9, d0 = (innerHeight + x.f.offsetHeight) / 2 * k, P = x.passo, mod = v => ((v % P) + P) % P;
+    // data-centro sposta il centro della scena (in altezze della fascia): a Granada sta a sinistra dell'Alhambra, così passano sullo schermo sia Paco de Lucía sia Lorca
+    if (sb && x.passo) { const a = sb.getBoundingClientRect(), sx = a.left + a.width / 2 - x.riga.getBoundingClientRect().left + (parseFloat(x.f.dataset.centro) || 0) * x.f.offsetHeight;
+      const k = (innerWidth < 700 ? 1.8 : 0.9) * x.vel, d0 = (innerHeight + x.f.offsetHeight) / 2 * k, P = x.passo, mod = v => ((v % P) + P) % P;
       x.fase = x.verso > 0 ? mod(innerWidth / 2 - sx - d0) : mod(sx - innerWidth / 2 - d0 - P); } };
   let attesa = false;
   const muovi = () => {
@@ -1870,7 +1879,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       if (r.bottom < -200 || r.top > innerHeight + 200) continue;
       if (!x.passo) misura(x);
       if (!x.passo) continue;
-      const d = ((((innerHeight - r.top) * (innerWidth < 700 ? 1.8 : 0.9) + (x.fase || 0)) % x.passo) + x.passo) % x.passo;
+      const d = ((((innerHeight - r.top) * (innerWidth < 700 ? 1.8 : 0.9) * x.vel + (x.fase || 0)) % x.passo) + x.passo) % x.passo;
       x.riga.style.transform = `translateX(${x.verso > 0 ? -x.passo + d : -x.passo - d}px)`;
       // chi si affaccia (Lorca, Pirandello): sale mentre il suo pezzo attraversa il centro dello schermo, poi riscende
       // le posizioni dei pezzi nella fila le misura una volta sola misura(); qui basta sommare lo spostamento, senza costringere il browser a ricalcolare
@@ -1878,7 +1887,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       for (const c of x.sb || []) {
         const cen = T + c._x, m = cen / W - .5;
         if (cen + c._w < -50 || cen - c._w > W + 50) { if (c._s) { c._s = 0; c.style.setProperty("--s", 0); } continue; }
-        const v = Math.max(0, Math.min(1, (.3 - Math.abs(m)) / .18)), s = v * v * (3 - 2 * v);
+        const v = Math.max(0, Math.min(1, (x.sale - Math.abs(m)) / .18)), s = v * v * (3 - 2 * v);
         // Lorca gira la testa verso dove sta andando; Pirandello fa di no, sempre più in fretta mentre passa
         const g = c.classList.contains("nega") ? Math.sin(m * Math.PI * 9) * 30 * s : -m * 22 * s;
         c._s = s; c.style.setProperty("--s", s.toFixed(3)); c.style.setProperty("--g", g.toFixed(2));
