@@ -1382,16 +1382,16 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 .s-canili{background:#F1ECE0;color:#151515;--fg:#151515;--sf:#F1ECE0;align-items:start}
 .slide.s-canili > .scena{position:absolute;inset:0;z-index:3;height:auto;pointer-events:none}
 /* la scheda non è sempre larga quanto la finestra (nella vetrina è un riquadro): dove si può, la fila si misura sulla scena e non sulla finestra */
-@supports (container-type:size){.slide.s-canili > .scena{container-type:size}.slide.s-canili .schiera{--H:min(305px,40cqh,calc((100cqw - 290px) / 3.86))}}
-/* --H è l'altezza della fila; larghezze e accavallamenti dei cani sono frazioni di --H, così la composizione resta la stessa a ogni larghezza e la fila non esce mai dallo schermo (3,86 = larghezza della fila in unità di --H) */
-.schiera{--H:min(305px,40vh,calc((100vw - 290px) / 3.86));position:absolute;left:0;right:0;bottom:0;height:var(--H);display:flex;align-items:flex-end;justify-content:flex-end;padding-right:calc(var(--H) * .06);border-bottom:3px solid #151515;pointer-events:none}
+@supports (container-type:size){.slide.s-canili > .scena{container-type:size}.slide.s-canili .schiera{--H:min(330px,50cqh,calc((100cqw - 230px) / 3.58))}}
+/* --H è l'altezza della fila; larghezze e accavallamenti dei cani sono frazioni di --H, così la composizione resta la stessa a ogni larghezza e la fila non esce mai dallo schermo (3,58 = larghezza della fila in unità di --H; 230px = lo spazio del pulsante a sinistra) */
+.schiera{--H:min(330px,44vh,calc((100vw - 230px) / 3.58));position:absolute;left:0;right:0;bottom:0;height:var(--H);display:flex;align-items:flex-end;justify-content:flex-end;padding-right:calc(var(--H) * .06);border-bottom:3px solid #151515;pointer-events:none}
 .schiera > span{position:relative;flex:none;height:var(--hc);margin:0 calc(var(--mr,0) * var(--H)) 0 calc(var(--ml,0) * var(--H))}
 .schiera img{display:block;height:100%;width:auto}
 .schiera .viva img{visibility:hidden}
 .schiera canvas{position:absolute;left:-30%;top:-30%;width:160%;height:130%;pointer-events:none}
 /* da sinistra: la rossa accucciata; Romero le si accosta; il marrone in piedi; il bianco; il chiaro seduto; i quattro shih tzu, e quello in piedi appoggia la zampa al petto del chiaro;
    dietro di loro il quinto, che come nella home del sito esce dopo un po' da sotto la riga e se ne mostra poco più di metà */
-.c-rossa{--hc:56%;z-index:1}.c-romero{--hc:62%;--ml:-.1;z-index:4}.c-bruno{--hc:74%;--ml:-.1;z-index:3}.c-bianco{--hc:84%;--ml:-.1;z-index:2}.c-chiaro{--hc:100%;--ml:-.1;z-index:3}.c-quattro{--hc:70%;--ml:-.171;z-index:5}.c-quinto{--hc:36%;--ml:-.123;z-index:4;clip-path:inset(-60% -60% 0 -60%)}
+.c-rossa{--hc:56%;z-index:1}.c-romero{--hc:62%;--ml:-.2;z-index:4}.c-bruno{--hc:74%;--ml:-.1;z-index:3}.c-bianco{--hc:84%;--ml:-.2;z-index:2}.c-chiaro{--hc:100%;--ml:-.18;z-index:3}.c-quattro{--hc:70%;--ml:-.171;z-index:5}.c-quinto{--hc:36%;--ml:-.123;z-index:4;clip-path:inset(-60% -60% 0 -60%)}
 .c-quinto > *{transform:translateY(40%) rotate(3.2deg);transform-origin:50% 100%}
 .schiera.attesa .c-quinto > *{transform:translateY(100%) rotate(8deg);transition:transform .35s ease-in}
 .schiera.attesa.fuori .c-quinto > *{transform:translateY(40%) rotate(3.2deg);transition:transform 1.3s cubic-bezier(.3,.7,.35,1)}
@@ -1402,8 +1402,8 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @keyframes briciola{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
 @media(max-width:820px){
   .slide.s-canili > .scena{position:relative;inset:auto;height:210px;min-height:0}
-  .schiera{--H:calc((100vw - 20px) / 3.8);justify-content:center;padding-right:0}
-  @supports (container-type:size){.slide.s-canili .schiera{--H:calc((100cqw - 20px) / 3.8)}}
+  .schiera{--H:calc((100vw - 20px) / 3.52);justify-content:center;padding-right:0}
+  @supports (container-type:size){.slide.s-canili .schiera{--H:calc((100cqw - 20px) / 3.52)}}
 }
 @media(prefers-reduced-motion:reduce){.biscotto{left:62%;top:18%;transform:translate(-50%,-50%) rotate(-8deg)}}
 .s-violenza{background:#0B0B0B;color:#EDEDED;--fg:#EDEDED;--sf:#0B0B0B}
