@@ -200,6 +200,9 @@ def genera(lingua):
     s = re.sub(r'(["`(])(lavori|clienti|foto|scacchi|aerei|oss|visita|giochi)/', r'\1/manifesto/\2/', s)
     s = immagini_scritte(s).replace("__PICCOLE__", json.dumps(sorted(piccole)))
 
+    # i collegamenti ad altri siti si aprono in un'altra scheda: chi visita il portfolio non lo perde
+    s = re.sub(r'<a\b(?![^>]*\btarget=)([^>]*\bhref="https?://[^"]*")', r'<a target="_blank" rel="noopener"\1', s)
+
     (RADICE / "public" / "manifesto" / f"{lingua}.html").write_text(s)
     print(f"public/manifesto/{lingua}.html", len(s))
 

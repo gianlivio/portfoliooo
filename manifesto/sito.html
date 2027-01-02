@@ -107,7 +107,7 @@ const guarda = (radice = document) => radice.querySelectorAll("[data-vicino]").f
 addEventListener("DOMContentLoaded", () => guarda());
 DOPO.then(() => { const f = document.getElementById("font-dopo"); if (f) f.media = "all"; });
 </script>
-<script>if (new URLSearchParams(location.search).has("vetrina")) { document.documentElement.classList.add("in-vetrina"); addEventListener("click", e => { const a = e.target.closest("a[href]"); if (a && !a.getAttribute("href").startsWith("#")) { e.preventDefault(); top.location.href = a.href; } }, true); }</script>
+<script>if (new URLSearchParams(location.search).has("vetrina")) { document.documentElement.classList.add("in-vetrina"); addEventListener("click", e => { const a = e.target.closest("a[href]"); if (a && !a.getAttribute("href").startsWith("#")) { e.preventDefault(); if (a.origin === location.origin) top.location.href = a.href; else window.open(a.href, "_blank", "noopener"); } }, true); }</script>
 <script>const PICCOLE = new Set(__PICCOLE__), piccola = p => PICCOLE.has(p) && matchMedia("(max-width:480px)").matches ? p.replace(/\.webp$/, "-m.webp") : p;</script>
 
 <style>
@@ -1990,7 +1990,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
       <p class="ruolo">${esc(l.ruolo)}</p>
       <p class="riga">${esc(l.riga)}</p>
       ${l.compiti.length ? `<details><summary>Cosa ho fatto</summary><ul>${l.compiti.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${l.strumenti ? `<p class="str">${esc(l.strumenti)}</p>` : ""}</details>` : ""}
-      ${l.link ? `<a class="visita" href="${esc(l.link[0])}">Visita il sito ↗</a>` : ""}
+      ${l.link ? `<a class="visita" href="${esc(l.link[0])}" target="_blank" rel="noopener">Visita il sito ↗</a>` : ""}
 
     </div>`;
   const schermata = (id, alt) => `<img src="${piccola(`lavori/${id}.webp`)}" alt="${esc(alt)}" loading="lazy">`;
@@ -2977,7 +2977,7 @@ void main(){
     const st = `--x:${(8 + Math.random() * 84).toFixed(1)};--y:${(8 + Math.random() * 84).toFixed(1)};--w:${larghezza(o).toFixed(0)}px;--r:${(Math.random() * 16 - 8).toFixed(1)}deg;--z:${k + 1};--taglio:${strappa()};--d:${(5 + Math.random() * 6).toFixed(1)}s;--rit:-${(Math.random() * 6).toFixed(1)}s;--dx:${(Math.random() * 24 - 12).toFixed(0)}px;--dy:${(Math.random() * 20 - 10).toFixed(0)}px;--dr:${(Math.random() * 6 - 3).toFixed(1)}deg`;
     return o.f
       ? `<div class="pz${o.c ? " " + o.c : ""}" style="${st}"><span class="foglio"><img src="oss/${o.f}.webp" alt="${esc(o.a)}" loading="lazy"></span></div>`
-      : `<div class="pz giornale${o.n ? " nero" : ""}" style="${st}"><span class="foglio"><a href="${o.u}" data-u="${o.u}"><span class="testata-p"><span>${esc(o.t)}</span><span>${esc(o.d)}</span></span><b>${esc(o.h)}</b></a></span></div>`;
+      : `<div class="pz giornale${o.n ? " nero" : ""}" style="${st}"><span class="foglio"><a href="${o.u}" data-u="${o.u}" target="_blank" rel="noopener"><span class="testata-p"><span>${esc(o.t)}</span><span>${esc(o.d)}</span></span><b>${esc(o.h)}</b></a></span></div>`;
   }).join(""));
   const pezziO = [...deco.querySelectorAll(".pz")];
   // i titoli sono link: di ogni titolo deve restare scoperto un rettangolo di almeno 36 x 36 pixel (24 chiesti dalle regole di
@@ -3051,7 +3051,7 @@ void main(){
   if (document.fonts) document.fonts.ready.then(() => { if (!telefono.matches) sistemaTitoli(); });
   if (telefono.addEventListener) telefono.addEventListener("change", linkTitoli);
   const fonti = document.getElementById("fonti-collage");
-  fonti.innerHTML = OSS.filter(o => o.u).map(o => `<li><a href="${o.u}">${esc(o.h)}</a><span>${esc(o.t)}${o.d ? ", " + esc(o.d) : ""}</span></li>`).join("");
+  fonti.innerHTML = OSS.filter(o => o.u).map(o => `<li><a href="${o.u}" target="_blank" rel="noopener">${esc(o.h)}</a><span>${esc(o.t)}${o.d ? ", " + esc(o.d) : ""}</span></li>`).join("");
   fonti.parentNode.hidden = false;
   // ogni tanto un pezzo si stacca e si incolla sopra gli altri, altrove
   if (!fermo) setInterval(() => {
