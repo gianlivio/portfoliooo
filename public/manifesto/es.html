@@ -1413,12 +1413,15 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 /* Osservatorio Canili fra gli altri lavori: i cani in fila sul pavimento della scheda, il biscotto che passa, le teste che lo seguono */
 .s-canili{background:#F1ECE0;color:#151515;--fg:#151515;--sf:#F1ECE0;align-items:start}
 .slide.s-canili > .scena{position:absolute;inset:0;z-index:3;height:auto;pointer-events:none}
-.schiera{position:absolute;left:0;right:0;bottom:0;height:clamp(200px,41%,305px);display:flex;align-items:flex-end;justify-content:flex-end;padding-right:clamp(8px,3vw,48px);border-bottom:3px solid #151515;pointer-events:none}
-.schiera > span{position:relative;flex:none;height:var(--hc);margin:0 -1.2vw}
+/* --H è l'altezza della fila; larghezze e accavallamenti dei cani sono frazioni di --H, così la composizione resta la stessa a ogni larghezza e la fila non esce mai dallo schermo (3,74 = larghezza della fila in unità di --H) */
+.schiera{--H:min(305px,40vh,calc((100vw - 290px) / 3.74));position:absolute;left:0;right:0;bottom:0;height:var(--H);display:flex;align-items:flex-end;justify-content:flex-end;padding-right:calc(var(--H) * .06);border-bottom:3px solid #151515;pointer-events:none}
+.schiera > span{position:relative;flex:none;height:var(--hc);margin:0 calc(var(--mr,0) * var(--H)) 0 calc(var(--ml,0) * var(--H))}
 .schiera img{display:block;height:100%;width:auto}
 .schiera .viva img{visibility:hidden}
 .schiera canvas{position:absolute;left:-30%;top:-30%;width:160%;height:130%;pointer-events:none}
-.c-quinto{--hc:44%;z-index:6}.schiera > .c-quinto{margin:0 -4.6vw 0 -5vw}.c-quattro{--hc:92%;z-index:3}.schiera > .c-quattro{margin:0 -1vw 0 -3vw}.c-rossa{--hc:56%;z-index:1}.c-chiaro{--hc:100%;z-index:3}.c-bianco{--hc:84%;z-index:2}.c-romero{--hc:62%;z-index:4}.c-bruno{--hc:74%;z-index:3}
+/* da sinistra: la rossa accucciata; Romero le si accosta; il marrone in piedi; il quinto shih tzu seduto davanti, con la schiena contro le zampe del bianco;
+   il bianco; il chiaro seduto; i quattro shih tzu, e quello in piedi appoggia la zampa al petto del chiaro */
+.c-rossa{--hc:56%;z-index:1}.c-romero{--hc:62%;--ml:-.1;z-index:4}.c-bruno{--hc:74%;--ml:-.1;z-index:3}.c-quinto{--hc:44%;--ml:-.148;--mr:-.154;z-index:6}.c-bianco{--hc:84%;z-index:2}.c-chiaro{--hc:100%;--ml:-.1;z-index:3}.c-quattro{--hc:70%;--ml:-.171;z-index:5}
 .biscotto{position:absolute;left:0;top:0;z-index:9;width:clamp(56px,5.4vw,84px);filter:drop-shadow(3px 5px 0 rgba(21,21,21,.3));pointer-events:none;transform:translate(60vw,120px) rotate(-8deg)}
 .biscotto svg{display:block;width:100%;height:auto}
 .biscotto{transition:opacity .2s}
@@ -1426,9 +1429,7 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
 @keyframes briciola{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
 @media(max-width:820px){
   .slide.s-canili > .scena{position:relative;inset:auto;height:210px;min-height:0}
-  .schiera{height:min(110px,27vw);justify-content:center;padding-right:0}
-  .schiera > span{margin:0 -2.2vw}
-  .schiera > .c-quattro{margin:0 -3.6vw}.schiera > .c-quinto{margin:0 -6vw 0 -6.4vw}
+  .schiera{--H:calc((100vw - 20px) / 3.68);justify-content:center;padding-right:0}
 }
 @media(prefers-reduced-motion:reduce){.biscotto{left:62%;top:18%;transform:translate(-50%,-50%) rotate(-8deg)}}
 .s-violenza{background:#0B0B0B;color:#EDEDED;--fg:#EDEDED;--sf:#0B0B0B}
@@ -2055,15 +2056,15 @@ figcaption{font:italic 400 14px var(--gi);margin-top:6px}
     { n: "rossa", w: 560, h: 378, testa: [150, 170, 140, 125], collo: [250, 215], naso: [210, 235], orecchie: [25, 160, 200, 75], verso: 1, occhi: [98, 165, 182, 118], ro: 13 },
     { n: "romero", w: 480, h: 376, testa: [250, 140, 195, 140], collo: [250, 330], naso: [275, 210], orecchie: [55, 100, 440, 100], verso: -1, occhi: [160, 125, 368, 130], ro: 22 },
     { n: "bruno", w: 352, h: 348, testa: [95, 76, 104, 84], collo: [102, 152], naso: [85, 114], orecchie: [36, 26, 168, 44], verso: 1, occhi: [66, 61, 151, 57], ro: 9 },
+    { n: "quinto", w: 181, h: 252, testa: [110, 55, 78, 64], collo: [115, 125], naso: [80, 45], orecchie: [60, 50, 165, 70], verso: -1, occhi: [91, 25, 115, 52], ro: 6 },
+    { n: "bianco", w: 541, h: 760, testa: [265, 250, 235, 215], collo: [265, 470], naso: [245, 305], orecchie: [55, 170, 490, 200], verso: 1, occhi: [158, 192, 358, 208], ro: 28 },
+    { n: "chiaro", w: 295, h: 480, testa: [125, 88, 122, 96], collo: [125, 178], naso: [108, 106], orecchie: [34, 112, 220, 112], verso: -1, occhi: [68, 50, 150, 48], ro: 12 },
     { n: "quattro", w: 428, h: 540, testa: [188, 50, 80, 72], collo: [178, 135], naso: [150, 14], orecchie: [140, 45, 232, 72], verso: -1, occhi: [148, 22, 196, 30], ro: 7,
       altre: [
         { testa: [212, 222, 58, 54], collo: [225, 290], naso: [188, 200], orecchie: [172, 225, 248, 240], occhi: [176, 212, 207, 220], ro: 6, verso: 1 },
         { testa: [370, 222, 50, 42], collo: [368, 268], naso: [350, 214], orecchie: [340, 206, 402, 236], occhi: [340, 213, 372, 215], ro: 5, verso: -1 },
         { testa: [292, 342, 52, 47], collo: [300, 400], naso: [279, 318], orecchie: [238, 350, 342, 322], occhi: [263, 336, 293, 340], ro: 7, verso: 1 },
       ] },
-    { n: "bianco", w: 541, h: 760, testa: [265, 250, 235, 215], collo: [265, 470], naso: [245, 305], orecchie: [55, 170, 490, 200], verso: 1, occhi: [158, 192, 358, 208], ro: 28 },
-    { n: "quinto", w: 181, h: 252, testa: [110, 55, 78, 64], collo: [115, 125], naso: [80, 45], orecchie: [60, 50, 165, 70], verso: -1, occhi: [91, 25, 115, 52], ro: 6 },
-    { n: "chiaro", w: 295, h: 480, testa: [125, 88, 122, 96], collo: [125, 178], naso: [108, 106], orecchie: [34, 112, 220, 112], verso: -1, occhi: [68, 50, 150, 48], ro: 12 },
   ];
   const SCENE = {
     // i cani in fila: un biscotto passa sopra di loro e tutte le teste lo seguono
